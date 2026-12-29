@@ -291,6 +291,7 @@ export default function App() {
 
   const canvasRef = useRef(null)
   const cardRefs = useRef({})
+  const periodRefs = useRef({})
   const [layoutMedido, setLayoutMedido] = useState({ width: 0, height: 0, rects: {} })
 
   useEffect(() => {
@@ -946,6 +947,25 @@ export default function App() {
                 </div>
               )}
 
+              <div className="mobile-period-jump" aria-label="Ir para período">
+                {grafo.periodos.map((per) => (
+                  <button
+                    key={per.periodo}
+                    type="button"
+                    className="period-jump-btn"
+                    onClick={() =>
+                      periodRefs.current[per.periodo]?.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      })
+                    }
+                  >
+                    {per.periodo}º
+                  </button>
+                ))}
+              </div>
+
               <div className="grade-scroll">
                 <div className="grade-canvas" ref={canvasRef}>
                   <svg
@@ -1080,7 +1100,13 @@ export default function App() {
                   </svg>
 
                   {grafo.periodos.map((per) => (
-                    <div key={per.periodo} className="period-column">
+                    <div
+                      key={per.periodo}
+                      ref={(el) => {
+                        periodRefs.current[per.periodo] = el
+                      }}
+                      className="period-column"
+                    >
                       <div className="period-header">
                         <h2>{per.periodo}º Per.</h2>
                         <span className="period-meta">
@@ -1129,7 +1155,18 @@ export default function App() {
               <aside className="inspector" aria-label="Inspetor da disciplina">
                 {modoSimulacao ? (
                 <div className="inspector-body">
-                  <div className="inspector-kicker danger">Simulação Ativa</div>
+                  <div className="inspector-head">
+                    <div className="inspector-kicker danger">Simulação Ativa</div>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      onClick={() => setReprovadas([])}
+                      title="Limpar simulação"
+                      aria-label="Limpar simulação"
+                    >
+                      ✕
+                    </button>
+                  </div>
                   <h3>Impacto da Reprovação</h3>
                   {!simulacao || reprovadas.length === 0 ? (
                     <p className="empty-hint">
@@ -1506,7 +1543,11 @@ export default function App() {
                   ))}
                 </div>
               ) : (
-                <div className="ledger-wrap">
+                <>
+                  <p className="mobile-scroll-hint">
+                    Deslize a tabela lateralmente para ver todas as colunas →
+                  </p>
+                  <div className="ledger-wrap">
                   <table className="ledger-table">
                     <thead>
                       <tr>
@@ -1605,6 +1646,7 @@ export default function App() {
                     </tbody>
                   </table>
                 </div>
+                </>
               )}
             </section>
           </main>
