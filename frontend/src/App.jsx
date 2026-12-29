@@ -2,6 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import grafoCompleto from './data/grafo_COM2023.json'
 import { simularReprovacao } from './utils/simular.js'
 import { exportarGrafoPDF } from './utils/exportPdf.js'
+import { abreviarNome, codigoCurto } from './utils/formatters.js'
+import HorariosView from './components/HorariosView.jsx'
 
 const RISCO_LABEL = {
   critico: 'Crítico',
@@ -24,88 +26,6 @@ const EDGE_COLOR_DARK = {
   gap3: '#d8ae4e',
   coMutuo: '#8b95d6',
   coUni: '#6ba5c9',
-}
-
-function codigoCurto(codigo) {
-  return (codigo || '').replace(/^G05/, '').split('.')[0]
-}
-
-const NOME_MAP = {
-  'CÁLCULO COM FUNÇÕES DE UMA VARIÁVEL REAL': 'Cálculo I',
-  'CÁLCULO COM FUNÇÕES DE VÁRIAS VARIÁVEIS I': 'Cálculo II',
-  'CÁLCULO COM FUNÇÕES DE VÁRIAS VARIÁVEIS II': 'Cálculo III',
-  'GEOMETRIA ANALÍTICA E ÁLGEBRA LINEAR': 'GAAL',
-  'INTRODUÇÃO À PROGRAMAÇÃO DE COMPUTADORES': 'Intro. Prog.',
-  'LABORATÓRIO DE INTRODUÇÃO À PROGRAMAÇÃO DE COMPUTADORES': 'Lab. Prog.',
-  'PROGRAMAÇÃO ORIENTADA À OBJETOS': 'POO',
-  'PROGRAMAÇÃO ORIENTADA A OBJETOS': 'POO',
-  'LABORATÓRIO DE PROGRAMAÇÃO ORIENTADA A OBJETOS': 'Lab. POO',
-  'SISTEMAS DIGITAIS PARA COMPUTAÇÃO': 'Sist. Dig.',
-  'LABORATÓRIO DE SISTEMAS DIGITAIS PARA COMPUTAÇÃO': 'Lab. SD',
-  'CONTEXTO SOCIAL E PROFISSIONAL DA ENGENHARIA DE COMPUTAÇÃO': 'Ctx. Eng.',
-  'FILOSOFIA DA TECNOLOGIA': 'Filosofia',
-  'MATEMÁTICA DISCRETA': 'Mat. Disc.',
-  'FUNDAMENTOS DE MECÂNICA': 'Mecânica',
-  'INTEGRAÇÃO E SÉRIES': 'Integração',
-  'INTRODUÇÃO À SOCIOLOGIA': 'Sociologia',
-  'METODOLOGIA CIENTÍFICA': 'Met. Cient.',
-  'ALGORITMOS E ESTRUTURAS DE DADOS I': 'AED I',
-  'LABORATÓRIO DE ALGORITMOS E ESTRUTURAS DE DADOS I': 'Lab. AED I',
-  'ALGORITMOS E ESTRUTURAS DE DADOS II': 'AED II',
-  'ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES I': 'AOC I',
-  'LABORATÓRIO DE ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES I': 'Lab. AOC I',
-  'ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II': 'AOC II',
-  'LABORATÓRIO DE ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II': 'Lab. AOC II',
-  'EQUAÇÕES DIFERENCIAIS ORDINÁRIAS': 'EDO',
-  'FÍSICA EXPERIMENTAL - MECÂNICA, OSCILAÇÕES, FLUIDOS E TERMODINÂMICA-(MOFT)': 'Fís. MOFT',
-  'FUNDAMENTOS DE OSCILAÇÕES, FLUIDOS E TERMODINÂMICA - (OFT)': 'Fís. OFT',
-  'ANÁLISE DE CIRCUITOS ELÉTRICOS': 'Circuitos',
-  'FÍSICA EXPERIMENTAL - ELETROMAGNETISMO': 'Fís. Eletr.',
-  'FUNDAMENTOS DE ELETROMAGNETISMO': 'Eletromag.',
-  'LINGUAGENS DE PROGRAMAÇÃO': 'Ling. Prog.',
-  'MÉTODOS NUMÉRICOS COMPUTACIONAIS': 'Mét. Num.',
-  'BANCO DE DADOS I': 'BD I',
-  'ELETRÔNICA': 'Eletrônica',
-  'LABORATÓRIO DE ELETRÔNICA': 'Lab. Eletr.',
-  'ENGENHARIA DE SOFTWARE': 'Eng. Soft.',
-  'ESTATÍSTICA': 'Estatística',
-  'SINAIS E SISTEMAS LINEARES': 'Sinais',
-  'INTELIGÊNCIA ARTIFICIAL': 'IA',
-  'LINGUAGENS FORMAIS E AUTÔMATOS': 'LFA',
-  'REDES DE COMPUTADORES I': 'Redes I',
-  'LABORATÓRIO DE REDES DE COMPUTADORES I': 'Lab. Redes',
-  'TEORIA DE CONTROLE': 'Controle',
-  'LABORATÓRIO DE TEORIA DE CONTROLE': 'Lab. Contr.',
-  'SISTEMAS OPERACIONAIS': 'SO',
-  'COMPILADORES': 'Compilad.',
-  'INTELIGÊNCIA COMPUTACIONAL': 'Int. Comp.',
-  'MICROPROCESSADORES E MICROCONTROLADORES': 'Microproc.',
-  'LABORATÓRIO DE MICROPROCESSADORES E MICROCONTROLADORES': 'Lab. Micro',
-  'PESQUISA OPERACIONAL': 'Pesq. Op.',
-  'CIÊNCIA DOS DADOS': 'C. Dados',
-  'COMPUTAÇÃO GRÁFICA': 'Comp. Gráf.',
-  'GESTÃO ORGANIZACIONAL': 'Gestão Org.',
-  'INTERAÇÃO HUMANO-COMPUTADOR': 'IHC',
-  'SISTEMAS DISTRIBUÍDOS': 'Sist. Dist.',
-  'EMPREENDEDORISMO E PLANO DE NEGÓCIOS': 'Empreend.',
-  'METODOLOGIA DE PESQUISA': 'Met. Pesq.',
-  'PSICOLOGIA APLICADA ÀS ORGANIZAÇÕES': 'Psicologia',
-  'ATIVIDADE DE PROJETO FINAL DE CURSO I - ENGENHARIA DE COMPUTAÇÃO': 'TCC I',
-  'ATIVIDADE DE PROJETO FINAL DE CURSO II - ENGENHARIA DE COMPUTAÇÃO': 'TCC II',
-  'ATIVIDADE DE ESTÁGIO SUPERVISIONADO - ENGENHARIA COMPUTAÇÃO': 'Ativ. Est.',
-  'ESTÁGIO CURRICULAR OBRIGATÓRIO - ENGENHARIA DE COMPUTAÇÃO': 'Estágio',
-}
-
-function abreviarNome(nome) {
-  if (!nome) return ''
-  const key = nome.trim().toUpperCase().replace(/\s+/g, ' ')
-  if (NOME_MAP[key]) return NOME_MAP[key]
-  return nome
-    .replace(/^LABORATÓRIO DE /i, 'Lab. ')
-    .replace(/^FUNDAMENTOS DE /i, 'Fund. ')
-    .replace(/^INTRODUÇÃO À /i, 'Intro. ')
-    .replace(/^ENGENHARIA DE /i, 'Eng. ')
-    .replace(/^ORGANIZAÇÃO DE /i, 'Org. ')
 }
 
 function LegendArrow({ color, dashed = false, arrow = true }) {
@@ -267,6 +187,7 @@ export default function App() {
   const analises = grafoCompleto.analises
   const optativas = grafoCompleto.optativas
 
+  const [moduloAtivo, setModuloAtivo] = useState('correlacoes')
   const [abaAtiva, setAbaAtiva] = useState('grafo')
   const [abaAnalise, setAbaAnalise] = useState('mais')
   const [tema, setTema] = useState(() => {
@@ -278,6 +199,7 @@ export default function App() {
   })
   const [modalAjudaAberto, setModalAjudaAberto] = useState(false)
   const [exportandoPdf, setExportandoPdf] = useState(false)
+  const [menuPdfAberto, setMenuPdfAberto] = useState(false)
   const [selectedCode, setSelectedCode] = useState(null)
   const [hoveredCode, setHoveredCode] = useState(null)
   const [hoveredEdgeId, setHoveredEdgeId] = useState(null)
@@ -294,7 +216,19 @@ export default function App() {
   const canvasRef = useRef(null)
   const cardRefs = useRef({})
   const periodRefs = useRef({})
+  const pdfMenuRef = useRef(null)
   const [layoutMedido, setLayoutMedido] = useState({ width: 0, height: 0, rects: {} })
+
+  useEffect(() => {
+    if (!menuPdfAberto) return
+    const onOutsideClick = (e) => {
+      if (pdfMenuRef.current && !pdfMenuRef.current.contains(e.target)) {
+        setMenuPdfAberto(false)
+      }
+    }
+    document.addEventListener('mousedown', onOutsideClick)
+    return () => document.removeEventListener('mousedown', onOutsideClick)
+  }, [menuPdfAberto])
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema
@@ -311,7 +245,9 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (modalAjudaAberto) {
+        if (menuPdfAberto) {
+          setMenuPdfAberto(false)
+        } else if (modalAjudaAberto) {
           setModalAjudaAberto(false)
         } else if (modoSimulacao) {
           setModoSimulacao(false)
@@ -324,7 +260,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [modoSimulacao, modalAjudaAberto])
+  }, [modoSimulacao, modalAjudaAberto, menuPdfAberto])
 
   // Simulação executada localmente no navegador sobre o grafo estático
   const simulacao = useMemo(
@@ -465,7 +401,7 @@ export default function App() {
   }, [grafo])
 
   useLayoutEffect(() => {
-    if (abaAtiva !== 'grafo' || !grafo) return
+    if (moduloAtivo !== 'correlacoes' || abaAtiva !== 'grafo' || !grafo) return
     medirPosicoes()
     const rafId = requestAnimationFrame(medirPosicoes)
 
@@ -481,7 +417,7 @@ export default function App() {
       ro?.disconnect()
       window.removeEventListener('resize', medirPosicoes)
     }
-  }, [abaAtiva, grafo, modoSimulacao, simulacao, selectedCode, reprovadas.length, medirPosicoes])
+  }, [moduloAtivo, abaAtiva, grafo, modoSimulacao, simulacao, selectedCode, reprovadas.length, medirPosicoes])
 
   const atualizarTooltipPos = useCallback((e) => {
     const maxW = 292
@@ -725,6 +661,7 @@ export default function App() {
   }
 
   const iniciarSimulacaoCom = (codigo) => {
+    setModuloAtivo('correlacoes')
     setAbaAtiva('grafo')
     setModoSimulacao(true)
     setSelectedCode(null)
@@ -734,6 +671,7 @@ export default function App() {
 
   const irParaObrigatoria = (codigo) => {
     if (!nodesByCode[codigo]) return
+    setModuloAtivo('correlacoes')
     setAbaAtiva('grafo')
     setModoSimulacao(false)
     setSelectedCode(codigo)
@@ -770,11 +708,12 @@ export default function App() {
   const selectedNode = selectedCode ? nodesByCode[selectedCode] : null
   const inspecionado = !modoSimulacao ? selectedNode : null
 
-  const handleExportarPdf = useCallback(async () => {
+  const handleExportarPdf = useCallback(async (orientacao = 'horizontal') => {
     if (exportandoPdf) return
+    setMenuPdfAberto(false)
     setExportandoPdf(true)
     try {
-      await exportarGrafoPDF({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto })
+      await exportarGrafoPDF({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, orientacao })
     } catch (err) {
       console.error('Erro ao gerar PDF:', err)
       window.alert('Não foi possível gerar o PDF agora. Tente novamente.')
@@ -813,6 +752,12 @@ export default function App() {
             >
               Optativas ({grafo.resumo.total_optativas})
             </button>
+            <button
+              className={`tab-btn ${abaAtiva === 'horarios' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('horarios')}
+            >
+              Horários
+            </button>
           </nav>
         </div>
 
@@ -826,34 +771,66 @@ export default function App() {
             </span>
           </div>
 
-          <button
-            type="button"
-            className="btn btn-sm btn-chrome"
-            onClick={handleExportarPdf}
-            disabled={exportandoPdf}
-            title="Baixar imagem da grade em PDF (1 página paisagem)"
-            aria-label="Salvar grade em PDF"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span className="btn-pdf-label">{exportandoPdf ? 'Gerando…' : 'Salvar PDF'}</span>
-          </button>
+          {abaAtiva === 'grafo' && (
+            <>
+              <div className="pdf-menu-wrap" ref={pdfMenuRef}>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-chrome"
+                  onClick={() => setMenuPdfAberto((v) => !v)}
+                  disabled={exportandoPdf}
+                  title="Escolher posição das matérias e baixar PDF (1 página paisagem)"
+                  aria-label="Salvar grade em PDF"
+                  aria-expanded={menuPdfAberto}
+                  aria-haspopup="menu"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span className="btn-pdf-label">{exportandoPdf ? 'Gerando…' : 'Salvar PDF ▾'}</span>
+                </button>
 
-          <button
-            className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-primary'}`}
-            onClick={() => {
-              setAbaAtiva('grafo')
-              setModoSimulacao((v) => !v)
-              setSelectedCode(null)
-              setHoveredCode(null)
-              if (modoSimulacao) setReprovadas([])
-            }}
-          >
-            {modoSimulacao ? '✕ Sair da Simulação' : 'Simular Reprovação'}
-          </button>
+                {menuPdfAberto && (
+                  <div className="pdf-dropdown" role="menu">
+                    <div className="pdf-dropdown-title">Posição das matérias no PDF</div>
+                    <button
+                      type="button"
+                      className="pdf-option"
+                      role="menuitem"
+                      onClick={() => handleExportarPdf('horizontal')}
+                    >
+                      <strong>Horizontal</strong>
+                      <span>Períodos em linhas (1º no topo → 10º embaixo)</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="pdf-option"
+                      role="menuitem"
+                      onClick={() => handleExportarPdf('vertical')}
+                    >
+                      <strong>Vertical</strong>
+                      <span>Períodos em colunas (1º à esquerda → 10º à direita)</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <button
+                className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-primary'}`}
+                onClick={() => {
+                  setAbaAtiva('grafo')
+                  setModoSimulacao((v) => !v)
+                  setSelectedCode(null)
+                  setHoveredCode(null)
+                  if (modoSimulacao) setReprovadas([])
+                }}
+              >
+                {modoSimulacao ? '✕ Sair da Simulação' : 'Simular Reprovação'}
+              </button>
+            </>
+          )}
 
           <button
             type="button"
@@ -1492,7 +1469,7 @@ export default function App() {
         </main>
       )}
 
-      {abaAtiva === 'analises' && (() => {
+      {moduloAtivo === 'correlacoes' && abaAtiva === 'analises' && (() => {
         const listaAtiva =
           abaAnalise === 'mais'
             ? analises.top_10_mais_perigosas
@@ -1685,7 +1662,7 @@ export default function App() {
         )
       })()}
 
-      {abaAtiva === 'optativas' && (
+      {moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' && (
         <main className="optativas-view">
           <section className="opt-toolbar">
             <input
@@ -1904,7 +1881,14 @@ export default function App() {
               </section>
 
               <section className="modal-section">
-                <h3>4. Dicas de navegação</h3>
+                <h3>4. Planejador de Horários (PDF)</h3>
+                <p>
+                  Na aba <strong>Horários</strong>, importe o PDF no padrão <em>aSc TimeTables</em> (ou carregue o exemplo 2026/2). Informe seu período e se está regular ou irregular (marcando eventuais matérias perdidas). O sistema calcula automaticamente o que você pode cursar e projeta sobre o cronograma as optativas e adiantamentos elegíveis: <strong>verde</strong> indica horário livre e <strong>vermelho</strong> sinaliza conflito com alguma aula já marcada.
+                </p>
+              </section>
+
+              <section className="modal-section">
+                <h3>5. Dicas de navegação</h3>
                 <ul className="modal-list">
                   <li>Passe o mouse em qualquer <strong>matéria</strong> ou <strong>seta</strong> para ver o resumo sem poluir a tela.</li>
                   <li>Clique em um card para abrir o <strong>inspetor lateral</strong> com ementa, pais e filhos.</li>
@@ -1916,6 +1900,10 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <div className={moduloAtivo === 'horarios' ? 'module-pane-horarios' : 'module-pane-horarios is-hidden'}>
+        <HorariosView grafo={grafo} />
+      </div>
 
       <footer className="app-footer">
         <span className="footer-meta">COM2023 · Engenharia de Computação · UFCIMG Divinópolis</span>
