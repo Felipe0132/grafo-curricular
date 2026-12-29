@@ -47,7 +47,7 @@ function styleAresta(edge) {
   return { key: 'gap3', color: COLORS.gap3, width: 1.55, dash: '', opacity: 0.85, priority: 1 }
 }
 
-function wrapLines(text, maxChars = 16, maxLines = 2) {
+function wrapLines(text, maxChars = 19, maxLines = 2) {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean)
   if (words.length === 0) return ['']
   const lines = []
@@ -123,66 +123,73 @@ function roundedOrthogonal(rawPoints, maxR = 9) {
 
 function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
   const padX = 28
-  const colGap = 44
-  const numCols = 10
-  const colW = (SVG_W - padX * 2 - colGap * (numCols - 1)) / numCols
-  const cardH = 58
-  const rowGap = 54
-  const maxSlots = 9
-  const cardTopStart = 122
+  const gridLeft = 68
+  const gridRight = SVG_W - padX
+  const usableW = gridRight - gridLeft
+  const maxCols = 9
+  const colGap = 40
+  const cardW = (usableW - colGap * (maxCols - 1)) / maxCols
 
-  const corridorMidY = (k) => cardTopStart + k * (cardH + rowGap) + cardH + rowGap / 2
+  const gridTop = 76
+  const cardH = 52
+  const rowGap = 58
+
+  const corridorMidX = (k) => gridLeft + k * (cardW + colGap) + cardW + colGap / 2
 
   const rects = {}
   const labelMarkup = []
   const nodeMarkup = []
 
-  grafo.periodos.forEach((per, colIdx) => {
-    const x = padX + colIdx * (colW + colGap)
-    const cx = x + colW / 2
+  // Left vertical rail hairline
+  labelMarkup.push(`
+    <line x1="56" y1="${gridTop}" x2="56" y2="${(gridTop + grafo.periodos.length * cardH + (grafo.periodos.length - 1) * rowGap).toFixed(1)}" stroke="${COLORS.hairline}" stroke-width="1" />
+  `)
+
+  grafo.periodos.forEach((per, rowIdx) => {
+    const y = gridTop + rowIdx * (cardH + rowGap)
+    const cy = y + cardH / 2
 
     labelMarkup.push(`
-      <text x="${cx.toFixed(1)}" y="74" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="${COLORS.slate}">${per.periodo}º</text>
-      <line x1="${(x + 14).toFixed(1)}" y1="81" x2="${(x + colW - 14).toFixed(1)}" y2="81" stroke="${COLORS.hairline}" stroke-width="1" />
+      <text x="36" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="${COLORS.slate}">${per.periodo}º</text>
     `)
 
     const list = nodesPorPeriodo[per.periodo] || []
-    list.forEach((node, rowIdx) => {
-      const cyTop = cardTopStart + rowIdx * (cardH + rowGap)
+    list.forEach((node, colIdx) => {
+      const x = gridLeft + colIdx * (cardW + colGap)
       rects[node.codigo] = {
         left: x,
-        right: x + colW,
-        top: cyTop,
-        bottom: cyTop + cardH,
-        cx,
-        cy: cyTop + cardH / 2,
-        colIdx,
+        right: x + cardW,
+        top: y,
+        bottom: y + cardH,
+        cx: x + cardW / 2,
+        cy,
         rowIdx,
+        colIdx,
       }
 
       const isLab = Boolean(node.eh_laboratorio)
       const fill = isLab ? COLORS.labBg : COLORS.bg
       const stroke = isLab ? COLORS.labStroke : COLORS.nodeStroke
-      const lines = wrapLines(abreviarNome(node.nome), 16, 2)
+      const lines = wrapLines(abreviarNome(node.nome), 19, 2)
       const sub = `${codigoCurto(node.codigo)}${isLab ? ' · Lab' : ''}`
-      const titleY = lines.length === 1 ? cyTop + 26 : cyTop + 20
+      const titleY = lines.length === 1 ? y + 23 : y + 17.5
 
       nodeMarkup.push(`
         <g>
-          <rect x="${x.toFixed(1)}" y="${cyTop.toFixed(1)}" width="${colW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.25" />
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cardW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.25" />
           ${lines
             .map(
               (line, li) =>
-                `<text x="${cx.toFixed(1)}" y="${(titleY + li * 12.6).toFixed(1)}" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.6" font-weight="600" fill="${COLORS.ink}">${esc(line)}</text>`
+                `<text x="${(x + cardW / 2).toFixed(1)}" y="${(titleY + li * 12).toFixed(1)}" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="${COLORS.ink}">${esc(line)}</text>`
             )
             .join('')}
-          <text x="${cx.toFixed(1)}" y="${(cyTop + cardH - 9).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="500" fill="${COLORS.muted}">${esc(sub)}</text>
+          <text x="${(x + cardW / 2).toFixed(1)}" y="${(y + cardH - 8).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="500" fill="${COLORS.muted}">${esc(sub)}</text>
         </g>
       `)
     })
   })
 
-  // Port fan-out (±12px) and slot indices for staggered vertical gutters
+  // Horizontal port fan-out (±20px) along bottom/top edges of each card
   const outGroups = {}
   const inGroups = {}
   const directedEdges = grafo.edges.filter((e) => !e.bidirecional && rects[e.source] && rects[e.target])
@@ -201,17 +208,17 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
       list.sort((a, b) => {
         const ra = rects[isOut ? a.target : a.source]
         const rb = rects[isOut ? b.target : b.source]
-        return (ra?.cy || 0) - (rb?.cy || 0) || (ra?.colIdx || 0) - (rb?.colIdx || 0)
+        return (ra?.cx || 0) - (rb?.cx || 0) || (ra?.rowIdx || 0) - (rb?.rowIdx || 0)
       })
       if (list.length <= 1) {
         offTarget[list[0].id] = 0
         slotTarget[list[0].id] = 0
         continue
       }
-      const span = Math.min(24, (list.length - 1) * 6.5)
+      const span = Math.min(40, (list.length - 1) * 9.5)
       list.forEach((e, idx) => {
         const frac = idx / (list.length - 1) - 0.5
-        offTarget[e.id] = Math.max(-12, Math.min(12, frac * span))
+        offTarget[e.id] = Math.max(-20, Math.min(20, frac * span))
         slotTarget[e.id] = idx
       })
     }
@@ -219,35 +226,35 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
   assignPorts(outGroups, true, outOffsets, outSlots)
   assignPorts(inGroups, false, inOffsets, inSlots)
 
-  // Greedy interval lane packing per horizontal corridor for gap >= 2 edges
+  // Greedy interval lane packing per vertical corridor for gap >= 2 edges
   const corridorEdgeList = directedEdges
     .filter((e) => {
       const r1 = rects[e.source]
       const r2 = rects[e.target]
-      return Math.abs(r2.colIdx - r1.colIdx) >= 2
+      return Math.abs(r2.rowIdx - r1.rowIdx) >= 2
     })
     .sort((a, b) => {
       const ra1 = rects[a.source]
       const ra2 = rects[a.target]
       const rb1 = rects[b.source]
       const rb2 = rects[b.target]
-      return ra1.colIdx - rb1.colIdx || (rb2.colIdx - rb1.colIdx) - (ra2.colIdx - ra1.colIdx)
+      return ra1.rowIdx - rb1.rowIdx || (rb2.rowIdx - rb1.rowIdx) - (ra2.rowIdx - ra1.rowIdx)
     })
 
-  const corridorLanes = Array.from({ length: maxSlots - 1 }, () => [])
+  const corridorLanes = Array.from({ length: maxCols - 1 }, () => [])
   const edgeCorridorMeta = {}
 
   for (const e of corridorEdgeList) {
     const r1 = rects[e.source]
     const r2 = rects[e.target]
-    const startCol = Math.min(r1.colIdx, r2.colIdx)
-    const endCol = Math.max(r1.colIdx, r2.colIdx)
-    const k = Math.max(0, Math.min(maxSlots - 2, Math.floor((r1.rowIdx + r2.rowIdx) / 2)))
+    const startRow = Math.min(r1.rowIdx, r2.rowIdx)
+    const endRow = Math.max(r1.rowIdx, r2.rowIdx)
+    const k = Math.max(0, Math.min(maxCols - 2, Math.floor((r1.colIdx + r2.colIdx) / 2)))
     const lanes = corridorLanes[k]
 
     let chosenLane = -1
     for (let li = 0; li < lanes.length; li++) {
-      const conflict = lanes[li].some((it) => startCol < it.end && endCol > it.start)
+      const conflict = lanes[li].some((it) => startRow < it.end && endRow > it.start)
       if (!conflict) {
         chosenLane = li
         break
@@ -257,17 +264,17 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
       chosenLane = lanes.length
       lanes.push([])
     }
-    lanes[chosenLane].push({ start: startCol, end: endCol })
+    lanes[chosenLane].push({ start: startRow, end: endRow })
     edgeCorridorMeta[e.id] = { k, lane: chosenLane }
   }
 
-  const getCorridorY = (id) => {
+  const getCorridorX = (id) => {
     const meta = edgeCorridorMeta[id]
     if (!meta) return 0
     const total = corridorLanes[meta.k].length
-    const step = total > 1 ? Math.min(5.5, (rowGap - 14) / (total - 1)) : 0
+    const step = total > 1 ? Math.min(5.5, (colGap - 12) / (total - 1)) : 0
     const offset = total > 1 ? (meta.lane - (total - 1) / 2) * step : 0
-    return corridorMidY(meta.k) + offset
+    return corridorMidX(meta.k) + offset
   }
 
   const sortedEdges = [...grafo.edges]
@@ -290,56 +297,56 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
 
     let d = ''
     if (edge.bidirecional) {
-      const sameCol = r1.colIdx === r2.colIdx
-      if (sameCol) {
-        const upper = r1.top < r2.top ? r1 : r2
-        const lower = r1.top < r2.top ? r2 : r1
-        const x = r1.cx
-        d = `M ${x.toFixed(1)} ${upper.bottom.toFixed(1)} L ${x.toFixed(1)} ${lower.top.toFixed(1)}`
-        dotMarkup.push(`<circle cx="${x.toFixed(1)}" cy="${upper.bottom.toFixed(1)}" r="2.6" fill="${st.color}" />`)
-        dotMarkup.push(`<circle cx="${x.toFixed(1)}" cy="${lower.top.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+      const sameRow = r1.rowIdx === r2.rowIdx
+      if (sameRow) {
+        const leftNode = r1.left < r2.left ? r1 : r2
+        const rightNode = r1.left < r2.left ? r2 : r1
+        const y = r1.cy
+        d = `M ${leftNode.right.toFixed(1)} ${y.toFixed(1)} L ${rightNode.left.toFixed(1)} ${y.toFixed(1)}`
+        dotMarkup.push(`<circle cx="${leftNode.right.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+        dotMarkup.push(`<circle cx="${rightNode.left.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${st.color}" />`)
       } else {
-        const sx = r1.right
-        const sy = r1.cy
-        const tx = r2.left
-        const ty = r2.cy
-        const dx = Math.max(20, Math.abs(tx - sx) * 0.45)
-        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx + dx).toFixed(1)} ${sy.toFixed(1)}, ${(tx - dx).toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`
+        const sx = r1.cx
+        const sy = r1.bottom
+        const tx = r2.cx
+        const ty = r2.top
+        const dy = Math.max(20, Math.abs(ty - sy) * 0.45)
+        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${sx.toFixed(1)} ${(sy + dy).toFixed(1)}, ${tx.toFixed(1)} ${(ty - dy).toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`
         dotMarkup.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.6" fill="${st.color}" />`)
         dotMarkup.push(`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="2.6" fill="${st.color}" />`)
       }
     } else {
-      const sx = r1.right
-      const sy = r1.cy + (outOffsets[edge.id] || 0)
-      const tx = r2.left
-      const ty = r2.cy + (inOffsets[edge.id] || 0)
-      const colSpan = Math.abs(r2.colIdx - r1.colIdx)
+      const sx = r1.cx + (outOffsets[edge.id] || 0)
+      const sy = r1.bottom
+      const tx = r2.cx + (inOffsets[edge.id] || 0)
+      const ty = r2.top
+      const rowSpan = Math.abs(r2.rowIdx - r1.rowIdx)
 
       dotMarkup.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.6" fill="${st.color}" />`)
 
-      if (colSpan >= 2 && edgeCorridorMeta[edge.id]) {
-        const yCor = getCorridorY(edge.id)
-        const x1 = r1.right + 10 + ((outSlots[edge.id] || 0) % 4) * 5
-        const x2 = r2.left - 12 - ((inSlots[edge.id] || 0) % 4) * 5
+      if (rowSpan >= 2 && edgeCorridorMeta[edge.id]) {
+        const xCor = getCorridorX(edge.id)
+        const y1 = r1.bottom + 12 + ((outSlots[edge.id] || 0) % 4) * 6
+        const y2 = r2.top - 14 - ((inSlots[edge.id] || 0) % 4) * 6
         d = roundedOrthogonal(
           [
             { x: sx, y: sy },
-            { x: x1, y: sy },
-            { x: x1, y: yCor },
-            { x: x2, y: yCor },
-            { x: x2, y: ty },
+            { x: sx, y: y1 },
+            { x: xCor, y: y1 },
+            { x: xCor, y: y2 },
+            { x: tx, y: y2 },
             { x: tx, y: ty },
           ],
           9
         )
       } else {
-        const leadOut = sx + 6
-        const leadIn = tx - 9
+        const leadOut = sy + 7
+        const leadIn = ty - 9
         const span = leadIn - leadOut
-        const jitter = ((idx % 3) - 1) * 4
-        const c1x = leadOut + span * 0.45 + jitter
-        const c2x = leadIn - span * 0.45 + jitter
-        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${leadOut.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${leadIn.toFixed(1)} ${ty.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`
+        const jitter = ((idx % 3) - 1) * 4.5
+        const c1y = leadOut + span * 0.45 + jitter
+        const c2y = leadIn - span * 0.45 + jitter
+        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${sx.toFixed(1)} ${leadOut.toFixed(1)} C ${sx.toFixed(1)} ${c1y.toFixed(1)}, ${tx.toFixed(1)} ${c2y.toFixed(1)}, ${tx.toFixed(1)} ${leadIn.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`
       }
     }
 
@@ -395,13 +402,13 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
       ${legend}
       <line x1="${padX}" y1="${HEADER_H}" x2="${SVG_W - padX}" y2="${HEADER_H}" stroke="${COLORS.hairline}" stroke-width="1" />
 
-      <!-- Minimal Period Labels -->
+      <!-- Left Period Rail (1º → 10º) -->
       ${labelMarkup.join('')}
 
-      <!-- Minimalist Course Nodes (rendered below corridor edges so dots & tips stay crisp) -->
+      <!-- Minimalist Course Nodes -->
       ${nodeMarkup.join('')}
 
-      <!-- Corridor-Routed Connection Lines & Transit-Map Bridges -->
+      <!-- Top-to-Bottom Connections & Vertical Corridor Bridges -->
       ${edgeMarkup.join('')}
 
       <!-- Origin Anchor Dots -->
