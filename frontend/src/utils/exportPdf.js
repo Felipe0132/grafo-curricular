@@ -15,8 +15,9 @@ const COLORS = {
   nodeStroke: '#94a3b8',
   labBg: '#f8fafc',
   labStroke: '#818cf8',
-  preImediato: '#b91c1c',
-  preLongo: '#475569',
+  gap1: '#b91c1c',
+  gap2: '#c2410c',
+  gap3: '#0f766e',
   coMutuo: '#4f46e5',
   coUni: '#0284c7',
 }
@@ -32,15 +33,18 @@ function esc(value) {
 
 function styleAresta(edge) {
   if (edge.bidirecional) {
-    return { key: 'coMutuo', color: COLORS.coMutuo, width: 1.6, dash: '4 3', opacity: 0.9, priority: 3 }
+    return { key: 'coMutuo', color: COLORS.coMutuo, width: 2.2, dash: '5 3', opacity: 0.95, priority: 4 }
   }
   if (edge.tipo === 'corequisito') {
-    return { key: 'coUni', color: COLORS.coUni, width: 1.45, dash: '4 3', opacity: 0.85, priority: 2 }
+    return { key: 'coUni', color: COLORS.coUni, width: 1.7, dash: '5 3', opacity: 0.9, priority: 3 }
   }
   if (edge.gap_periodos <= 1) {
-    return { key: 'preImediato', color: COLORS.preImediato, width: 1.75, dash: '', opacity: 0.9, priority: 4 }
+    return { key: 'gap1', color: COLORS.gap1, width: 2.1, dash: '', opacity: 0.96, priority: 5 }
   }
-  return { key: 'preLongo', color: COLORS.preLongo, width: 1.35, dash: '', opacity: 0.72, priority: 1 }
+  if (edge.gap_periodos === 2) {
+    return { key: 'gap2', color: COLORS.gap2, width: 1.75, dash: '', opacity: 0.9, priority: 2 }
+  }
+  return { key: 'gap3', color: COLORS.gap3, width: 1.55, dash: '', opacity: 0.85, priority: 1 }
 }
 
 function wrapLines(text, maxChars = 16, maxLines = 2) {
@@ -71,46 +75,50 @@ function wrapLines(text, maxChars = 16, maxLines = 2) {
   return lines.slice(0, maxLines)
 }
 
-function buildEdgePath(edge, r1, r2, outOff, inOff) {
-  if (edge.bidirecional) {
-    const sameCol = Math.abs(r1.cx - r2.cx) < 12
-    if (sameCol) {
-      const upper = r1.top < r2.top ? r1 : r2
-      const lower = r1.top < r2.top ? r2 : r1
-      const x = r1.cx
-      return `M ${x.toFixed(1)} ${upper.bottom.toFixed(1)} L ${x.toFixed(1)} ${lower.top.toFixed(1)}`
+function roundedOrthogonal(rawPoints, maxR = 9) {
+  const pts = []
+  for (const p of rawPoints) {
+    const prev = pts[pts.length - 1]
+    if (!prev || Math.hypot(p.x - prev.x, p.y - prev.y) > 0.5) {
+      pts.push(p)
     }
-    const sx = r1.right
-    const sy = r1.cy
-    const tx = r2.left
-    const ty = r2.cy
-    const dx = Math.max(24, Math.abs(tx - sx) * 0.45)
-    return `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx + dx).toFixed(1)} ${sy.toFixed(1)}, ${(tx - dx).toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`
+  }
+  if (pts.length < 2) return ''
+  if (pts.length === 2) {
+    return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)} L ${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)}`
   }
 
-  const sx = r1.right
-  const sy = r1.cy + outOff
-  const tx = r2.left
-  const ty = r2.cy + inOff
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`
+  for (let i = 1; i < pts.length - 1; i++) {
+    const prev = pts[i - 1]
+    const curr = pts[i]
+    const next = pts[i + 1]
 
-  const leadOut = sx + 7
-  const leadIn = tx - 8
-  const span = tx - sx
+    const d1 = Math.hypot(curr.x - prev.x, curr.y - prev.y)
+    const d2 = Math.hypot(next.x - curr.x, next.y - curr.y)
+    const r = Math.min(maxR, d1 / 2, d2 / 2)
 
-  if (edge.gap_periodos >= 2) {
-    const dir = ty >= sy ? 1 : -1
-    const dy = Math.abs(ty - sy)
-    const arch = Math.min(46, Math.max(24, edge.gap_periodos * 9.5))
-    const offset = dy < 22 ? -arch : dir * arch * 0.62
-    const c1x = leadOut + (leadIn - leadOut) * 0.28
-    const c2x = leadIn - (leadIn - leadOut) * 0.28
-    const c1y = sy + offset
-    const c2y = ty + offset
-    return `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${leadOut.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${leadIn.toFixed(1)} ${ty.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`
+    if (r < 0.5) {
+      d += ` L ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`
+      continue
+    }
+
+    const ux1 = (curr.x - prev.x) / d1
+    const uy1 = (curr.y - prev.y) / d1
+    const ux2 = (next.x - curr.x) / d2
+    const uy2 = (next.y - curr.y) / d2
+
+    const enterX = curr.x - ux1 * r
+    const enterY = curr.y - uy1 * r
+    const exitX = curr.x + ux2 * r
+    const exitY = curr.y + uy2 * r
+
+    d += ` L ${enterX.toFixed(1)} ${enterY.toFixed(1)} Q ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}, ${exitX.toFixed(1)} ${exitY.toFixed(1)}`
   }
 
-  const tension = Math.max(20, Math.min(48, span * 0.48))
-  return `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${leadOut.toFixed(1)} ${sy.toFixed(1)} C ${(leadOut + tension).toFixed(1)} ${sy.toFixed(1)}, ${(leadIn - tension).toFixed(1)} ${ty.toFixed(1)}, ${leadIn.toFixed(1)} ${ty.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`
+  const last = pts[pts.length - 1]
+  d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`
+  return d
 }
 
 function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
@@ -118,23 +126,24 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
   const colGap = 44
   const numCols = 10
   const colW = (SVG_W - padX * 2 - colGap * (numCols - 1)) / numCols
-  const cardH = 60
-  const rowGap = 52
+  const cardH = 58
+  const rowGap = 54
   const maxSlots = 9
-  const gridTotalH = maxSlots * cardH + (maxSlots - 1) * rowGap
-  const cardTopStart = 96 + (1046 - gridTotalH) / 2
+  const cardTopStart = 122
+
+  const corridorMidY = (k) => cardTopStart + k * (cardH + rowGap) + cardH + rowGap / 2
 
   const rects = {}
   const labelMarkup = []
   const nodeMarkup = []
 
-  grafo.periodos.forEach((per, idx) => {
-    const x = padX + idx * (colW + colGap)
+  grafo.periodos.forEach((per, colIdx) => {
+    const x = padX + colIdx * (colW + colGap)
     const cx = x + colW / 2
 
     labelMarkup.push(`
       <text x="${cx.toFixed(1)}" y="74" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="${COLORS.slate}">${per.periodo}º</text>
-      <line x1="${(x + 16).toFixed(1)}" y1="81" x2="${(x + colW - 16).toFixed(1)}" y2="81" stroke="${COLORS.hairline}" stroke-width="1" />
+      <line x1="${(x + 14).toFixed(1)}" y1="81" x2="${(x + colW - 14).toFixed(1)}" y2="81" stroke="${COLORS.hairline}" stroke-width="1" />
     `)
 
     const list = nodesPorPeriodo[per.periodo] || []
@@ -147,6 +156,8 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
         bottom: cyTop + cardH,
         cx,
         cy: cyTop + cardH / 2,
+        colIdx,
+        rowIdx,
       }
 
       const isLab = Boolean(node.eh_laboratorio)
@@ -154,24 +165,24 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
       const stroke = isLab ? COLORS.labStroke : COLORS.nodeStroke
       const lines = wrapLines(abreviarNome(node.nome), 16, 2)
       const sub = `${codigoCurto(node.codigo)}${isLab ? ' · Lab' : ''}`
-      const titleY = lines.length === 1 ? cyTop + 27 : cyTop + 21
+      const titleY = lines.length === 1 ? cyTop + 26 : cyTop + 20
 
       nodeMarkup.push(`
         <g>
-          <rect x="${x.toFixed(1)}" y="${cyTop.toFixed(1)}" width="${colW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.2" />
+          <rect x="${x.toFixed(1)}" y="${cyTop.toFixed(1)}" width="${colW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.25" />
           ${lines
             .map(
               (line, li) =>
-                `<text x="${cx.toFixed(1)}" y="${(titleY + li * 13).toFixed(1)}" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.8" font-weight="600" fill="${COLORS.ink}">${esc(line)}</text>`
+                `<text x="${cx.toFixed(1)}" y="${(titleY + li * 12.6).toFixed(1)}" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.6" font-weight="600" fill="${COLORS.ink}">${esc(line)}</text>`
             )
             .join('')}
-          <text x="${cx.toFixed(1)}" y="${(cyTop + cardH - 10).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="500" fill="${COLORS.muted}">${esc(sub)}</text>
+          <text x="${cx.toFixed(1)}" y="${(cyTop + cardH - 9).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="500" fill="${COLORS.muted}">${esc(sub)}</text>
         </g>
       `)
     })
   })
 
-  // Port fan-out (±10px) so multiple edges leaving/entering a node never overlap
+  // Port fan-out (±12px) and slot indices for staggered vertical gutters
   const outGroups = {}
   const inGroups = {}
   const directedEdges = grafo.edges.filter((e) => !e.bidirecional && rects[e.source] && rects[e.target])
@@ -182,26 +193,82 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
 
   const outOffsets = {}
   const inOffsets = {}
-  const assignOffsets = (groups, isOut, target) => {
+  const outSlots = {}
+  const inSlots = {}
+
+  const assignPorts = (groups, isOut, offTarget, slotTarget) => {
     for (const list of Object.values(groups)) {
-      if (list.length <= 1) {
-        target[list[0].id] = 0
-        continue
-      }
       list.sort((a, b) => {
         const ra = rects[isOut ? a.target : a.source]
         const rb = rects[isOut ? b.target : b.source]
-        return (ra?.cy || 0) - (rb?.cy || 0)
+        return (ra?.cy || 0) - (rb?.cy || 0) || (ra?.colIdx || 0) - (rb?.colIdx || 0)
       })
-      const span = Math.min(20, (list.length - 1) * 5.4)
+      if (list.length <= 1) {
+        offTarget[list[0].id] = 0
+        slotTarget[list[0].id] = 0
+        continue
+      }
+      const span = Math.min(24, (list.length - 1) * 6.5)
       list.forEach((e, idx) => {
         const frac = idx / (list.length - 1) - 0.5
-        target[e.id] = Math.max(-10, Math.min(10, frac * span))
+        offTarget[e.id] = Math.max(-12, Math.min(12, frac * span))
+        slotTarget[e.id] = idx
       })
     }
   }
-  assignOffsets(outGroups, true, outOffsets)
-  assignOffsets(inGroups, false, inOffsets)
+  assignPorts(outGroups, true, outOffsets, outSlots)
+  assignPorts(inGroups, false, inOffsets, inSlots)
+
+  // Greedy interval lane packing per horizontal corridor for gap >= 2 edges
+  const corridorEdgeList = directedEdges
+    .filter((e) => {
+      const r1 = rects[e.source]
+      const r2 = rects[e.target]
+      return Math.abs(r2.colIdx - r1.colIdx) >= 2
+    })
+    .sort((a, b) => {
+      const ra1 = rects[a.source]
+      const ra2 = rects[a.target]
+      const rb1 = rects[b.source]
+      const rb2 = rects[b.target]
+      return ra1.colIdx - rb1.colIdx || (rb2.colIdx - rb1.colIdx) - (ra2.colIdx - ra1.colIdx)
+    })
+
+  const corridorLanes = Array.from({ length: maxSlots - 1 }, () => [])
+  const edgeCorridorMeta = {}
+
+  for (const e of corridorEdgeList) {
+    const r1 = rects[e.source]
+    const r2 = rects[e.target]
+    const startCol = Math.min(r1.colIdx, r2.colIdx)
+    const endCol = Math.max(r1.colIdx, r2.colIdx)
+    const k = Math.max(0, Math.min(maxSlots - 2, Math.floor((r1.rowIdx + r2.rowIdx) / 2)))
+    const lanes = corridorLanes[k]
+
+    let chosenLane = -1
+    for (let li = 0; li < lanes.length; li++) {
+      const conflict = lanes[li].some((it) => startCol < it.end && endCol > it.start)
+      if (!conflict) {
+        chosenLane = li
+        break
+      }
+    }
+    if (chosenLane === -1) {
+      chosenLane = lanes.length
+      lanes.push([])
+    }
+    lanes[chosenLane].push({ start: startCol, end: endCol })
+    edgeCorridorMeta[e.id] = { k, lane: chosenLane }
+  }
+
+  const getCorridorY = (id) => {
+    const meta = edgeCorridorMeta[id]
+    if (!meta) return 0
+    const total = corridorLanes[meta.k].length
+    const step = total > 1 ? Math.min(5.5, (rowGap - 14) / (total - 1)) : 0
+    const offset = total > 1 ? (meta.lane - (total - 1) / 2) * step : 0
+    return corridorMidY(meta.k) + offset
+  }
 
   const sortedEdges = [...grafo.edges]
     .filter((e) => rects[e.source] && rects[e.target])
@@ -211,49 +278,106 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
       return sa.priority - sb.priority || (b.gap_periodos || 0) - (a.gap_periodos || 0)
     })
 
-  const edgeMarkup = sortedEdges
-    .map((edge) => {
-      const r1 = rects[edge.source]
-      const r2 = rects[edge.target]
-      const st = styleAresta(edge)
-      const d = buildEdgePath(edge, r1, r2, outOffsets[edge.id] || 0, inOffsets[edge.id] || 0)
-      const dashAttr = st.dash ? ` stroke-dasharray="${st.dash}"` : ''
-      const markerAttr = edge.bidirecional ? '' : ` marker-end="url(#flow-arrow-${st.key})"`
+  const edgeMarkup = []
+  const dotMarkup = []
 
-      return `
-        <g>
-          <path d="${d}" fill="none" stroke="${COLORS.bg}" stroke-width="${(st.width + 3.2).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="${d}" fill="none" stroke="${st.color}" stroke-width="${st.width.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${st.opacity}"${dashAttr}${markerAttr} />
-        </g>
-      `
-    })
-    .join('')
+  sortedEdges.forEach((edge, idx) => {
+    const r1 = rects[edge.source]
+    const r2 = rects[edge.target]
+    const st = styleAresta(edge)
+    const dashAttr = st.dash ? ` stroke-dasharray="${st.dash}"` : ''
+    const markerAttr = edge.bidirecional ? '' : ` marker-end="url(#flow-arrow-${st.key})"`
+
+    let d = ''
+    if (edge.bidirecional) {
+      const sameCol = r1.colIdx === r2.colIdx
+      if (sameCol) {
+        const upper = r1.top < r2.top ? r1 : r2
+        const lower = r1.top < r2.top ? r2 : r1
+        const x = r1.cx
+        d = `M ${x.toFixed(1)} ${upper.bottom.toFixed(1)} L ${x.toFixed(1)} ${lower.top.toFixed(1)}`
+        dotMarkup.push(`<circle cx="${x.toFixed(1)}" cy="${upper.bottom.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+        dotMarkup.push(`<circle cx="${x.toFixed(1)}" cy="${lower.top.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+      } else {
+        const sx = r1.right
+        const sy = r1.cy
+        const tx = r2.left
+        const ty = r2.cy
+        const dx = Math.max(20, Math.abs(tx - sx) * 0.45)
+        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx + dx).toFixed(1)} ${sy.toFixed(1)}, ${(tx - dx).toFixed(1)} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`
+        dotMarkup.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+        dotMarkup.push(`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+      }
+    } else {
+      const sx = r1.right
+      const sy = r1.cy + (outOffsets[edge.id] || 0)
+      const tx = r2.left
+      const ty = r2.cy + (inOffsets[edge.id] || 0)
+      const colSpan = Math.abs(r2.colIdx - r1.colIdx)
+
+      dotMarkup.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.6" fill="${st.color}" />`)
+
+      if (colSpan >= 2 && edgeCorridorMeta[edge.id]) {
+        const yCor = getCorridorY(edge.id)
+        const x1 = r1.right + 10 + ((outSlots[edge.id] || 0) % 4) * 5
+        const x2 = r2.left - 12 - ((inSlots[edge.id] || 0) % 4) * 5
+        d = roundedOrthogonal(
+          [
+            { x: sx, y: sy },
+            { x: x1, y: sy },
+            { x: x1, y: yCor },
+            { x: x2, y: yCor },
+            { x: x2, y: ty },
+            { x: tx, y: ty },
+          ],
+          9
+        )
+      } else {
+        const leadOut = sx + 6
+        const leadIn = tx - 9
+        const span = leadIn - leadOut
+        const jitter = ((idx % 3) - 1) * 4
+        const c1x = leadOut + span * 0.45 + jitter
+        const c2x = leadIn - span * 0.45 + jitter
+        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${leadOut.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${sy.toFixed(1)}, ${c2x.toFixed(1)} ${ty.toFixed(1)}, ${leadIn.toFixed(1)} ${ty.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`
+      }
+    }
+
+    edgeMarkup.push(`
+      <g>
+        <path d="${d}" fill="none" stroke="${COLORS.bg}" stroke-width="${(st.width + 4.4).toFixed(2)}" stroke-linecap="butt" stroke-linejoin="round" opacity="0.98" />
+        <path d="${d}" fill="none" stroke="${st.color}" stroke-width="${st.width.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${st.opacity}"${dashAttr}${markerAttr} />
+      </g>
+    `)
+  })
 
   const markerDefs = [
-    ['preImediato', COLORS.preImediato],
-    ['preLongo', COLORS.preLongo],
+    ['gap1', COLORS.gap1],
+    ['gap2', COLORS.gap2],
+    ['gap3', COLORS.gap3],
     ['coUni', COLORS.coUni],
   ]
     .map(
       ([key, color]) => `
-        <marker id="flow-arrow-${key}" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
-          <path d="M 1 1.4 L 8 4.5 L 1 7.6 L 2.8 4.5 Z" fill="${color}" />
+        <marker id="flow-arrow-${key}" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M 1 1.5 L 10 5.5 L 1 9.5 L 3.3 5.5 Z" fill="${color}" />
         </marker>
       `
     )
     .join('')
 
   const legend = [
-    { label: 'Pré-req. imediato (próx. per.)', color: COLORS.preImediato, dashed: false, arrow: true, x: 1126 },
-    { label: 'Pré-req. (2+ per.)', color: COLORS.preLongo, dashed: false, arrow: true, x: 1334 },
-    { label: 'Co-req. (Teoria ↔ Lab)', color: COLORS.coMutuo, dashed: true, arrow: false, x: 1482 },
+    { label: 'Gap 1 (1 ano)', color: COLORS.gap1, dashed: false, arrow: true, x: 1140 },
+    { label: 'Gap 2', color: COLORS.gap2, dashed: false, arrow: true, x: 1272 },
+    { label: 'Gap 3+', color: COLORS.gap3, dashed: false, arrow: true, x: 1364 },
+    { label: 'Co-req. Teoria ↔ Lab', color: COLORS.coMutuo, dashed: true, arrow: false, x: 1464 },
   ]
     .map(
       (item) => `
         <g transform="translate(${item.x}, 25)">
-          <line x1="0" y1="0" x2="20" y2="0" stroke="${item.color}" stroke-width="2" stroke-linecap="round"${item.dashed ? ' stroke-dasharray="4 2.5"' : ''} />
-          ${item.arrow ? `<path d="M 15 -3.4 L 22 0 L 15 3.4 Z" fill="${item.color}" />` : ''}
-          <text x="${item.arrow ? 28 : 26}" y="3.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="${COLORS.slate}">${esc(item.label)}</text>
+          <line x1="0" y1="0" x2="20" y2="0" stroke="${item.color}" stroke-width="2.2" stroke-linecap="round"${item.dashed ? ' stroke-dasharray="4.5 2.5"' : ''} />
+          ${item.arrow ? `<path d="M 15 -3.6 L 22 0 L 15 3.6 Z" fill="${item.color}" />` : ''}
+          <text x="${item.arrow ? 28 : 26}" y="3.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="${COLORS.slate}">${esc(item.label)}</text>
         </g>
       `
     )
@@ -274,11 +398,14 @@ function buildSvg({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
       <!-- Minimal Period Labels -->
       ${labelMarkup.join('')}
 
-      <!-- Clean Connection Lines (under nodes with white crossing halos) -->
-      ${edgeMarkup}
-
-      <!-- Minimalist Course Nodes -->
+      <!-- Minimalist Course Nodes (rendered below corridor edges so dots & tips stay crisp) -->
       ${nodeMarkup.join('')}
+
+      <!-- Corridor-Routed Connection Lines & Transit-Map Bridges -->
+      ${edgeMarkup.join('')}
+
+      <!-- Origin Anchor Dots -->
+      ${dotMarkup.join('')}
 
       <!-- Minimal Footer -->
       <line x1="${padX}" y1="${FOOTER_TOP}" x2="${SVG_W - padX}" y2="${FOOTER_TOP}" stroke="${COLORS.hairline}" stroke-width="1" />
