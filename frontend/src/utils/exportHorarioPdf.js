@@ -187,7 +187,7 @@ export function exportarHorarioPDF({
 
   doc.setFontSize(6.5)
   doc.setTextColor(130, 124, 114)
-  doc.text('Gerado em Relação de Matérias · COM2023', W - margin, H - 4, { align: 'right' })
+  doc.text('COM2023 · github.com/Felipe0132/grafo-curricular', W - margin, H - 4, { align: 'right' })
 
   doc.save(`horario-COM2023-${periodoAtual}P.pdf`)
 }

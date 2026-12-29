@@ -167,7 +167,13 @@ export function calcularElegibilidade({
 
     const prereqs = preRequisitosDe(oferta)
     const coreqs = coRequisitosDe(oferta)
-    const faltamPre = prereqs.filter((r) => !aprovadasSet.has(r.codigo))
+    const faltamPre = prereqs
+      .filter((r) => !aprovadasSet.has(r.codigo))
+      .map((r) => ({
+        ...r,
+        periodo: nodesByCode[r.codigo]?.periodo ?? null,
+        sigla: ofertasByCodigo[r.codigo]?.sigla || null,
+      }))
     const motivosBase = [...faltamPre]
 
     const node = nodesByCode[oferta.codigo]
@@ -201,7 +207,10 @@ export function calcularElegibilidade({
           codigo: cr.codigo,
           nome: cr.nome,
           tipo: 'corequisito',
-          detalhe: ofertasByCodigo[cr.codigo] ? 'co-req bloqueado' : 'co-req não ofertado',
+          periodo: nodesByCode[cr.codigo]?.periodo ?? null,
+          sigla: ofertasByCodigo[cr.codigo]?.sigla || null,
+          mutuo: cr.mutuo,
+          detalhe: ofertasByCodigo[cr.codigo] ? 'bloqueado' : 'não ofertado',
         })
       }
       if (faltamCo.length > 0) {
@@ -222,14 +231,33 @@ export function calcularElegibilidade({
 
     if (!elegiveisSet.has(oferta.codigo)) {
       const motivosBase = motivosBaseMap.get(oferta.codigo) || []
-      const motivosCo = motivosCoreqMap.get(oferta.codigo) || []
+      const motivosCo = [...(motivosCoreqMap.get(oferta.codigo) || [])]
+      if (motivosBase.length > 0 && motivosCo.length === 0) {
+        for (const cr of info.coreqs) {
+          if (cr.mutuo) continue
+          if (aprovadasSet.has(cr.codigo) || elegiveisSet.has(cr.codigo)) continue
+          motivosCo.push({
+            codigo: cr.codigo,
+            nome: cr.nome,
+            tipo: 'corequisito',
+            periodo: nodesByCode[cr.codigo]?.periodo ?? null,
+            sigla: ofertasByCodigo[cr.codigo]?.sigla || null,
+            mutuo: false,
+            detalhe: ofertasByCodigo[cr.codigo] ? 'bloqueado' : 'não ofertado',
+          })
+        }
+      }
+      const motivosBloqueio = [...motivosBase, ...motivosCo]
       const item = {
         ...oferta,
         categoria: 'bloqueada',
         elegivel: false,
         prereqs: info.prereqs,
         corequisitos: corequisitosSimultaneos,
-        motivosBloqueio: [...motivosBase, ...motivosCo],
+        motivosBloqueio,
+        travadaPorPre: motivosBloqueio.some((m) => m.tipo === 'prerequisito'),
+        travadaPorCo: motivosBloqueio.some((m) => m.tipo === 'corequisito'),
+        travadaPorAtividade: motivosBloqueio.some((m) => m.tipo === 'atividade'),
       }
       bloqueadas.push(item)
       itemsPorCodigo[oferta.codigo] = item
@@ -264,6 +292,18 @@ export function calcularElegibilidade({
     else if (categoria === 'optativa') elegiveisOptativas.push(item)
     else elegiveisAdiantamento.push(item)
   }
+
+  bloqueadas.sort((a, b) => {
+    const aOpt = a.natureza === 'optativa' ? 1 : 0
+    const bOpt = b.natureza === 'optativa' ? 1 : 0
+    if (aOpt !== bOpt) return aOpt - bOpt
+    if (aOpt === 0) {
+      const pa = a.periodo ?? 99
+      const pb = b.periodo ?? 99
+      if (pa !== pb) return pa - pb
+    }
+    return a.nome.localeCompare(b.nome, 'pt-BR')
+  })
 
   return {
     aprovadasSet,

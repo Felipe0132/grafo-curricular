@@ -72,9 +72,10 @@ export default function HorariosView({ grafo }) {
   const [mostrarNoite, setMostrarNoite] = useState(false)
 
   const [busca, setBusca] = useState('')
-  const [filtroLista, setFiltroLista] = useState('todas') // 'todas' | 'livres' | 'selecionadas' | 'conflitos'
+  const [filtroLista, setFiltroLista] = useState('todas') // 'todas' | 'livres' | 'selecionadas' | 'conflitos' | 'travadas'
+  const [filtroMotivoTravada, setFiltroMotivoTravada] = useState('todos') // 'todos' | 'prerequisito' | 'corequisito' | 'atividade'
   const [mostrarBloqueadas, setMostrarBloqueadas] = useState(false)
-  const [painelListaAberto, setPainelListaAberto] = useState(false)
+  const [painelListaAberto, setPainelListaAberto] = useState(true)
   const [menuFiltrosAberto, setMenuFiltrosAberto] = useState(false)
   const filtrosRef = useRef(null)
 
@@ -569,6 +570,59 @@ export default function HorariosView({ grafo }) {
     }
   }, [analise?.paresConflito.length])
 
+  useEffect(() => {
+    if (filtroLista === 'travadas' && (!elegibilidade || elegibilidade.bloqueadas.length === 0)) {
+      setFiltroLista('todas')
+    }
+  }, [filtroLista, elegibilidade])
+
+  const countsTravadas = useMemo(() => {
+    const lista = elegibilidade?.bloqueadas || []
+    let pre = 0
+    let co = 0
+    let atividade = 0
+    for (const b of lista) {
+      if (b.travadaPorPre) pre++
+      if (b.travadaPorCo) co++
+      if (b.travadaPorAtividade) atividade++
+    }
+    return { total: lista.length, pre, co, atividade }
+  }, [elegibilidade])
+
+  const bloqueadasPorBusca = useMemo(() => {
+    const lista = elegibilidade?.bloqueadas || []
+    const termo = busca.trim().toLowerCase()
+    if (!termo) return lista
+    return lista.filter((b) => {
+      if (
+        b.nome.toLowerCase().includes(termo) ||
+        b.sigla.toLowerCase().includes(termo) ||
+        b.codigo.toLowerCase().includes(termo)
+      ) {
+        return true
+      }
+      return (b.motivosBloqueio || []).some(
+        (m) =>
+          (m.nome && m.nome.toLowerCase().includes(termo)) ||
+          (m.codigo && m.codigo.toLowerCase().includes(termo)) ||
+          (m.sigla && m.sigla.toLowerCase().includes(termo)),
+      )
+    })
+  }, [elegibilidade, busca])
+
+  const bloqueadasFiltradas = useMemo(() => {
+    if (filtroMotivoTravada === 'prerequisito') {
+      return bloqueadasPorBusca.filter((b) => b.travadaPorPre)
+    }
+    if (filtroMotivoTravada === 'corequisito') {
+      return bloqueadasPorBusca.filter((b) => b.travadaPorCo)
+    }
+    if (filtroMotivoTravada === 'atividade') {
+      return bloqueadasPorBusca.filter((b) => b.travadaPorAtividade)
+    }
+    return bloqueadasPorBusca
+  }, [bloqueadasPorBusca, filtroMotivoTravada])
+
   const alertasCorequisitoAtivos = useMemo(
     () => (analise?.alertasCorequisito || []).filter((al) => !gruposPendentesSet.has(al.faltaCodigo)),
     [analise, gruposPendentesSet],
@@ -733,7 +787,7 @@ export default function HorariosView({ grafo }) {
           </section>
 
           <div
-            className={`upload-dropzone is-secondary ${arrastando ? 'dragging' : ''}`}
+            className={`upload-dropzone is-prominent ${arrastando ? 'dragging' : ''}`}
             onDragOver={(e) => {
               e.preventDefault()
               setArrastando(true)
@@ -754,28 +808,30 @@ export default function HorariosView({ grafo }) {
               </div>
             ) : (
               <>
-                <div className="upload-secondary-row">
-                  <div className="upload-icon is-compact" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                      <path d="M12 18v-6" />
-                      <path d="m9 15 3-3 3 3" />
+                <div className="upload-icon is-large" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <strong className="upload-title">Enviar seu próprio PDF de horários</strong>
+                <span className="hint">
+                  Arraste e solte o arquivo <strong>.pdf</strong> aqui ou clique para selecionar do computador (padrão aSc TimeTables).
+                </span>
+                <div className="upload-actions" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className="btn btn-outline upload-cta-btn"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
                     </svg>
-                  </div>
-                  <div className="upload-secondary-text">
-                    <strong>Ou envie seu próprio PDF</strong>
-                    <span className="hint">Arraste aqui ou clique se você tiver uma versão mais nova (padrão aSc TimeTables).</span>
-                  </div>
-                  <div className="upload-actions" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline"
-                      onClick={() => fileInputRef.current?.click()}
-                    >
-                      Selecionar meu PDF
-                    </button>
-                  </div>
+                    <span>Selecionar arquivo PDF</span>
+                  </button>
                 </div>
               </>
             )}
@@ -812,6 +868,66 @@ export default function HorariosView({ grafo }) {
           </div>
         </div>
       </main>
+    )
+  }
+
+  const renderCardBloqueada = (b) => {
+    const origemLabel =
+      b.natureza === 'optativa' ? 'Optativa' : b.periodo ? `${b.periodo}º per.` : 'Obrig.'
+    return (
+      <div key={b.codigo} className="blocked-card">
+        <div className="picker-item-title">
+          <span className="picker-item-title-left">
+            <strong title={b.nome}>{abreviarNome(b.nome)}</strong>
+            <span className="blocked-origin-tag tabular">{origemLabel}</span>
+          </span>
+          <span className="picker-sigla tabular">{b.sigla}</span>
+        </div>
+        <div className="picker-item-meta tabular">
+          <span>{formatarResumoTurma(b.turmas?.[0])}</span>
+          {b.carga_horaria ? <span> · {b.carga_horaria}h</span> : null}
+        </div>
+        <div className="blocked-req-list">
+          {b.motivosBloqueio.map((m, idx) => {
+            if (m.tipo === 'prerequisito') {
+              return (
+                <div
+                  key={`${m.codigo}-${idx}`}
+                  className="blocked-req-chip is-pre"
+                  title={`${m.nome} (${codigoCurto(m.codigo)})`}
+                >
+                  <span className="brc-tag">Pré-req</span>
+                  <span className="brc-text">
+                    {abreviarNome(m.nome)}
+                    {m.periodo ? ` (${m.periodo}º per.)` : ''}
+                  </span>
+                </div>
+              )
+            }
+            if (m.tipo === 'corequisito') {
+              return (
+                <div
+                  key={`${m.codigo}-${idx}`}
+                  className="blocked-req-chip is-co"
+                  title={`${m.nome} (${codigoCurto(m.codigo)}) — ${m.detalhe || 'co-requisito'}`}
+                >
+                  <span className="brc-tag">Co-req</span>
+                  <span className="brc-text">
+                    {abreviarNome(m.nome)}
+                    {m.detalhe ? ` · ${m.detalhe}` : ''}
+                  </span>
+                </div>
+              )
+            }
+            return (
+              <div key={`${m.codigo}-${idx}`} className="blocked-req-chip is-act">
+                <span className="brc-tag">Etapa</span>
+                <span className="brc-text">{m.nome}</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
     )
   }
 
@@ -1139,10 +1255,35 @@ export default function HorariosView({ grafo }) {
             {exportando ? '…' : 'PDF'}
           </button>
 
+          {elegibilidade.bloqueadas.length > 0 && (
+            <button
+              type="button"
+              className={`btn btn-sm ${painelListaAberto && filtroLista === 'travadas' ? 'btn-primary' : 'btn-outline'}`}
+              onClick={() => {
+                if (painelListaAberto && filtroLista === 'travadas') {
+                  setPainelListaAberto(false)
+                } else {
+                  setPainelListaAberto(true)
+                  setFiltroLista('travadas')
+                  setFiltroMotivoTravada('todos')
+                }
+              }}
+              title="Ver matérias travadas por pré-requisito ou co-requisito"
+            >
+              Travadas ({elegibilidade.bloqueadas.length})
+            </button>
+          )}
+
           <button
             type="button"
-            className={`btn btn-sm ${painelListaAberto ? 'btn-primary' : 'btn-outline'}`}
-            onClick={() => setPainelListaAberto((v) => !v)}
+            className={`btn btn-sm ${painelListaAberto && filtroLista !== 'travadas' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => {
+              if (painelListaAberto && filtroLista === 'travadas') {
+                setFiltroLista('todas')
+              } else {
+                setPainelListaAberto((v) => !v)
+              }
+            }}
           >
             Matérias ({elegibilidade.todasElegiveis.length})
           </button>
@@ -1529,6 +1670,9 @@ export default function HorariosView({ grafo }) {
                   ['livres', `Livres (${counts.livres})`],
                   ['selecionadas', `Marcadas (${analise.totalDisciplinas})`],
                   ['conflitos', 'Conflitos'],
+                  ...(elegibilidade.bloqueadas.length > 0
+                    ? [['travadas', `Travadas (${elegibilidade.bloqueadas.length})`]]
+                    : []),
                 ].map(([id, label]) => (
                   <button
                     key={id}
@@ -1543,66 +1687,105 @@ export default function HorariosView({ grafo }) {
             </div>
 
             <div className="picker-scroll">
-              {renderSecaoLista(
-                `Do seu período (${periodoAtual}º)`,
-                elegibilidade.elegiveisPeriodoAtual,
-                'Desmarcar uma matéria libera o horário para optativas ou adiantamento.',
-                'p-atual',
-              )}
-
-              {elegibilidade.elegiveisDependencia.length > 0 &&
-                renderSecaoLista(
-                  'Pendências ofertadas',
-                  elegibilidade.elegiveisDependencia,
-                  'Disciplinas de períodos anteriores que você marcou como pendentes.',
-                  'p-dep',
-                )}
-
-              {renderSecaoLista(
-                'Optativas elegíveis',
-                elegibilidade.elegiveisOptativas,
-                'Você cumpre todos os pré-requisitos para estas optativas.',
-                'p-opt',
-              )}
-
-              {elegibilidade.elegiveisAdiantamento.length > 0 &&
-                renderSecaoLista(
-                  'Adiantamento (outros períodos)',
-                  elegibilidade.elegiveisAdiantamento,
-                  'Obrigatórias de períodos seguintes já liberadas pelos pré-requisitos.',
-                  'p-adiant',
-                )}
-
-              {elegibilidade.bloqueadas.length > 0 && (
+              {filtroLista === 'travadas' ? (
                 <div className="picker-section">
-                  <button
-                    type="button"
-                    className="picker-collapse-btn"
-                    onClick={() => setMostrarBloqueadas((v) => !v)}
-                  >
-                    <span>Bloqueadas por pré-requisito</span>
-                    <span className="tabular">{elegibilidade.bloqueadas.length} {mostrarBloqueadas ? '▾' : '▸'}</span>
-                  </button>
-                  {mostrarBloqueadas && (
+                  <div className="picker-section-head">
+                    <h3>Travadas por pré ou co-requisito</h3>
+                    <span className="picker-count tabular">
+                      {bloqueadasFiltradas.length}/{elegibilidade.bloqueadas.length}
+                    </span>
+                  </div>
+                  <p className="picker-section-sub">
+                    Disciplinas ofertadas neste PDF que você ainda não pode cursar no {periodoAtual}º período.
+                  </p>
+
+                  <div className="blocked-subfilters" role="group" aria-label="Filtrar motivo de bloqueio">
+                    {[
+                      ['todos', `Todas (${countsTravadas.total})`],
+                      ['prerequisito', `Pré-requisito (${countsTravadas.pre})`],
+                      ['corequisito', `Co-requisito (${countsTravadas.co})`],
+                      ...(countsTravadas.atividade > 0
+                        ? [['atividade', `Etapa (${countsTravadas.atividade})`]]
+                        : []),
+                    ].map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`toggle-chip ${filtroMotivoTravada === id ? 'active' : ''}`}
+                        onClick={() => setFiltroMotivoTravada(id)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {bloqueadasFiltradas.length === 0 ? (
+                    <div className="picker-empty">Nenhuma matéria travada neste filtro.</div>
+                  ) : (
                     <div className="picker-list is-blocked">
-                      {elegibilidade.bloqueadas.map((b) => (
-                        <div key={b.codigo} className="picker-blocked-item">
-                          <div className="picker-item-title">
-                            <strong>{abreviarNome(b.nome)}</strong>
-                            <span className="picker-sigla tabular">{b.sigla}</span>
-                          </div>
-                          <div className="picker-blocked-reason">
-                            {b.motivosBloqueio.map((m) => {
-                              if (m.tipo === 'atividade') return m.nome
-                              const tag = m.tipo === 'corequisito' ? m.detalhe || 'co-req' : 'pré-req'
-                              return `Falta ${abreviarNome(m.nome)} (${tag})`
-                            }).join(' · ')}
-                          </div>
-                        </div>
-                      ))}
+                      {bloqueadasFiltradas.map(renderCardBloqueada)}
                     </div>
                   )}
                 </div>
+              ) : (
+                <>
+                  {renderSecaoLista(
+                    `Do seu período (${periodoAtual}º)`,
+                    elegibilidade.elegiveisPeriodoAtual,
+                    'Desmarcar uma matéria libera o horário para optativas ou adiantamento.',
+                    'p-atual',
+                  )}
+
+                  {elegibilidade.elegiveisDependencia.length > 0 &&
+                    renderSecaoLista(
+                      'Pendências ofertadas',
+                      elegibilidade.elegiveisDependencia,
+                      'Disciplinas de períodos anteriores que você marcou como pendentes.',
+                      'p-dep',
+                    )}
+
+                  {renderSecaoLista(
+                    'Optativas elegíveis',
+                    elegibilidade.elegiveisOptativas,
+                    'Você cumpre todos os pré-requisitos para estas optativas.',
+                    'p-opt',
+                  )}
+
+                  {elegibilidade.elegiveisAdiantamento.length > 0 &&
+                    renderSecaoLista(
+                      'Adiantamento (outros períodos)',
+                      elegibilidade.elegiveisAdiantamento,
+                      'Obrigatórias de períodos seguintes já liberadas pelos pré-requisitos.',
+                      'p-adiant',
+                    )}
+
+                  {elegibilidade.bloqueadas.length > 0 && (
+                    <div className="picker-section">
+                      <button
+                        type="button"
+                        className="picker-collapse-btn"
+                        onClick={() => setMostrarBloqueadas((v) => !v)}
+                      >
+                        <span>Travadas por pré/co-requisito</span>
+                        <span className="tabular">
+                          {busca.trim()
+                            ? `${bloqueadasPorBusca.length}/${elegibilidade.bloqueadas.length}`
+                            : elegibilidade.bloqueadas.length}{' '}
+                          {mostrarBloqueadas ? '▾' : '▸'}
+                        </span>
+                      </button>
+                      {mostrarBloqueadas && (
+                        <div className="picker-list is-blocked">
+                          {bloqueadasPorBusca.length === 0 ? (
+                            <div className="picker-empty">Nenhuma matéria travada para esta busca.</div>
+                          ) : (
+                            bloqueadasPorBusca.map(renderCardBloqueada)
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </aside>
