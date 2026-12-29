@@ -1,0 +1,3976 @@
+{
+  "metadados": {
+    "codigo_matriz": "COM2023",
+    "matriz_curricular": "16534394 - ENGENHARIA DE COMPUTAÇÃO - DIVINÓPOLIS - BACHARELADO - Presencial - MTN",
+    "periodo_entrada_vigor": "2023.1",
+    "total_materias": 140,
+    "coletado_em": "2026-12-29T03:35:37.779Z"
+  },
+  "materias": [
+    {
+      "sigaa_id": 3931,
+      "codigo": "G05ALIN0.01",
+      "nome": "ÁLGEBRA LINEAR",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05GAAL0.01 ) )",
+        "codigos": [
+          "G05GAAL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.030 ) OU ( 2DB.017 ) )",
+        "codigos": [
+          "SEM.030"
+        ]
+      },
+      "ementa": "Espaços vetoriais, subespaços, base, dimensão. Transformações lineares e matriz de uma transformação Linear. Teorema do Núcleo e da Imagem. Autovalores e Autovetores; produto interno; ortonormalização; diagonalização de operadores, Teorema de Cayley- Hamilton e Teorema Espectral; Formas quadráticas; aplicações."
+    },
+    {
+      "sigaa_id": 5284,
+      "codigo": "G05ASEM0.01",
+      "nome": "ARQUITETURA DE SISTEMAS EMBARCADOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05LMMI0.03 E G05MMIC0.03 ) )",
+        "codigos": [
+          "G05LMMI0.03",
+          "G05MMIC0.03"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução a Sistemas Embarcados, Processadores de Propósito Específico,Processadores de propósito geral, Periféricos, Memórias, Processos Concorrentes, baseados em Plataformas."
+    },
+    {
+      "sigaa_id": 5277,
+      "codigo": "G05BDAD2.02",
+      "nome": "BANCO DE DADOS II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05BDAD1.02 ) )",
+        "codigos": [
+          "G05BDAD1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Visões (views), técnicas de programação de bancos de dados (procedimentos armazenados,funções; especificação de restrições como asserções; especificação de ações com gatilhos(triggers); armazenamento, organização e estruturas de arquivos de registros; hashing, estruturasde indexação; projeto físico em bancos de dados; técnicas de recuperação de banco de dados;processamento e otimização de consultas; segurança de bancos de dados."
+    },
+    {
+      "sigaa_id": 5278,
+      "codigo": "G05BDNO0.01",
+      "nome": "BANCOS DE DADOS NOSQL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05BDAD1.02 ) )",
+        "codigos": [
+          "G05BDAD1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução aos sistemas de bancos de dados NoSQL; teorema CAP; consistência eventual;bancos de dados NoSQL baseados em documentos; bancos de dados NoSQL baseados emchave-valor; bancos de dados NoSQL baseados em coluna; bancos de dados NoSQL baseadoem grafos."
+    },
+    {
+      "sigaa_id": 3920,
+      "codigo": "G05ECFH0.02",
+      "nome": "EDUCAÇÃO CORPORAL E FORMAÇÃO HUMANA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05ECFH0.01 ) OU ( GT05HCS013.1 ) )",
+        "codigos": [
+          "G05ECFH0.01",
+          "GT05HCS013.1"
+        ]
+      },
+      "ementa": "Aprofundamento e qualificação da formação humana dos alunos por meio de práticas, análises e discussões específicas sobre as relações entre a cultura corporal de movimento e a atuação na vida cotidiana, no trabalho e no lazer com prática de esportes, saúde e equilíbrio emocional."
+    },
+    {
+      "sigaa_id": 3923,
+      "codigo": "G05EMPN0.01",
+      "nome": "EMPREENDEDORISMO - MODELO E PLANO DE NEGÓCIOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Empreendedorismo e Inovação. Contexto e EcossistemaEmpreendedor. Competências Empreendedoras. Avaliaçãode Oportunidades. Ideação e Modelagem de Negócios.Plano de Negócios. Análise de viabilidade."
+    },
+    {
+      "sigaa_id": 3925,
+      "codigo": "G05FBAS0.01",
+      "nome": "FÍSICA BÁSICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Apresentação dos conceitos básicos da física, em nível de ensino médio e em caráter de revisão. O foco será nos conceitos de mecânica."
+    },
+    {
+      "sigaa_id": 3926,
+      "codigo": "G05FFMO0.01",
+      "nome": "FUNDAMENTOS DE FÍSICA MODERNA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05FELE1.01 ) )",
+        "codigos": [
+          "G05FELE1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05IFMO0.01 ) )",
+        "codigos": [
+          "G05IFMO0.01"
+        ]
+      },
+      "ementa": "Ondas Eletromagnéticas; Ótica Geométrica; Interferência; Difração; Teoria da Relatividade Restrita; Fótons e ondas de matéria; Introdução à Teoria Quântica; Átomos, Moléculas e Matéria Condensada; Física Nuclear; Noções de Física das Partículas e Cosmologia."
+    },
+    {
+      "sigaa_id": 3918,
+      "codigo": "G05GAMB1.01",
+      "nome": "GESTÃO AMBIENTAL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.081 OU G09GESA OU G00GESA OU 2DG.005 OU S2GEST01 OU HCA03 OU 7CECOM.088 OU G04GAMB0.01 OU 4ENGM.604 OU G11GAMB1.01 OU G03GAMB1.01 ) )",
+        "codigos": [
+          "SEM.081",
+          "G09GESA",
+          "G00GESA",
+          "S2GEST01",
+          "HCA03",
+          "CECOM.088",
+          "G04GAMB0.01",
+          "ENGM.604",
+          "G11GAMB1.01",
+          "G03GAMB1.01"
+        ]
+      },
+      "ementa": "Conceitos Básicos de Gestão Ambiental. Ecossistema:Estrutura e Funcionamento. Poluição das águas, do ar e dosolo. Impactos das atividades antrópicas sobre o meio físico,biótico e antrópico. Legislação ambiental e o LicenciamentoAmbiental. Sistema de Gestão Ambiental (Norma ISO14001). Desenvolvimento Sustentável e as Empresas"
+    },
+    {
+      "sigaa_id": 3801,
+      "codigo": "G05GFIN0.01",
+      "nome": "GESTÃO FINANCEIRA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Finanças Corporativas, Demonstrações Financeiras, Análise de Demonstrações Contábeis,Estrutura de Capital e Gestão de Lucro, Administração do Capital de Giro, Planejamento e ControleFinanceiro, Investimentos, Gestão Financeira Eficiente, Análise Financeira, Gestão Diária, IndicadoresFinanceiros, Controle de Finanças, Avaliação de Empresas, Captação de Recursos, Cenários de Crise."
+    },
+    {
+      "sigaa_id": 3921,
+      "codigo": "G05GPES0.02",
+      "nome": "GESTÃO DE PESSOAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "O Indivíduo e as organizações. A motivação humana notrabalho. Poder e conflito. Liderança e gerência.Comunicação. Saúde e segurança no trabalho. Culturabrasileira e cultura organizacional. Clima organizacional.Qualidade de Vida no Trabalho."
+    },
+    {
+      "sigaa_id": 5291,
+      "codigo": "G05HMHE0.01",
+      "nome": "HEURÍSTICAS E META-HEURÍSTICAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POPE0.01 ) )",
+        "codigos": [
+          "G05POPE0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Fundamentos e técnicas para construção de algoritmos heurísticos para otimizaçãocombinatória; heurísticas construtivas; funções de vizinhança e estrutura de vizinhança; buscalocal; soluções ótimas globais e ótimas locais; meta-heurísticas; aplicações em problemas clássicos de otimização combinatória."
+    },
+    {
+      "sigaa_id": 5290,
+      "codigo": "G05ICOI0.01",
+      "nome": "INTERNET DAS COISAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05MMIC0.03 E G05LMMI0.03 ) )",
+        "codigos": [
+          "G05MMIC0.03",
+          "G05LMMI0.03"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Estado da arte; Padrões de redes de comunicação aplicáveis a Internet das Coisas;Soluções de comunicação para Internet das Coisas; Protocolos de comunicação para Internetdas Coisas; Hardware para desenvolvimento de aplicações em Internet das coisas; Segurançaem Internet das Coisas; Aplicações práticas orientadas a: tecnologias sociais e assistivas;indústria 4.0; smart energy; smart city; health care; saneamento básico; mobilidade urbana;segurança patrimonial; aplicações residenciais; edifícios inteligentes; agronegócio."
+    },
+    {
+      "sigaa_id": 3797,
+      "codigo": "G05IDIR0.01",
+      "nome": "INTRODUÇÃO AO DIREITO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 7CECOM.073 OU G11IDIR1.01 OU G00IDIR1.01 OU SEM.039 OU 3ECAUT.041 OU G08INTD OU G09INTD OU 2DG.020 OU DFG.41 OU G04IDIR0.01 OU G10IDIR0.01 OU G03IDIR0.02 OU G03IDIR0.01 OU G08IDIR0.01 OU G07LCMA0.01 ) )",
+        "codigos": [
+          "CECOM.073",
+          "G11IDIR1.01",
+          "G00IDIR1.01",
+          "SEM.039",
+          "ECAUT.041",
+          "G08INTD",
+          "G09INTD",
+          "DFG.41",
+          "G04IDIR0.01",
+          "G10IDIR0.01",
+          "G03IDIR0.02",
+          "G03IDIR0.01",
+          "G08IDIR0.01",
+          "G07LCMA0.01"
+        ]
+      },
+      "ementa": "Sistema constitucional brasileiro; noções básicas de direito civil, empresarial, administrativo, trabalho e tributário; regulamentação profissional."
+    },
+    {
+      "sigaa_id": 5279,
+      "codigo": "G05IDJ3D0.01",
+      "nome": "INTRODUÇÃO AO DESENVOLVIMENTO DE JOGOS 3 D",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA2.02 ) )",
+        "codigos": [
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCO010.1 ) )",
+        "codigos": [
+          "GT05PCO010.1"
+        ]
+      },
+      "ementa": "Fundamento dos jogos digitais: histórico, categorias e plataformas de jogos; Processosde desenvolvimento de jogos digitais: fases do processo de desenvolvimento; Motores de jogo(engines); Elementos de design para jogos digitais. Apresentação de um framework para odesenvolvimento de jogos digitais: principais recursos e características; Projeto eimplementação de um protótipo de jogo digital."
+    },
+    {
+      "sigaa_id": 1469,
+      "codigo": "G05IINT1.01",
+      "nome": "INGLÊS INSTRUMENTAL I",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G09INGI1 ) OU ( G08INGI1 ) OU ( DFG.30 ) OU ( 2DG-016 ) OU ( 7CECOM.003 ) )",
+        "codigos": [
+          "G09INGI1",
+          "G08INGI1",
+          "DFG.30",
+          "CECOM.003"
+        ]
+      },
+      "ementa": "Considerações gerais sobre a leitura; conceituação; razões para se ler em inglês; oprocesso comunicativo; desenvolvimento de estratégias globais de leitura de textos técnicocientíficosestruturalmente simples em língua inglesa."
+    },
+    {
+      "sigaa_id": 1576,
+      "codigo": "G05IINT2.01",
+      "nome": "INGLÊS INSTRUMENTAL II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05IINT1.01 ) )",
+        "codigos": [
+          "G05IINT1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 7CECOM.019 ) OU ( G09INGI2 ) OU ( DFG.32 ) OU ( G08INGI2 ) OU ( 2DG.036 ) )",
+        "codigos": [
+          "CECOM.019",
+          "G09INGI2",
+          "DFG.32",
+          "G08INGI2"
+        ]
+      },
+      "ementa": "Desenvolvimento da capacidade de leitura e compreensão de textos técnicocientíficosem língua inglesa."
+    },
+    {
+      "sigaa_id": 3789,
+      "codigo": "G05INECO0.01",
+      "nome": "INTRODUÇÃO À ECONOMIA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.047 ) OU ( G04IECO0.01 ) OU ( G08IECO0.01 ) )",
+        "codigos": [
+          "SEM.047",
+          "G04IECO0.01",
+          "G08IECO0.01"
+        ]
+      },
+      "ementa": "Microeconomia: Oferta e demanda, elasticidade; teoria do consumidor: teoria da utilidade, preferências, tipos de utilidade, escolha ótima, derivação da curva de demanda; teoria da produção: função de produção, produtividade marginal decrescente, rendimentos de escala, custos, escolha ótima da firma; estruturas de mercado; falhas de mercado. Macroeconomia: Agregados macroeconômicos, fluxo circular da renda; balanço de pagamentos; câmbio; moeda, política monetária, inflação; política fiscal, modelo keynesiano simples, curva de Laffer."
+    },
+    {
+      "sigaa_id": 3796,
+      "codigo": "G05LIBR1.01",
+      "nome": "LIBRAS I",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 5MECA.149 OU G00LIBR1.01 ) )",
+        "codigos": [
+          "MECA.149",
+          "G00LIBR1.01"
+        ]
+      },
+      "ementa": "Língua brasileira de sinais - Libras e suas especificidades. História, cultura e identidade dos surdos. Parâmetros linguísticos. Sinais temáticos contextualizados com atividades e práticas de sinalização. Abordagens de comunicação inicial com os surdos."
+    },
+    {
+      "sigaa_id": 3804,
+      "codigo": "G05LIBR2.01",
+      "nome": "LIBRAS II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.218 ) OU ( G00LIBR2.01 ) )",
+        "codigos": [
+          "SEM.218",
+          "G00LIBR2.01"
+        ]
+      },
+      "ementa": "A evolução histórica até os dias atuais. Filosofias educacionais em relação aos surdos. Aprofundamento das práticas conversacionais em Libras, em suas diversas formas de comunicação, contextualizado por situações do cotidiano em espaços diversos"
+    },
+    {
+      "sigaa_id": 3840,
+      "codigo": "G05LPTA0.01",
+      "nome": "LEITURA E PRODUÇÃO DE TEXTOS ACADÊMICOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.001 ) OU ( 2DG.007A ) )",
+        "codigos": [
+          "SEM.001"
+        ]
+      },
+      "ementa": "Estratégias de leitura. O texto e suas condições de produção. O texto, os elementos de textualidade e os processos argumentativos. Produção e recepção de textos técnicos e científicos, tais como: esquema, resumo, resenha, fichamento, relatório, artigo, entre outros que circulam na esfera de atividade social em que atuará o profissional do curso. Autoria e autonomia na produção textual. Reflexão sobre o plágio. O gerenciamento de vozes e o trabalho com citações."
+    },
+    {
+      "sigaa_id": 3928,
+      "codigo": "G05LQBA0.01",
+      "nome": "LABORATÓRIO DE QUÍMICA BÁSICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.005 ) )",
+        "codigos": [
+          "SEM.005"
+        ]
+      },
+      "ementa": "Estrutura eletrônica dos átomos; ligações químicas; teoria de bandas e química do estado sólido (materiais condutores, semicondutores e isolantes); eletroquímica."
+    },
+    {
+      "sigaa_id": 5286,
+      "codigo": "G05LSAP0.01",
+      "nome": "LABORATÓRIO DE SENSORES E APLICAÇÕES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05ELET0.01 E G05SAPL0.01 ) )",
+        "codigos": [
+          "G05ELET0.01",
+          "G05SAPL0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Sensores eAplicações”."
+    },
+    {
+      "sigaa_id": 5280,
+      "codigo": "G05PDMO0.01",
+      "nome": "PROGRAMAÇÃO PARA DISPOSITIVOS MÓVEIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 E G05BDAD1.02 ) )",
+        "codigos": [
+          "G05POOB0.01",
+          "G05BDAD1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCO005.1 ) )",
+        "codigos": [
+          "GT05PCO005.1"
+        ]
+      },
+      "ementa": "Fundamentos da programação para dispositivos móveis: Definição, arquitetura dedispositivos móveis; Sistemas operacionais para dispositivos móveis; Aplicações típicas emdispositivos móveis; Apresentação de uma plataforma de programação para dispositivos móveis:Ambiente de desenvolvimento; principais recursos e ferramentas; conceitos e práticas dedesenvolvimento; Recursos do dispositivo móvel: principais recursos e particularidades dosdispositivos, multimídia, comunicação sem fio, armazenamento, localização; Persistência dedados: armazenamento local e armazenamento remoto por meio serviços web"
+    },
+    {
+      "sigaa_id": 5288,
+      "codigo": "G05PDSI0.02",
+      "nome": "PROCESSAMENTO DIGITAL DE SINAIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SSLI0.01 ) )",
+        "codigos": [
+          "G05SSLI0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução ao processamento digital de sinais; Sinais e sistemas no tempo discreto;Transformada discreta de Fourier; Transformada Rápida de Fourier; Filtros digitais;Estimação espectral; Sistemas multitaxa; Aplicações de processamento digital de sinais."
+    },
+    {
+      "sigaa_id": 5282,
+      "codigo": "G05PPYT0.01",
+      "nome": "PROGRAMAÇÃO EM PYTHON",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCO006.1 ) )",
+        "codigos": [
+          "GT05PCO006.1"
+        ]
+      },
+      "ementa": "Interpretador Python; expressões aritméticas; comandos de entrada e saída; tipos numéricose booleano; expressões relacionais; expressões lógicas; comando condicional; strings;range; listas; tuplas; conjuntos; dicionários; comandos de repetição; arrays uni e bidimensionais;funções; escopo de variáveis; manipulação de arquivos; orientação a objetos; mensagensde erro"
+    },
+    {
+      "sigaa_id": 5281,
+      "codigo": "G05PWEB0.01",
+      "nome": "PROGRAMAÇÃO WEB",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 E G05LPOO0.01 ) )",
+        "codigos": [
+          "G05POOB0.01",
+          "G05LPOO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Fundamento do desenvolvimento web: internet, browsers, protocolos de comunicação,métodos HTTP, cookies, sessão, segurança na comunicação. Linguagem de Marcação deHipertexto (HTML): histórico, sintaxe da linguagem, principais tags. Folha de Estilo emCascatas (CSS): histórico, sintaxe, principais recursos e características. características da linguagem, sintaxe, tipos de dados, variáveis, expressões, comandos, funções,objetos, arrays, estruturas de controle de fluxo, estruturas de repetição. Apresentação de umframework conceito e principais recursos."
+    },
+    {
+      "sigaa_id": 3927,
+      "codigo": "G05QBAS0.01",
+      "nome": "QUÍMICA BÁSICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 2QUI.074 ) OU ( G05QUIM0.01 ) OU ( SEM.004 ) )",
+        "codigos": [
+          "QUI.074",
+          "G05QUIM0.01",
+          "SEM.004"
+        ]
+      },
+      "ementa": "Estrutura eletrônica dos átomos; ligações químicas; teoria de bandas e química do estado sólido (materiais condutores, semicondutores e isolantes); eletroquímica."
+    },
+    {
+      "sigaa_id": 5283,
+      "codigo": "G05RCOM2.02",
+      "nome": "REDES DE COMPUTADORES II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05RCOM1.02 E G05LRCO1.01 ) )",
+        "codigos": [
+          "G05RCOM1.02",
+          "G05LRCO1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05RCOM2.01 ) )",
+        "codigos": [
+          "G05RCOM2.01"
+        ]
+      },
+      "ementa": "Tecnologias de acesso: modems, xDSL, RDSI; padronização IEEE; famíliaEthernet: 10base5, 10baseT, 100baseT, 1000baseT; tecnologias de comutação de quadros:switching; tecnologia ATM em redes LAN, MAN e WAN; tecnologia Frame Relay;tecnologia X.25 (revisão); tecnologia de redes sem fio (SST); tecnologias metropolitanas ede banda larga – SDH/ SONET; tecnologia de redes ópticas; WDM (Wavelenght DivisionMultiplexing); aplicações das tecnologias de redes: voz sobre ATM, voz sobre FR, voz sobreIP; Qualidade de Serviço (QoS) das tecnologias de rede."
+    },
+    {
+      "sigaa_id": 5405,
+      "codigo": "G05ROBO0.03",
+      "nome": "ROBÓTICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05ELET0.01 ) )",
+        "codigos": [
+          "G05ELET0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05ROBO0.01 ) )",
+        "codigos": [
+          "G05ROBO0.01"
+        ]
+      },
+      "ementa": "Descrições e transformações: referenciais fixos e móveis e transformações afins.Cinemática direta. Cinemática inversa. Geração de trajetória. Características básicas demanipuladores robóticos. Mecânica de manipuladores robóticos. Estrutura de sistemas decontroles de manipuladores industriais. Estratégias de controle não-linear deposicionamento. Linguagens de programação e programação off-line. Modalidadessensoriais básicas. Planejamento e programação de ações de robôs. Aplicações típicas."
+    },
+    {
+      "sigaa_id": 5285,
+      "codigo": "G05SAPL0.01",
+      "nome": "SENSORES E APLICAÇÕES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05ELET0.01 E G05LSAP0.01 ) )",
+        "codigos": [
+          "G05ELET0.01",
+          "G05LSAP0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Instrumentos de medida. Desempenho de instrumentos. Transdução, transmissão etratamento de sinais. Instrumentos e técnicas de medição de grandezas: deslocamento, nível,presença, movimento, força, torque, pressão, vazão, fluxo de massa, temperatura, fluxo decalor e umidade. Automação da medição. Normas e padrões de instrumentação e de sistemasde controle. Aplicações."
+    },
+    {
+      "sigaa_id": 5289,
+      "codigo": "G05SPMA0.01",
+      "nome": "SISTEMAS DE PRODUÇÃO E MANUFATURA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Processos de manufatura: fundição, plástico, mineração, combustíveis, alimentícia,automobilística. Sistemas de Manufatura: Definição, Níveis e Necessidade da Automação.Sistemas Automatizados de Montagem. Sistemas Automatizados de Armazenamento.Veículos Guiados Automaticamente (AGVs). Monitoramento de Segurança, Diagnósticosde Manutenção, Detecção de Erro e Recuperação. Sistemas Flexíveis de Manufatura (FMS).Layouts: Funcional, Por Produto, Posicional, Contínuo, Celular. Softwares CAD/CAE(produtos): Modelagem Geométrica, Análise de Propriedades de Massa, Verificação deInterferência, Análise de Tolerâncias. Projeto para a Montagem Automatizada. CAPP/CAM(processos)."
+    },
+    {
+      "sigaa_id": 5287,
+      "codigo": "G05TACO0.01",
+      "nome": "TECNOLOGIAS DE AUTOMAÇÃO E CONTROLE",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05TCON0.01 ) )",
+        "codigos": [
+          "G05TCON0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Elementos de automação de processos: sensores, atuadores, controladores esupervisores; técnicas de controle; terminologia de controle e intertravamento; controladoreslógico programáveis (CLP); linguagens de programação de CLP; redes industriais;Integração de sistemas."
+    },
+    {
+      "sigaa_id": 5387,
+      "codigo": "GT05CAC001.1",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO E ARQUITETURAS COMPUTACIONAIS: GESTÃO DE PARQUES COMPUTACIONAIS PARA FINS ACADÊMICOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05RCOM1.01 OU G05RCOM1.02 ) )",
+        "codigos": [
+          "G05RCOM1.01",
+          "G05RCOM1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05RSD004.1 ) )",
+        "codigos": [
+          "GT05RSD004.1"
+        ]
+      },
+      "ementa": "Introdução às imagens de sistemas operacionais; captura de imagens em rede; Inicialização de sistemasoperacionais via rede; Hosts virtualizados, Redes IPv4, PXE booting, protocolo DHCP e proxyDHCP;Introdução e fundamentos do Projeto FOG; Tráfego Unicast, Multicast e Broadcast;"
+    },
+    {
+      "sigaa_id": 6205,
+      "codigo": "GT05CAC002.1",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO E ARQUITETURAS COMPUTACIONAIS: TELECOMUNICAÇÕES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05SDCO0.02 ) )",
+        "codigos": [
+          "G05SDCO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 5DEM.4 ) )",
+        "codigos": [
+          "DEM.4"
+        ]
+      },
+      "ementa": "Conceitos e fundamentos de telecomunicações. Modelo básico e elementos de um sistema de comunicação. Meios de comunicação, canal e portadora. Modulação e demodulação. Comunicação ponto a ponto. Intercomunicação. Comunicação Síncrona e Assíncrona. Protocolos de comunicação serial. Redes de comunicação. Topologias de redes. Endereçamento IP, Protocolos TCP e UDP. Telemetria, transmissão, recepção, armazenamento e processamento de sinais"
+    },
+    {
+      "sigaa_id": 6791,
+      "codigo": "GT05CAC003.1",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO E ARQUITETURAS COMPUTACIONAIS: COMPUTAÇÃO QUÂNTICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO2.02 ) E ( G05GAAL0.01 ) )",
+        "codigos": [
+          "G05AOCO2.02",
+          "G05GAAL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Postulados da mecânica quântica aplicados à informação: qubits, estados, operadores, medição projetiva e composição tensorial. Portas e circuitos quânticos; universalidade e decomposição. Estados emaranhados, base de Bell, no-cloning. Algoritmos canônicos: Deutsch-Jozsa, Grover, Transformada de Fourier Quântica (QFT), Estimativa de Fase (QPE) e visão estrutural de Shor. Conceitos de informação quântica: entropia de von Neumann, fidelidade. Canais ruidosos e operadores de Kraus; simulação de ruído. Introdução à correção de erros (código de repetição e de Shor). Paradigma NISQ, métodos variacionais (VQE, QAOA), transpilation, mapeamento para hardware e experimentação em simuladores e backends na nuvem."
+    },
+    {
+      "sigaa_id": 7130,
+      "codigo": "GT05CAC004.1",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO E ARQUITETURAS COMPUTACIONAIS: CRIPTOGRAFIA QUÂNTICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05ALIN0.01 E GT05FEC005.1 ) )",
+        "codigos": [
+          "G05ALIN0.01",
+          "GT05FEC005.1"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Fundamentosdecriptografiaesegurançada informação; representaçãoemediçãodequbits; estadosnão ortogonais, não clonagem e entrelaçamento; distribuição quântica de chaves: protocolos depreparação e medição e protocolos baseados em entrelaçamento; estimação de parâmetros,reconciliação de informação, verificação de correção, amplificação de privacidade e autenticação;modelos de adversário e pressupostos de segurança; ruído, perdas e imperfeições de dispositivos;introduçãoaoutrasabordagensdedistribuiçãoquânticadechaveseàgeraçãoquânticadenúmerosaleatórios;distinçãoentrecriptografiaquânticaepós-quântica;simulaçãoeanálisedeprotocolos."
+    },
+    {
+      "sigaa_id": 5244,
+      "codigo": "GT05CSA001.1",
+      "nome": "TÓPICOS ESPECIAIS EM CIÊNCIAS SOCIAIS APLICADAS: STARTUPS – COMO DESENVOLVER NEGÓCIOS INOVADORES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Desenvolvimento de negócios inovadores – startups. Clientes e uso dos profutos. Processos para implantar a startup enxuta. Modelagem do Negócio."
+    },
+    {
+      "sigaa_id": 5332,
+      "codigo": "GT05ESO001.1",
+      "nome": "TÓPICOS ESPECIAIS EM ENGENHARIA DE SOFTWARE - MOBILIDADE ACADÊMICA: BASE DE DADOS II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 75,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Modelação e projeto orientados por objetos: Modelação de Objetos, Modelo de Objetos versus Modelo Relacional,Conceitos de Bases de Dados Distribuídas (BDD), Sistemas Centralizados, Arquitetura Cliente/Servidor,Arquitetura Distribuída, Arquitetura Distribuída baseada na Internet, Arquitetura paralela. Replicação de Dados.Fragmentação de Dados. Caraterísticas de uma BDD. Conceção de BDD, Processamento e otimização de questões.BDD heterogéneas. Gestão de BDD. Instalação e configuração de SGBD."
+    },
+    {
+      "sigaa_id": 5389,
+      "codigo": "GT05FEC001.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DA ENGENHARIA DE COMPUTAÇÃO: PROGRAMAÇÃO EM LINUX",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05LAED1.01 OU G05LAED1.02 ) )",
+        "codigos": [
+          "G05LAED1.01",
+          "G05LAED1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCO013.1 ) )",
+        "codigos": [
+          "GT05PCO013.1"
+        ]
+      },
+      "ementa": "Introdução à programação no sistema operacional Linux. Comandos e ferramentas deprogramação do Linux. Programação de scripts em terminal. A linguagem de programaçãoAWK."
+    },
+    {
+      "sigaa_id": 5391,
+      "codigo": "GT05FEC002.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DA ENGENHARIA DE COMPUTAÇÃO: TECNOLOGIAS SOCIAIS DIGITAIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05CAL001.1 ) )",
+        "codigos": [
+          "GT05CAL001.1"
+        ]
+      },
+      "ementa": "Tecnologias Sociais digitais: definição, princípios, impactos. Alternativas tecnologicas ao capital.Produtos, técnicas e/ou metodologias reaplicáveis. Soluções de baixo custo. Metodologia centrada nousuário: coleta de requisitos. Soluções Digitais: realidade aumentada, plataformas financiamentocrowdsourcing, robótica, inteligencia artificial, impressão 3D, aplicativo de compartilhamento de serviços,plataformas open source. Tecnologias da Comunicação e Informação e sua aplicação em problemassociais."
+    },
+    {
+      "sigaa_id": 5917,
+      "codigo": "GT05FEC004.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DE ENGENHARIA DE COMPUTAÇÃO: INTERFACES GRÁFICAS PARA PROJETO DE ENGENHARIA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( G05POOB0.01 )",
+        "codigos": [
+          "G05POOB0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Programação orientada a eventos, construção e personalização de widgets, layouts simples de interfaces, proposta de layout final para interfaces gráficas de eventos UX (user experience)."
+    },
+    {
+      "sigaa_id": 5941,
+      "codigo": "GT05FEC005.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DE ENGENHARIA DE COMPUTAÇÃO: LABORATÓRIO DE MODELAGEM E DESENVOLVIMENTO DE SOFTWARE",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( G05AEDA1.02 )",
+        "codigos": [
+          "G05AEDA1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LMDS0.01 ) )",
+        "codigos": [
+          "G05LMDS0.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Modelagem e Desenvolvimento de Software”, com ênfase na utilização de ferramentas Computer Aided Software Engineering (CASE) para a modelagem dos sistemas, em UML, visando ao desenvolvimento, em linguagem orientada a objetos, de aplicações de média complexidade, desde o levantamento de requisitos à codificação, teste e depuração."
+    },
+    {
+      "sigaa_id": 5942,
+      "codigo": "GT05FEC006.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DE ENGENHARIA DE COMPUTAÇÃO: INTRODUÇÃO A ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05IECO0.01 ) )",
+        "codigos": [
+          "G05IECO0.01"
+        ]
+      },
+      "ementa": "Escopo acadêmico e profissional da engenharia de computação, papel e perfil do engenheiro de computação; aspectos curriculares do curso de Engenharia de Computação; introdução à experimentação e ao desenvolvimento de protótipos e projetos na engenharia de computação"
+    },
+    {
+      "sigaa_id": 5943,
+      "codigo": "GT05FEC007.1",
+      "nome": "TÓPICOS ESPECIAIS EM COMUNICAÇÃO E ARQUITETURAS COMPUTACIONAIS: LABORATÓRIO DE SISTEMAS OPERACIONAIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( G05AOCO2.02 )",
+        "codigos": [
+          "G05AOCO2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( G05SOPE0.02 )",
+        "codigos": [
+          "G05SOPE0.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LSOP0.01 ) )",
+        "codigos": [
+          "G05LSOP0.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Sistemas Operacionais”, com ênfase no estudo, análise e avaliação prática de alguns sistemas operacionais selecionados e no projeto e implementação de um sistema operacional para multiprogramação."
+    },
+    {
+      "sigaa_id": 5944,
+      "codigo": "GT05FEC008.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DE ENGENHARIA DE COMPUTAÇÃO: LABORATÓRIO DE ALGORITMOS E ESTRUTURAS DE DADOS II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA1.02 ) E ( G05LAED1.02 ) )",
+        "codigos": [
+          "G05AEDA1.02",
+          "G05LAED1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( G05AEDA2.02 )",
+        "codigos": [
+          "G05AEDA2.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LAED2.01 ) )",
+        "codigos": [
+          "G05LAED2.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Algoritmos e Estrutura de Dados II”, com ênfase na criação e manipulação de estruturas de dados hierárquicas, utilizando uma linguagem de programação orientada a objetos."
+    },
+    {
+      "sigaa_id": 6200,
+      "codigo": "GT05FEC009.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DA ENGENHARIA DE COMPUTAÇÃO: DESENVOLVIMENTO DE JOGOS EDUCATIVOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 ) )",
+        "codigos": [
+          "G05POOB0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCC012.1 ) )",
+        "codigos": [
+          "GT05PCC012.1"
+        ]
+      },
+      "ementa": "Introdução ao design e desenvolvimento de jogos digitais educativos. Fundamentos deprogramação aplicados a jogos, com foco em lógica de programação, estruturas de controle e manipulação de dados. Utilização de conceitos de programação modular e comunicação entre cliente e servidor. Construção de mecânicas interativas, interfaces gráficas e animações no espaço tridimensional. Persistência de dados para progressão e personalização de jogos. Criação de sistemas de recompensa e monetização. Validação, publicação e análise do impacto social e educativo dos jogos desenvolvidos. Desenvolvimento de projetos práticos que integram tecnologia, aprendizado e impacto social."
+    },
+    {
+      "sigaa_id": 6562,
+      "codigo": "GT05FEC011.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DA ENGENHARIA DE COMPUTAÇÃO: C++ MODERNO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05LPRO0.01 ) E ( G05AEDA2.02 ) )",
+        "codigos": [
+          "G05LPRO0.01",
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Recursos introduzidos nas versões modernas da linguagem C++, a partir do padrão C++11, com ênfase em funcionalidades que ampliam a expressividade, a segurança e o desempenho do código. Tópicos incluem: novos componentes da biblioteca padrão; módulos; dedução de tipos; semântica de transferência e encaminhamento; expressões lambda; gerenciamento de memória; programação genérica e STL; programação concorrente."
+    },
+    {
+      "sigaa_id": 6989,
+      "codigo": "GT05FEC012.1",
+      "nome": "TÓPICOS ESPECIAIS EM FUNDAMENTOS DA ENGENHARIA DE COMPUTAÇÃO: LÓGICA E FUNDAMENTOS PARA COMPUTAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Proposições: valores lógicos, proposições simples e compostas. Conectivos e operações lógicas sobre proposições: negação, conjunção, disjunção, disjunção exclusiva, condicional e bicondicional. Construção de tabelas-verdade, tabela-verdade de uma proposição composta, número de linhas, tautologia, contradições e contingências. Implicação lógica: propriedades, tautologia e equivalência lógica, proposições associadas a uma condicional, negação conjunta e disjunta de duas proposições. Álgebra das proposições. Formas Normais: princípio da dualidade. Argumentos: definição, validade, argumentos válidos e regras de inferência. Cálculo de predicados: quantificadores e variáveis, regras de inferência para o quantificador universal, regras de inferência para o quantificador existencial, teoremas e regras de equivalência dos quantificadores."
+    },
+    {
+      "sigaa_id": 5864,
+      "codigo": "GT05FQU002.1",
+      "nome": "TÓPICOS ESPECIAIS EM FÍSICA E QUÍMICA: FÍSICA EXPERIMENTAL I",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05FEMOFT.01 ) )",
+        "codigos": [
+          "G05FEMOFT.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.025 ) )",
+        "codigos": [
+          "SEM.025"
+        ]
+      },
+      "ementa": "Práticas em laboratório de temas e tópicos nas disciplinas de Física, com ênfase emmecânica e eletromagnetismo."
+    },
+    {
+      "sigaa_id": 5246,
+      "codigo": "GT05HCSA001.1",
+      "nome": "TÓPICOS ESPECIAIS EM HUMANIDADES E CIÊNCIAS SOCIAIS APLICADAS: TECNOLOGIA ASSISTIVA APLICADA À EDUCAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05PCR002.1 ) OU ( GT05PCR002.1 )",
+        "codigos": [
+          "GT05PCR002.1"
+        ]
+      },
+      "ementa": "Por que e para que estudar sobre tecnologia assistiva? Inclusão; Acessibilidade; Tecnologia Assistiva; Inclusão Social e Acessibilidade através da TA; Técnicas de Acessibilidade aplicadas em contextos educacionais:Desenho Universal e Metodologias de Ensino Desenho Universal para a Aprendizagem (DUA)."
+    },
+    {
+      "sigaa_id": 5245,
+      "codigo": "GT05HUM001.1",
+      "nome": "TÓPICOS ESPECIAIS EM HUMANIDADES: TECNOLOGIA ASSISTIVA APLICADA À EDUCAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05PCR002.1 )",
+        "codigos": [
+          "GT05PCR002.1"
+        ]
+      },
+      "ementa": "Por que e para que estudar sobre tecnologia assistiva? Inclusão; Acessibilidade; Tecnologia Assistiva; Inclusão Social e Acessibilidade através da TA; Técnicas de Acessibilidade aplicadas em contextos educacionais:Desenho Universal e Metodologias de Ensino Desenho Universal para a Aprendizagem (DUA)."
+    },
+    {
+      "sigaa_id": 1957,
+      "codigo": "GT05PCO002.1",
+      "nome": "TÓPICOS ESPECIAIS EM PROGRAMAÇÃO DE COMPUTADORES: PROGRAMAÇÃO WEB I",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( SEM.006 ) E ( SEM.007 ) )",
+        "codigos": [
+          "SEM.006",
+          "SEM.007"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( DECOM.57 ) )",
+        "codigos": [
+          "DECOM.57"
+        ]
+      },
+      "ementa": "Arquitetura da Web. Conceitos e aplicações iniciais. Desenvolvimento de páginasWeb utilizando a linguagem de marcação HTML. Criação e uso de arquivos CSSpara aplicação de estilos em páginas Web. Programação em JavaScript.Frameworks de Desenvolvimento Web."
+    },
+    {
+      "sigaa_id": 5333,
+      "codigo": "GT05PCO012.1",
+      "nome": "TÓPICOS ESPECIAIS EM PROGRAMAÇÃO DE COMPUTADORES - MOBILIDADE ACADÊMICA: ADMINISTRAÇÃO DE SISTEMAS E SERVIÇOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 75,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conceitos gerais de administração de sistemas e Tarefas administrativas referentes a: Gestão de dados;administração e gestão de postos de trabalho e servidores; gestão de utilizadores e grupo; gestão de cópias desegurança; recuperação de desastres; gestão de recursos, tarefas automáticas; suporte de utilizadores e educação;monitorização e otimização; documentação de sistema; políticas de segurança."
+    },
+    {
+      "sigaa_id": 2866,
+      "codigo": "GT05PCO1.01",
+      "nome": "TÓPICOS ESPECIAIS EM PROGRAMAÇÃO DE COMPUTADORES: C++ MODERNO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( SEM.100 E SEM.101 E G05SOPE0.01 E G05LSOP0.01 ) OU ( G05LPRO0.01 ) )",
+        "codigos": [
+          "SEM.100",
+          "SEM.101",
+          "G05SOPE0.01",
+          "G05LSOP0.01",
+          "G05LPRO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução ao C++ Moderno; Recursos introduzidos nas versões recentes dalinguagem; Dedução e inspeção de tipo; Referências rvalue, semântica demovimento e encaminhamento perfeito; Expressões lambda; Gerenciamento dememória e ponteiros inteligentes; Programação genérica, STL e concepts; Bibliotecapadrão; Threads e programação concorrente; Módulos."
+    },
+    {
+      "sigaa_id": 6563,
+      "codigo": "GT05PPI004.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: METODOLOGIA DE PESQUISA AMPLIADA, TECNOGÊNESES DA INTELIGÊNCIA TECNOSEMÂNTICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05MCIE0.02 ) E ( G05PPYT0.01 ) )",
+        "codigos": [
+          "G05MCIE0.02",
+          "G05PPYT0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Tecnogênese e Epistemotécnica (Fundamentos filosóficos e técnicos da tecnogênese, Epistemologia digital e racionalidades ampliadas); Large Language Models como operadores epistêmicos (Arquiteturas Transformer, embeddings e classificações ontoepistêmicas, Ecossistemas computacionais com LLMs); Mineração de textos científicos e geração de sínteses (Ferramentas de extração conceitual: RAKE, TF\u0002IDF, BERTopic, BART, Resumos automáticos, mapas conceituais e grafos de conhecimento); Modelagem de agentes inteligentes para pesquisa científica (Prompt engineering, prompt chaining e fluxos recursivos, Frameworks autônomos com LangChain e AutoGPT); Avaliação crítica, validação epistemológica e dilemas éticos (Limites heurísticos das LLMs, Confiabilidade, vieses e ética da automação)"
+    },
+    {
+      "sigaa_id": 6941,
+      "codigo": "GT05PPI005.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: PROJETOS INTEGRADORES PARA SOLUÇÃO DE PROBLEMAS REAIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05ESOF0.01 ) )",
+        "codigos": [
+          "G05ESOF0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05IART0.02 ) )",
+        "codigos": [
+          "G05IART0.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Desenvolvimento de projetos integradores voltados à solução de problemas reais apresentados por professores, pesquisadores, setores institucionais, empresas, órgãos públicos, organizações sociais ou demais atores da comunidade. Levantamento, compreensão e delimitação de problemas. Análise de requisitos, definição de escopo, identificação de usuários e critérios de sucesso. Planejamento de soluções computacionais, tecnológicas ou sociotécnicas. Aplicação integrada de conhecimentos previamente adquiridos no curso de Engenharia de Computação. Desenvolvimento incremental de protótipos, provas de conceito, produtos mínimos viáveis ou soluções aplicadas. Testes, validação e ajustes da solução junto aos demandantes. Documentação técnica, comunicação de resultados e apresentação final. Reflexão crítica sobre viabilidade, limitações, impactos éticos, sociais, profissionais, econômicos e tecnológicos da solução proposta."
+    },
+    {
+      "sigaa_id": 6942,
+      "codigo": "GT05PPI006.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: AVALIAÇÃO DE COMPETÊNCIAS EM ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Estudo da estrutura e do formato de avaliações externas de larga escala aplicadas à formação superior em Engenharia e Computação. Análise de matrizes de competências, habilidades e objetos de conhecimento. Revisão integrada de conteúdos de formação geral, básica, profissionalizante e específica. Leitura, interpretação e resolução comentada de itens objetivos e discursivos. Estratégias de gestão do tempo, argumentação, justificativa técnica e comunicação escrita. Realização de simulados, análise de desempenho e plano individual de melhoria."
+    },
+    {
+      "sigaa_id": 6988,
+      "codigo": "GT05PPI007.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: INTRODUÇÃO À EXPERIMENTAÇÃO EM ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Orientação à concepção, planejamento e construção de projetos experimentais com temáticas pertinentes para a Engenharia de Computação."
+    },
+    {
+      "sigaa_id": 7132,
+      "codigo": "GT05PPI008.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: DESENVOLVIMENTO DE SOFTWARE PARA PROBLEMAS REAIS COM TECNOLOGIAS EMERGENTES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05ESOF0.01 ) )",
+        "codigos": [
+          "G05ESOF0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Vivênciadeproblemas reaisdeorganizaçõesedasociedadepormeiodeumaúnicaequipedeestudantes, estruturada como empresa-escola de desenvolvimento de software. Prospecção eseleção de demanda comdemandante real; diagnóstico, viabilidade, requisitos, priorização edefiniçãodeprodutomínimoviável (MVP).Organizaçãodepapéiseresponsabilidades,acordosdetrabalhoecomunicaçãocompartes interessadas.Gestãoágil doprodutocompráticasdoScrum:ProductBacklog,SprintPlanning,DailyScrum,SprintRevieweSprintRetrospective,adaptadasàdinâmica acadêmica. Gestão visual do fluxo comKanban, limites de trabalho emprogresso eacompanhamento de impedimentos. Colaboração noGitHub: repositório compartilhado, issues,projetos,branches,pull requests, revisãodecódigoe integraçãocontínua.Projeto, implementaçãoincremental, testesautomatizadosemanuais,segurança,acessibilidade,documentaçãoequalidade.Validação com usuários, implantação em ambiente de uso, homologação, transferência deconhecimentoemanutençãoinicial.Avaliaçãodosresultados,daatuaçãoprofissional,daética,daproteçãodedadosedasustentabilidadedasolução."
+    },
+    {
+      "sigaa_id": 5330,
+      "codigo": "GT05RSD001.1",
+      "nome": "TÓPICOS ESPECIAIS EM REDES E SISTEMAS DISTRIBUÍDOS - MOBILIDADE ACADÊMICA: SISTEMAS DISTRIBUÍDOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 75,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A Unidade curricular foca os principais aspetos dos Sistemas distribuídos, tais como perceber os domínios dosSistemas Distribuídos, compreender a necessidade de interoperabilidade dos Sistemas e desenvolver soluçõesdistribuídas de software. Neste último domínio são estudadas algumas das principais tecnologias dedesenvolvimento tais como: Sockets, Brokers, RPC, RMI e Web Services. São igualmente abordadas questões decarácter transversal, como a segurança e tolerância a falhas."
+    },
+    {
+      "sigaa_id": 5331,
+      "codigo": "GT05RSD002.1",
+      "nome": "TÓPICOS ESPECIAIS EM REDES E SISTEMAS DISTRIBUÍDOS - MOBILIDADE ACADÊMICA: SEGURANÇA DE SISTEMAS E REDES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 75,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "É abordada a temática da segurança de sistemas e redes numa perspetiva abrangente, fundamentando-se nasnecessidades organizacionais e individuais até ao domínio prático de configuração e desenvolvimento de soluçõesque sejam capazes de melhorar a segurança. São igualmente abordadas as principais tecnologias de suporte àsegurança tais como: Firewall, IDS, Honeypots, VPN, Fingerprints e Algoritmos de Hash ou Criptosistemas."
+    },
+    {
+      "sigaa_id": 5343,
+      "codigo": "GT05RSD003.1",
+      "nome": "TÓPICOS ESPECIAIS EM REDES E SISTEMAS DISTRIBUÍDOS - MOBILIDADE ACADÊMICA: REDES DE COMUNICAÇÃO II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 75,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Comutação e VLANs. Redes redundantes. Redes Disponíveis e Fiáveis. Segurança da Camada 2. Redes sem Fios.Conceitos e Configuração de Encaminhamento."
+    },
+    {
+      "sigaa_id": 7133,
+      "codigo": "GT05SAH001.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS DE AUTOMAÇÃO E HARDWARE: PROGRAMAÇÃO DE FPGAS UTILIZANDO HDLS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05LSDC0.02 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05LSDC0.02",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Arquitetura de FPGAs e introdução à descrição de hardware; modelagem de lógica concorrente e sequencial; estruturação de ambientes de simulação (DUT e Testbenches). Fluxo de implementação física; projeto em Nível de Transferência de Registradores (RTL); modelagem de Máquinas de Estados Finitos. Práticas da indústria de semicondutores: verificação funcional, análise estática de temporização e inferência de hardware."
+    },
+    {
+      "sigaa_id": 5946,
+      "codigo": "GT05SIN003.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: PESQUISA OPERACIONAL II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( G05SOPE0.02 )",
+        "codigos": [
+          "G05SOPE0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Teoria da decisão; teoria das filas; modelagem e simulação; alguns problemas clássicos de pesquisa operacional envolvendo simulação."
+    },
+    {
+      "sigaa_id": 6201,
+      "codigo": "GT05SIN004.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: VISÃO COMPUTACIONAL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05SSLI0.01 ) )",
+        "codigos": [
+          "G05SSLI0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCC013.1 ) )",
+        "codigos": [
+          "GT05PCC013.1"
+        ]
+      },
+      "ementa": "Conceitos de representação de imagens. Aquisição de imagem. Métodos de filtragem. Conceitos gerais de reconhecimento de padrões. Detetores de bordas. Técnicas de convolução. Métodos de segmentação. Transformações. Métodos de reconhecimento de objetos baseados em modelos. Técnicas de construção de sistemas de visão computacional baseados em IA e integração com hardware."
+    },
+    {
+      "sigaa_id": 6202,
+      "codigo": "GT05SIN005.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: ELEMENTOS FINITOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05CFVR1.01 E G05CFVV1.01 E G05POOB0.01 E G05MNCO0.02 ) )",
+        "codigos": [
+          "G05CFVR1.01",
+          "G05CFVV1.01",
+          "G05POOB0.01",
+          "G05MNCO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Revisão de conceitos de álgebra vetorial. Conceitos de Cálculo vetorial: gradiente, divergente e rotacional; Teoremas de Gauss, de Stokes e de Helmholtz; Conceituação física de campos escalares e vetoriais no âmbito do Eletromagnetismo; Formulações matemáticas para problemas de contorno: Formulação Forte e Formulação Fraca; Método dos Resíduos Ponderados e Método de Galerkin; Método de Elementos Finitos em duas dimensões: Determinação das Formulações Forte, Fraca e de Galerkin, Cálculo das contribuições elementares, Técnicas de programação básicas para o método de Elementos Finitos; Discretização de Domínio: Introdução à geração de malhas, Tipos de Elementos: unidimensionais, bidimensionais e tridimensionais, Funções de forma e Formulação isoparamétrica."
+    },
+    {
+      "sigaa_id": 6203,
+      "codigo": "GT05SIN006.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: INTRODUÇÃO A OTIMIZAÇÃO EVOLUCIONÁRIA APLICADA NA ENGENHARIA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05CFVR1.01 E G05CFVV1.01 E G05POOB0.01 E G05MNCO0.02 ) )",
+        "codigos": [
+          "G05CFVR1.01",
+          "G05CFVV1.01",
+          "G05POOB0.01",
+          "G05MNCO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conceitos básicos de otimização, evolução e seleção natural; Algoritmos Genéticos: conceituação, fundamentos matemáticos, aspectos computacionais, ambientes e técnicas de programação; Introdução à Programação Evolucionária. Introdução à Estratégia Evolutiva;Estudo e implementação de estratégias evolutivas em problemas mono-objetivos; Introdução à Otimização Evolutiva Multiobjetivo: conceito de dominância, espaços de variáveis e de objetivo, fronteira de Pareto. Algoritmos NSGA-II e SPEA-2; Aplicações em problemas de engenharia."
+    },
+    {
+      "sigaa_id": 6204,
+      "codigo": "GT05SIN007.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: INTRODUÇÃO A OTIMIZAÇÃO NÃO LINEAR APLICADA NA ENGENHARIA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05CFVR1.01 E G05CFVV1.01 E G05POOB0.01 E G05MNCO0.02 ) )",
+        "codigos": [
+          "G05CFVR1.01",
+          "G05CFVV1.01",
+          "G05POOB0.01",
+          "G05MNCO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Revisão de conceitos de álgebra vetorial. Conceitos de Cálculo vetorial: gradiente, divergente e rotacional; Teoremas de Gauss, de Stokes e de Helmholtz; Conceituação física de campos escalares e vetoriais no âmbito do Eletromagnetismo; Formulações matemáticas para problemas de contorno: Formulação Forte e Formulação Fraca; Método dos Resíduos Ponderados e Método de Galerkin; Método de Elementos Finitos em duas dimensões: Determinação das Formulações Forte, Fraca e de Galerkin, Cálculo das contribuições elementares, Técnicas de programação básicas para o método de Elementos Finitos; Discretização de Domínio: Introdução à geração de malhas, Tipos de Elementos: unidimensionais, bidimensionais e tridimensionais, Funções de forma e Formulação isoparamétrica."
+    },
+    {
+      "sigaa_id": 6565,
+      "codigo": "GT05SIN009.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: DESENHO DE FÁRMACOS COM O AUXÍLIO DO COMPUTADOR E INTELIGÊNCIA ARTIFICIAL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 90,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05ICOM0.01 ) )",
+        "codigos": [
+          "G05ICOM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Estudo introdutório do processo de descoberta e desenvolvimento de fármacos com ênfase em métodos computacionais. Representação molecular, bancos de dados químicos e farmacológicos. Fundamentos de quimioinformática e bioinformática aplicados ao design de fármacos. Técnicas de modelagem molecular, docking, dinâmica molecular e triagem virtual. Aplicações de inteligência artificial e aprendizado de máquina no reposicionamento de fármacos. Avaliação crítica de ferramentas computacionais. Aspectos éticos e sociais do uso da IA na área da saúde."
+    },
+    {
+      "sigaa_id": 6792,
+      "codigo": "GT05SIN010.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: MODELAGEM MOLECULAR E DESCOBERTA COMPUTACIONAL DE FÁRMACOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA2.02 ) )",
+        "codigos": [
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Visão geral do processo de descoberta de fármacos e abordagem Computer-Aided Drug Design(CADD). Representações e formatos moleculares (SMILES, InChI, PDB) e inspeção estrutural no Chimera. Bancos de dados químicos e farmacológicos (DrugBank, ChEMBL, ZINC) e critérios de seleção de alvos. Preparação de proteínas e bibliotecas de ligantes: limpeza, protonação, remoção de água/ligantes, filtros de drug-likeness e conversão para formatos de docking (PDBQT). Fundamentos e execução de docking molecular com AutoDock Vina e DOCK 6, incluindo geração de grids e parâmetros flexíveis. Estratégias de consensus docking e construção de pipelines automatizados. Validação e avaliação de docking (ROC, AUC, Enrichment Factor) e análise de scores e poses. Modelagem por homologia aplicada a alvos sem estrutura. Introdução à Dinâmica Molecular. Boas práticas, limitações e estudo de caso integrado com mini-projeto."
+    },
+    {
+      "sigaa_id": 6938,
+      "codigo": "GT05SIN011.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: APRENDIZADO DE MÁQUINA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05GAAL0.01 ) E ( G05AEDA2.02 ) )",
+        "codigos": [
+          "G05GAAL0.01",
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conceitos básicos e paradigmas de aprendizagem: supervisionada, não supervisionada, semi supervisionada e por reforço; pré-processamento e engenharia de atributos; análise exploratória de dados; técnicas de regressão e classificação: regressão linear e logística, árvores de decisão, k-NN, NaïveBayes, Support VectorMachines e ensemblemethods (L1/L2); técnicas de redução de dimensionalidade: PCA, tSNE, LDA e seleção de características/atributos; métodos de agrupamento: k-means, clusterhierarquico e DBSCAN; ajuste e regularização de modelos (tuning e hiperparametrização); aplicações em aprendizado de máquina"
+    },
+    {
+      "sigaa_id": 6939,
+      "codigo": "GT05SIN012.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: VEÍCULOS AUTÔNOMOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SSLI0.01 ) )",
+        "codigos": [
+          "G05SSLI0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução à robótica móvel e aos veículos autônomos, histórico, perspectivas de pesquisa na área; Tipos e configurações de veículos autônomos; Ambientes de simulação; Percepção, sensores, fusão sensorial; Modelo cinemático, espaço de trabalho, restrições de movimento, modelo dinâmico e controle de veículos autônomos; Localização, planejamento de movimento, navegação, desvio de obstáculos, algoritmos de navegação."
+    },
+    {
+      "sigaa_id": 6940,
+      "codigo": "GT05SIN013.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: OTIMIZAÇÃO MULTI-OBJETIVO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POPE0.01 ) )",
+        "codigos": [
+          "G05POPE0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Fundamentos e técnicas para construção de algoritmos heurísticos aplicados à otimização multiobjetivo; conceitos de dominância de Pareto e fronteira de Pareto; heurísticas construtivas e estratégias de inicialização para problemas com múltiplos objetivos; funções devizinhança e estruturas de vizinhança em contextos multiobjetivo; busca local multiobjetivo; soluções ótimas de Pareto e análise de trade-offs; meta-heurísticas multiobjetivo, incluindo algoritmos evolutivos (como NSGA-II e SPEA2) e métodos baseados em decomposição; indicadores de qualidade (hipervolume, IGD, espaçamento); aplicações em problemas clássicos de otimização combinatória multiobjetivo."
+    },
+    {
+      "sigaa_id": 6987,
+      "codigo": "GT05SIN014.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: ROBÓTICA GENERATIVA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SSLI0.01 ) E ( G05ICOM0.01 ) )",
+        "codigos": [
+          "G05SSLI0.01",
+          "G05ICOM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução à Robótica Generativa. Fundamentos da Robótica. Programação de Robôs. Inteligência Artificial e Robótica. Robótica Generativa e IA. Redes Generativas Adversárias em manipuladores robóticos. Visão computacional associada à Robótica Generativa. Projetos Práticos. Outras aplicações."
+    },
+    {
+      "sigaa_id": 7131,
+      "codigo": "GT05SIN015.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: ESTRATÉGIAS EM APRENDIZADO DE MÁQUINA E APLICAÇÕES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05GAAL0.01 E G05AEDA2.02 ) )",
+        "codigos": [
+          "G05GAAL0.01",
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Fundamentos do aprendizado de máquina: formulação de problemas, generalização, paradigmas deaprendizagem e aspectos estatísticos. Análise exploratória, qualidade dos dados, pré-processamento,engenhariaeseleçãodeatributos.Aprendizadosupervisionado: regressão lineare logística, k-vizinhosmaispróximos,NaiveBayes,árvoresdedecisão, florestasaleatórias,métodosdeconjunto,máquinasdevetoresdesuportee introduçãoaredesneuraisartificiais.Aprendizadonãosupervisionado: agrupamentopor k-means,hierárquico e DBSCAN; redução de dimensionalidade por PCA e técnicas de visualização. Avaliaçãoexperimental:particionamento,validaçãocruzada,métricasderegressãoeclassificação,desbalanceamentodeclasses, prevenção de vazamento de dados, regularização, ajuste de hiperparâmetros e interpretação demodelos. Introduçãoaoaprendizadosemissupervisionadoepor reforço. Desenvolvimentodeexperimentoscomputacionaiseprojetoaplicadocomanálisecrítica,reprodutibilidadeeconsideraçõeséticas."
+    },
+    {
+      "sigaa_id": 7134,
+      "codigo": "GT05SIN016.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: DESENVOLVIMENTO DE APLICAÇÕES COM IA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA2.02 ) )",
+        "codigos": [
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Usoprofissionaldeinteligênciaartificialnodesenvolvimentodesoftware.AssistentesdeprogramaçãoeusocríticodecódigogeradoporIA.Engenhariadepromptsaplicadaàprogramação,depuração,documentação, testeserevisãodecódigo.VersionamentoecolaboraçãocomGit/GitHub,branches, issues,pull requests,revisãoporpares,proteçãodabranchprincipaleintegraçãocontínua.ConsumoeintegraçãodemodeloseserviçosdeIAporAPIseusodemodeloslocaisepré-treinados.Saídasestruturadas,automaçãodetarefas,embeddings,buscasemântica,geraçãoaumentadaporrecuperação(RAG), toolcallingeagentessimples.Desenvolvimentodeaplicaçõescombackend, interfacesepersistênciadedados.Testesautomatizados,conteinerizaçãoeimplantação.Avaliaçãodequalidade,segurança,privacidade,custo, latência,confiabilidadeelimitações.Desenvolvimentodeprojetointegrador."
+    },
+    {
+      "sigaa_id": 7135,
+      "codigo": "GT05SIN017.1",
+      "nome": "TÓPICOS ESPECIAIS EM SISTEMAS INTELIGENTES: APRENDIZADO PROFUNDO (DEEP LEARNING)",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - NG - BELO HORIZONTE - 11.56.03",
+      "prerequisitos": {
+        "expressao": "( ( G05ICOM0.01 ) )",
+        "codigos": [
+          "G05ICOM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Fundamentosderedesneuraisartificiaiseaprendizadoprofundo.Perceptronmulticamadas,retropropagaçãoeotimização.Regularizaçãoeestratégiasdetreinamentoderedesprofundas.Redesneuraisconvolucionaiseaprendizadoportransferência.Autoencoderseaprendizadoderepresentações. Modelos sequenciais. Mecanismos de atenção e Transformers. Tópicosavançadosemaprendizadoprofundo, interpretabilidadeeaplicações.Projeto, implementação,treinamentoeavaliaçãodemodelosutilizandoferramentascomputacionaiscontemporâneas."
+    },
+    {
+      "sigaa_id": 3841,
+      "codigo": "G05CFVR1.01",
+      "nome": "CÁLCULO COM FUNÇÕES DE UMA VARIÁVEL REAL",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 90,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( SEM.002 ) OU ( G08CAL1 )",
+        "codigos": [
+          "SEM.002",
+          "G08CAL1"
+        ]
+      },
+      "ementa": "Funções Reais: polinomiais, modulares, exponenciais e logarítmicas,trigonométricas e trigonométricas inversas. Limites e continuidade. Derivadas: conceito, regras de derivação e diferenciais. Aplicações de derivadas: taxas relacionadas, esboço de gráficos e otimização. Primitivas elementares."
+    },
+    {
+      "sigaa_id": 5171,
+      "codigo": "G05CSPEC0.02",
+      "nome": "CONTEXTO SOCIAL E PROFISSIONAL DA ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05CSPEC0.01 ) )",
+        "codigos": [
+          "G05CSPEC0.01"
+        ]
+      },
+      "ementa": "O curso de Engenharia de Computação e o espaço de atuação do Engenheiro de Computação; cenários da Engenharia de Computação no Brasil e no mundo; conceituação e áreas da Engenharia de Computação; o sistema profissional da Engenharia de Computação: regulamentos, normas e ética profissional; desenvolvimento tecnológico e o processo de estudo e de pesquisa; interação com outros ramos da área tecnológica; mercado de trabalho; ética e cidadania."
+    },
+    {
+      "sigaa_id": 3785,
+      "codigo": "G05FITE0.01",
+      "nome": "FILOSOFIA DA TECNOLOGIA",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G08FITE0.01 OU G11FTEC1.01 OU G04FTEC0.01 OU 2DG.012 OU FILTECN411 OU HCA02608 OU DFG.29 OU G08FILT OU G00FILT OU SEM.015 OU 7CECOM.015 OU G09FILT OU 4ENGM.607 ) )",
+        "codigos": [
+          "G08FITE0.01",
+          "G11FTEC1.01",
+          "G04FTEC0.01",
+          "FILTECN411",
+          "HCA02608",
+          "DFG.29",
+          "G08FILT",
+          "G00FILT",
+          "SEM.015",
+          "CECOM.015",
+          "G09FILT",
+          "ENGM.607"
+        ]
+      },
+      "ementa": "Estudo dos fundamentos filosóficos necessários à compreensão da tecnologia, tratando de questões ontológicas, epistemológicas, estéticas, éticas e políticas, abordando: a distinção entre o natural e o artificial, bem como o lugar ocupado pela produção técnica/tecnológica entre as áreas do conhecimento; o domínio humano da natureza por meio dos saberes técnicos e científicos e suas consequências; a relação da tecnologia com o trabalho, compreendido como atividade humana fundamental para produção dos meios de vida; a subordinação dos desenvolvimentos tecnológicos ao modo de produção capitalista; a crítica à modernidade e à tecnociência."
+    },
+    {
+      "sigaa_id": 3850,
+      "codigo": "G05GAAL0.01",
+      "nome": "GEOMETRIA ANALÍTICA E ÁLGEBRA LINEAR",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 2DB.004 OU 4ENGM.108 OU G04GAAV0.01 OU G09GEOAAV OU SEM.003 OU G08GEOAAV OU G00GEOAAV OU 2DB.004 OU MAT02 OU 4EAI.103 OU 7CECOM.002 ) )",
+        "codigos": [
+          "ENGM.108",
+          "G04GAAV0.01",
+          "G09GEOAAV",
+          "SEM.003",
+          "G08GEOAAV",
+          "G00GEOAAV",
+          "MAT02",
+          "EAI.103",
+          "CECOM.002"
+        ]
+      },
+      "ementa": "Matrizes, sistemas de equações lineares e determinantes. Álgebra vetorial. Retas e planos. Espaços vetoriais em R2 e R3. Autovalores e autovetores de matrizes. Diagonalização de matrizes. Cônicas."
+    },
+    {
+      "sigaa_id": 5118,
+      "codigo": "G05IPCO0.01",
+      "nome": "INTRODUÇÃO À PROGRAMAÇÃO DE COMPUTADORES",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LIPC0.01 ) )",
+        "codigos": [
+          "G05LIPC0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05FEC003.1 E SEM.006 ) )",
+        "codigos": [
+          "GT05FEC003.1",
+          "SEM.006"
+        ]
+      },
+      "ementa": "Introdução à lógica; álgebra e funções booleanas; algoritmos estruturados: tipos dedados e variáveis, operadores aritméticos e expressões aritméticas; operadores lógicos e expressões lógicas; estruturas de controle; funções e procedimentos, passagem de parâmetros, entrada e saída de dados; estruturas de dados; criação de arquivos de cabeçalho; organização e manipulação de arquivos; alocação dinâmica de memória, referências"
+    },
+    {
+      "sigaa_id": 5119,
+      "codigo": "G05LIPC0.01",
+      "nome": "LABORATÓRIO DE INTRODUÇÃO À PROGRAMAÇÃO DE COMPUTADORES",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05IPCO0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LPCO1.01 ) OU ( SEM.007 ) )",
+        "codigos": [
+          "G05LPCO1.01",
+          "SEM.007"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Introdução àProgramação de Computadores” utilizando uma linguagem de programação"
+    },
+    {
+      "sigaa_id": 5117,
+      "codigo": "G05MDIS0.02",
+      "nome": "MATEMÁTICA DISCRETA",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MDIS0.01 ) )",
+        "codigos": [
+          "G05MDIS0.01"
+        ]
+      },
+      "ementa": "Lógica proposicional e lógica de predicados; padrões de prova: prova por indução,prova por casos, redução ao absurdo; indução matemática e recursão; conjuntos; álgebra dos conjuntos; relações de equivalência e de ordem; funções; estruturas algébricas; princípio fundamental da contagem; relações."
+    },
+    {
+      "sigaa_id": 3858,
+      "codigo": "G05CFVV1.01",
+      "nome": "CÁLCULO COM FUNÇÕES DE VÁRIAS VARIÁVEIS I",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05CFVR1.01 E G05GAAL0.01 ) )",
+        "codigos": [
+          "G05CFVR1.01",
+          "G05GAAL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.003 E SEM.011 ) )",
+        "codigos": [
+          "SEM.003",
+          "SEM.011"
+        ]
+      },
+      "ementa": "Coordenadas polares. Superfícies quádricas. Funções reais de várias variáveis: limites, continuidade, gráficos, curvas e superfícies de níveis. Derivadas parciais: conceito, cálculo e aplicações. Introdução aos Números Complexos e Fórmula de Euler."
+    },
+    {
+      "sigaa_id": 3849,
+      "codigo": "G05FMEC0.01",
+      "nome": "FUNDAMENTOS DE MECÂNICA",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05CFVR1.01 E G05GAAL0.01 ) OU ( SEM.002 ) )",
+        "codigos": [
+          "G05CFVR1.01",
+          "G05GAAL0.01",
+          "SEM.002"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.009 ) OU ( 2DB.019 ) OU ( G08FIS1 ) )",
+        "codigos": [
+          "SEM.009",
+          "G08FIS1"
+        ]
+      },
+      "ementa": "Cinemática em uma dimensão e no espaço; princípios da dinâmica; aplicações das leis de Newton; trabalho e energia mecânica; conservação da energia; momento linear e conservação do momento linear; momento angular e conservação do momento angular; dinâmica dos corpos rígidos. Equilíbrio e Elasticidade"
+    },
+    {
+      "sigaa_id": 3853,
+      "codigo": "G05INSE0.01",
+      "nome": "INTEGRAÇÃO E SÉRIES",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05CFVR1.01 ) )",
+        "codigos": [
+          "G05CFVR1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.002 E SEM.031 ) OU ( G08CAL1 E SEM.031 ) )",
+        "codigos": [
+          "SEM.002",
+          "SEM.031",
+          "G08CAL1"
+        ]
+      },
+      "ementa": "Integrais definidas: conceito, Teorema Fundamental do Cálculo e aplicações. Integrais indefinidas: conceito e métodos de integração. Integrais impróprias. Sequências e séries numéricas. Séries de potências, séries de Taylor e aplicações."
+    },
+    {
+      "sigaa_id": 3763,
+      "codigo": "G05INSO0.01",
+      "nome": "INTRODUÇÃO À SOCIOLOGIA",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05ISOC0.01 OU G11ISOC1.01 OU G00ISOC1.01 OU G04ISOC0.01 OU 2DG.024 OU HCA04 OU 7CECOM.100 OU G00INTS OU SEM.020 OU DFG.38 OU G09INTS OU G08INTS OU G08ISOCI0.01 OU 4ENGM.209 ) )",
+        "codigos": [
+          "G05ISOC0.01",
+          "G11ISOC1.01",
+          "G00ISOC1.01",
+          "G04ISOC0.01",
+          "HCA04",
+          "CECOM.100",
+          "G00INTS",
+          "SEM.020",
+          "DFG.38",
+          "G09INTS",
+          "G08INTS",
+          "G08ISOCI0.01",
+          "ENGM.209"
+        ]
+      },
+      "ementa": "Estudo dos fundamentos da teoria social sobre o mundo do trabalho necessários à compreensão dos fenômenos concernentes às relações de trabalho no capitalismo do século XXI, sob a égide do neoliberalismo, abordando: as metamorfoses do mundo do trabalho e do processo de produção envolvendo a Ciência, a Técnica e a Tecnologia; as novas formas de acumulação do capital nas sociedades contemporâneas; as mutações sociotécnicas e os impactos da globalização nas relações de trabalho; a reestruturação produtiva; a flexibilização e precarização das relações de trabalho e o desemprego; a ideologia do empreendedorismo; a nova sociabilidade do trabalhador e as trajetórias laborais; a divisão do trabalho impactada pelas relações de classe, de gênero, étnico-raciais e geracionais."
+    },
+    {
+      "sigaa_id": 5121,
+      "codigo": "G05LPOO0.01",
+      "nome": "LABORATÓRIO DE PROGRAMAÇÃO ORIENTADA A OBJETOS",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05POOB0.01 ) )",
+        "codigos": [
+          "G05POOB0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.019 ) )",
+        "codigos": [
+          "SEM.019"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “ProgramaçãoOrientada a Objetos”"
+    },
+    {
+      "sigaa_id": 5123,
+      "codigo": "G05LSDC0.02",
+      "nome": "LABORATÓRIO DE SISTEMAS DIGITAIS PARA COMPUTAÇÃO",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05SDCO0.02 ) )",
+        "codigos": [
+          "G05SDCO0.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LSDC0.01 ) OU ( G05LSDG1.01 ) OU ( SEM.013 ) )",
+        "codigos": [
+          "G05LSDC0.01",
+          "G05LSDG1.01",
+          "SEM.013"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “SistemasDigitais Para Computação”."
+    },
+    {
+      "sigaa_id": 1572,
+      "codigo": "G05MCIE0.02",
+      "nome": "METODOLOGIA CIENTÍFICA",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MCIE0.01 ) OU ( SEM.021 ) OU ( 2DG.003 ) OU ( G09METC ) )",
+        "codigos": [
+          "G05MCIE0.01",
+          "SEM.021",
+          "G09METC"
+        ]
+      },
+      "ementa": "Conceito de ciência. Pesquisa em ciência e tecnologia. Tipos de conhecimento. Epistemologia das ciências. Métodos de pesquisa. Produção da pesquisa científica."
+    },
+    {
+      "sigaa_id": 5120,
+      "codigo": "G05POOB0.01",
+      "nome": "PROGRAMAÇÃO ORIENTADA À OBJETOS",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LPOO0.01 ) )",
+        "codigos": [
+          "G05LPOO0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05PCOM2.01 ) OU ( SEM.018 ) )",
+        "codigos": [
+          "G05PCOM2.01",
+          "SEM.018"
+        ]
+      },
+      "ementa": "Conceitos de orientação a objetos: tipos abstratos de dados, objetos, classes, métodos,visibilidade, escopo, encapsulamento, associações de classes, estruturas todo-parte e generalização-especialização, interfaces; herança de interface e de classe, polimorfismo, sobrecarga, invocação de métodos; aplicações em uma linguagem de programação orientada a objetos; noções de modelagem de sistemas usando UML: diagrama de classes e de interação"
+    },
+    {
+      "sigaa_id": 5122,
+      "codigo": "G05SDCO0.02",
+      "nome": "SISTEMAS DIGITAIS PARA COMPUTAÇÃO",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LSDC0.02 ) )",
+        "codigos": [
+          "G05LSDC0.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05SDCO0.01 ) OU ( G05SDIG1.01 ) OU ( SEM.012 ) )",
+        "codigos": [
+          "G05SDCO0.01",
+          "G05SDIG1.01",
+          "SEM.012"
+        ]
+      },
+      "ementa": "Introdução aos sistemas digitais; Sistemas numéricos: representação e aritméticanas bases: decimal, binária, octal e hexadecimal; análise e projeto de circuitoscombinacionais, aritméticos e sequenciais."
+    },
+    {
+      "sigaa_id": 5124,
+      "codigo": "G05AEDA1.02",
+      "nome": "ALGORITMOS E ESTRUTURAS DE DADOS I",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 E G05LPOO0.01 ) )",
+        "codigos": [
+          "G05POOB0.01",
+          "G05LPOO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LAED1.02 ) )",
+        "codigos": [
+          "G05LAED1.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05AEDA1.01 ) OU ( G00AEDAE.01 ) )",
+        "codigos": [
+          "G05AEDA1.01",
+          "G00AEDAE.01"
+        ]
+      },
+      "ementa": "Computabilidade, introdução à avaliação da complexidade de algoritmos; técnicas deprojeto e análise de algoritmo; estruturas de dados lineares: listas, pilhas, filas; algoritmos para manipulação e ordenação de dados em estruturas lineares: busca, inserção, eliminação, percurso e ordenação; alocação dinâmica de memória. Encadeamento em listas e tabelas. Tabelas de dispersão. Processamento de cadeias de caracteres."
+    },
+    {
+      "sigaa_id": 5126,
+      "codigo": "G05AOCO1.02",
+      "nome": "ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES I",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SDCO0.02 E G05LSDC0.02 ) )",
+        "codigos": [
+          "G05SDCO0.02",
+          "G05LSDC0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LAOC1.02 ) )",
+        "codigos": [
+          "G05LAOC1.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05AOCO1.01 ) )",
+        "codigos": [
+          "G05AOCO1.01"
+        ]
+      },
+      "ementa": "Histórico dos computadores digitais; níveis de abstração; blocos funcionais:processadores, memórias primária e secundária, entrada/saída; nível lógico-digital: circuitos digitais básicos, circuitos de memória, circuitos de microprocessadores e barramentos, interfaceamento; nível de microarquitetura, microprogramas; exemplo de uma microarquitetura."
+    },
+    {
+      "sigaa_id": 3866,
+      "codigo": "G05CFVV2.01",
+      "nome": "CÁLCULO COM FUNÇÕES DE VÁRIAS VARIÁVEIS II",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05INSE0.01 E G05CFVV1.01 ) )",
+        "codigos": [
+          "G05INSE0.01",
+          "G05CFVV1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.011 ) OU ( G08CAL2 ) )",
+        "codigos": [
+          "SEM.011",
+          "G08CAL2"
+        ]
+      },
+      "ementa": "Integrais duplas: conceito, cálculo, mudanças de coordenadas cartesianas para polares e aplicações. Integrais triplas: conceito, cálculo, mudanças de coordenadas cartesianas para cilíndricas e esféricas, e aplicações. Comprimento de arco de curva parametrizada. Campos vetoriais, campo gradiente, Rotacional e Divergente. Integrais curvilíneas e de superfície. Teoremas integrais: Green, Gauss e Stokes."
+    },
+    {
+      "sigaa_id": 3859,
+      "codigo": "G05EDOR0.01",
+      "nome": "EQUAÇÕES DIFERENCIAIS ORDINÁRIAS",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05INSE0.01 E G05CFVV1.01 ) )",
+        "codigos": [
+          "G05INSE0.01",
+          "G05CFVV1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( SEM.022 ) OU ( 2DB.015 ) OU ( G08CAL3 )",
+        "codigos": [
+          "SEM.022",
+          "G08CAL3"
+        ]
+      },
+      "ementa": "Equações diferenciais ordinárias de primeira ordem: resolução e aplicações; Equações diferenciais ordinárias de segunda ordem: resolução e aplicações; e Equações diferenciais ordinárias de ordem superior; sistemas de equações Diferenciais; Transformada de Laplace e sua aplicação em equações diferenciais."
+    },
+    {
+      "sigaa_id": 3861,
+      "codigo": "G05FEMOFT.01",
+      "nome": "FÍSICA EXPERIMENTAL - MECÂNICA, OSCILAÇÕES, FLUIDOS E TERMODINÂMICA-(MOFT)",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05FMEC0.01 ) )",
+        "codigos": [
+          "G05FMEC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05FOFT0.01 ) )",
+        "codigos": [
+          "G05FOFT0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Práticas em laboratório de temas e tópicos abordados nas disciplinas básicas de Física, mais especificamente, experimentos nas áreas de Mecânica, Oscilações, Fluidos e Termodinâmica."
+    },
+    {
+      "sigaa_id": 3862,
+      "codigo": "G05FOFT0.01",
+      "nome": "FUNDAMENTOS DE OSCILAÇÕES, FLUIDOS E TERMODINÂMICA - (OFT)",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05FMEC0.01 ) )",
+        "codigos": [
+          "G05FMEC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05EDOR0.01 E G05FEMOFT.01 ) )",
+        "codigos": [
+          "G05EDOR0.01",
+          "G05FEMOFT.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.033 ) )",
+        "codigos": [
+          "SEM.033"
+        ]
+      },
+      "ementa": "Estática e dinâmica dos fluidos; Movimento periódico; Ondas Mecânicas; Som e Audição; Temperatura; calor; 1ª e 2ª leis da termodinâmica; Propriedade dos gases; Teoria cinética dos gases; Transferência de calor e massa"
+    },
+    {
+      "sigaa_id": 5125,
+      "codigo": "G05LAED1.02",
+      "nome": "LABORATÓRIO DE ALGORITMOS E ESTRUTURAS DE DADOS I",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 E G05LPOO0.01 ) )",
+        "codigos": [
+          "G05POOB0.01",
+          "G05LPOO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05AEDA1.02 ) )",
+        "codigos": [
+          "G05AEDA1.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LAED1.01 ) OU ( G00LAED1.01 ) )",
+        "codigos": [
+          "G05LAED1.01",
+          "G00LAED1.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Algoritmos eEstrutura de Dados I”, com ênfase na criação e manipulação de estruturas de dados básicas lineares e dinâmicas, métodos de ordenação, heaps e tabelas de dispersão"
+    },
+    {
+      "sigaa_id": 5127,
+      "codigo": "G05LAOC1.02",
+      "nome": "LABORATÓRIO DE ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES I",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SDCO0.02 E G05LSDC0.02 ) )",
+        "codigos": [
+          "G05SDCO0.02",
+          "G05LSDC0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05AOCO1.02 ) )",
+        "codigos": [
+          "G05AOCO1.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LAOC1.01 ) )",
+        "codigos": [
+          "G05LAOC1.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Laboratório deArquitetura e Organização de Computadores I”."
+    },
+    {
+      "sigaa_id": 5130,
+      "codigo": "G05ACEL0.01",
+      "nome": "ANÁLISE DE CIRCUITOS ELÉTRICOS",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05FELE1.01 ) )",
+        "codigos": [
+          "G05FELE1.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05SPP001.1 ) OU ( G05CELE0.01 ) OU ( SEM.037 ) )",
+        "codigos": [
+          "GT05SPP001.1",
+          "G05CELE0.01",
+          "SEM.037"
+        ]
+      },
+      "ementa": "Introdução à análise de circuitos. Grandezas elétricas. Circuitos resistivos. Lei deOhm. Lei de Kirchoff. Fontes dependentes e independentes. Elementos em série e paralelo. Análise nodal e de laços. Superposição. Teoremas de Thevenin e Norton. Máxima transferência de Potência. Circuitos reativos. Resposta em frequência. Análise senoidal. Filtros passivos. Quadripolos."
+    },
+    {
+      "sigaa_id": 5128,
+      "codigo": "G05AEDA2.02",
+      "nome": "ALGORITMOS E ESTRUTURAS DE DADOS II",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA1.02 E G05LAED1.02 ) )",
+        "codigos": [
+          "G05AEDA1.02",
+          "G05LAED1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05AEDA2.01 ) OU ( G00AEDA2.01 ) )",
+        "codigos": [
+          "G05AEDA2.01",
+          "G00AEDA2.01"
+        ]
+      },
+      "ementa": "Estruturas de dados hierárquicas: árvores e suas variantes; árvores binárias de busca; árvores binárias balanceadas; listas de prioridades; árvores B; árvores digitais; estruturas auto ajustáveis; noções de grafos; busca em largura e profundidade; algoritmos para manipulação de estruturas de dados hierárquicas: busca, inserção, eliminação, percurso e ordenação; árvore geradora mínima; caminho mais curto, grafos planares e coloração em grafos."
+    },
+    {
+      "sigaa_id": 5131,
+      "codigo": "G05AOCO2.02",
+      "nome": "ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO1.02 E G05LAOC1.02 ) )",
+        "codigos": [
+          "G05AOCO1.02",
+          "G05LAOC1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LAOC2.02 ) )",
+        "codigos": [
+          "G05LAOC2.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05AOCO2.01 ) )",
+        "codigos": [
+          "G05AOCO2.01"
+        ]
+      },
+      "ementa": "Nível do conjunto de instruções: formatos de instrução, endereçamento, tipos deinstruções e controle de fluxo; nível de montagem: montagem, macros, ligação ecarregamento; exemplos de processadores comerciais."
+    },
+    {
+      "sigaa_id": 3874,
+      "codigo": "G05FEEL1.01",
+      "nome": "FÍSICA EXPERIMENTAL - ELETROMAGNETISMO",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( ( G05FELE1.01 ) )",
+        "codigos": [
+          "G05FELE1.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.025 E GT05FQU001.1 ) )",
+        "codigos": [
+          "SEM.025",
+          "GT05FQU001.1"
+        ]
+      },
+      "ementa": "Práticas em laboratório de temas e tópicos abordados nas disciplinas básicas de Física, mais especificamente, experimentos na área de Eletromagnetismo."
+    },
+    {
+      "sigaa_id": 3873,
+      "codigo": "G05FELE1.01",
+      "nome": "FUNDAMENTOS DE ELETROMAGNETISMO",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05FOFT0.01 E G05CFVV1.01 ) )",
+        "codigos": [
+          "G05FOFT0.01",
+          "G05CFVV1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05FEEL1.01 ) )",
+        "codigos": [
+          "G05FEEL1.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( 2DB.020 ) OU ( 4ENGM.301 ) OU ( SEM.024 ) OU ( FSQ05 ) OU ( G00FIS2 ) OU ( FISII460 ) OU ( 7CECOM.021 ) OU ( G09FIS2 ) OU ( DFG.20 ) OU ( G08FIS2 ) )",
+        "codigos": [
+          "ENGM.301",
+          "SEM.024",
+          "FSQ05",
+          "G00FIS2",
+          "FISII460",
+          "CECOM.021",
+          "G09FIS2",
+          "DFG.20",
+          "G08FIS2"
+        ]
+      },
+      "ementa": "Carga elétrica e matéria; lei de Coulomb; o campo elétrico; fluxo elétrico e lei de Gauss; potencial elétrico; capacitores e dielétricos; corrente elétrica; resistência elétrica; força eletromotriz; circuitos de corrente contínua e regras de Kirchhoff; campo magnético; lei de Biot-Savart; lei de Ampère; indução eletromagnética; lei de Faraday; indutância e energia do campo magnético; circuitos de corrente alternada; equações de Maxwell."
+    },
+    {
+      "sigaa_id": 5132,
+      "codigo": "G05LAOC2.02",
+      "nome": "LABORATÓRIO DE ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO1.02 E G05LAOC1.02 ) )",
+        "codigos": [
+          "G05AOCO1.02",
+          "G05LAOC1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05AOCO2.02 ) )",
+        "codigos": [
+          "G05AOCO2.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LAOC2.01 ) )",
+        "codigos": [
+          "G05LAOC2.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Laboratório deArquitetura e Organização de Computadores II”."
+    },
+    {
+      "sigaa_id": 5129,
+      "codigo": "G05LPRO0.01",
+      "nome": "LINGUAGENS DE PROGRAMAÇÃO",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 E G05LPOO0.01 ) )",
+        "codigos": [
+          "G05POOB0.01",
+          "G05LPOO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Evolução das principais linguagens de programação; noções de sintaxe e semântica; nomes, vinculações; verificação de tipos; tipos de dados; expressões e instruções de atribuição; estruturas de controle no nível de instrução; subprogramas: ambientes de referências locais, métodos de passagem de parâmetros.; tipos abstratos de dados; programação orientada a objetos;tratamento de exceções; linguagens de programação funcionais; linguagens de programação lógicas."
+    },
+    {
+      "sigaa_id": 3871,
+      "codigo": "G05MNCO0.02",
+      "nome": "MÉTODOS NUMÉRICOS COMPUTACIONAIS",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05PCOM1.01 E G05LPCO1.01 ) OU ( G05IPCO0.01 E G05LIPC0.01 ) )",
+        "codigos": [
+          "G05PCOM1.01",
+          "G05LPCO1.01",
+          "G05IPCO0.01",
+          "G05LIPC0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05EDOR0.01 ) )",
+        "codigos": [
+          "G05EDOR0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MNCO0.01 OU SEM.028 OU 2ECOM.006 ) )",
+        "codigos": [
+          "G05MNCO0.01",
+          "SEM.028",
+          "ECOM.006"
+        ]
+      },
+      "ementa": "Erros; diferenças finitas; métodositerativos; interpolação e aproximaçãode funções; integração numérica;resolução numérica de equaçõesalgébricas e transcendentes; sistemasalgébricos lineares; resolução numéricade equações diferenciais ordinárias;utilização de softwares de análisenumérica"
+    },
+    {
+      "sigaa_id": 5190,
+      "codigo": "G05BDAD1.02",
+      "nome": "BANCO DE DADOS I",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA2.02 ) )",
+        "codigos": [
+          "G05AEDA2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05BDAD1.01 ) )",
+        "codigos": [
+          "G05BDAD1.01"
+        ]
+      },
+      "ementa": "Conceitos básicos em bancos de dados; arquiteturas de sistemas de bancos de dados; modelagem conceitual; modelo entidade-relacionamento; modelo entidade-relacionamento estendido; modelo de dados relacional; mapeamento de modelos entidade-relacionamento para o modelo de dados relacional; álgebra e cálculo relacional; Structured Query Language (SQL); normalização para bancos de dados relacionais; processamento de transações e controle de concorrência; implementação de aplicações como bancos de dados."
+    },
+    {
+      "sigaa_id": 5193,
+      "codigo": "G05ELET0.01",
+      "nome": "ELETRÔNICA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05ACEL0.01 ) )",
+        "codigos": [
+          "G05ACEL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LELE0.01 ) )",
+        "codigos": [
+          "G05LELE0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05EANA0.01 ) OU ( SEM.050 ) )",
+        "codigos": [
+          "G05EANA0.01",
+          "SEM.050"
+        ]
+      },
+      "ementa": "Fundamentos de semicondutores. Diodos, transistores MOSFET e parescomplementares CMOS. Amplificadores operacionais, circuitos lineares e não-lineares.Fontes de alimentação CC."
+    },
+    {
+      "sigaa_id": 5191,
+      "codigo": "G05ESOF0.01",
+      "nome": "ENGENHARIA DE SOFTWARE",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05POOB0.01 E G05LPOO0.01 ) )",
+        "codigos": [
+          "G05POOB0.01",
+          "G05LPOO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05ESOF1.01 ) )",
+        "codigos": [
+          "G05ESOF1.01"
+        ]
+      },
+      "ementa": "Conceitos básicos: software, sistemas de software, análise, projeto e implementação; Fundamentos da engenharia de software: natureza, caracterização e objetivos da engenharia de software; Paradigmas da engenharia de software: ciclos de vida dos sistemas de software; Modelos de desenvolvimento de sistemas de software; Processos de desenvolvimento de software; Metodologias para o desenvolvimento de software; Modelagem: análise de requisitos, métodose técnicas para a elicitação e especificação de requisitos funcionais e não funcionais; Modelagem do domínio; Qualidade de software: técnicas e estratégias de teste; Manutenção e gerenciamento de configurações."
+    },
+    {
+      "sigaa_id": 3863,
+      "codigo": "G05ESTA0.01",
+      "nome": "ESTATÍSTICA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": "( ( G05INSE0.01 ) )",
+        "codigos": [
+          "G05INSE0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.023 ) OU ( 2ECOM.005 ) )",
+        "codigos": [
+          "SEM.023",
+          "ECOM.005"
+        ]
+      },
+      "ementa": "Estatística descritiva; Elementos de probabilidade; variáveis aleatórias discretas e contínuas; distribuições de probabilidades; distribuições amostrais; estimação pontual e intervalar; teste de hipóteses; correlação e regressão linear simples."
+    },
+    {
+      "sigaa_id": 5194,
+      "codigo": "G05LELE0.01",
+      "nome": "LABORATÓRIO DE ELETRÔNICA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE ENGENHARIA MECATRÔNICA - DV - DIVINÓPOLIS - 11.60.05",
+      "prerequisitos": {
+        "expressao": "( ( G05ACEL0.01 ) )",
+        "codigos": [
+          "G05ACEL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05ELET0.01 ) )",
+        "codigos": [
+          "G05ELET0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LEAN0.01 ) OU ( SEM.051 ) )",
+        "codigos": [
+          "G05LEAN0.01",
+          "SEM.051"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Eletrônica”."
+    },
+    {
+      "sigaa_id": 5192,
+      "codigo": "G05SSLI0.01",
+      "nome": "SINAIS E SISTEMAS LINEARES",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05EDOR0.01 ) )",
+        "codigos": [
+          "G05EDOR0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conceitos introdutórios: definições: sinais e sistemas contínuos e discretos básicos.Propriedades de sistemas contínuos e discretos. Sistemas lineares invariantes no tempo (LIT). Aplicação de transformada de Fourier em análise de sinais e sistemas contínuos e discretos. Transformada de Laplace: definição, região de convergência, propriedades, transformada inversa, análise e caracterização de sistemas LIT. Transformada Z; definição, região de convergência, propriedades, transformada inversa, análise e caracterização de sistemas LIT. Noções de filtragem: filtros ideais de frequência seletiva. Filtros não ideais, exemplos, família de filtros polinomiais."
+    },
+    {
+      "sigaa_id": 5201,
+      "codigo": "G05IART0.02",
+      "nome": "INTELIGÊNCIA ARTIFICIAL",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05GAAL0.01 E G05AEDA2.02 E G05MNCO0.02 ) )",
+        "codigos": [
+          "G05GAAL0.01",
+          "G05AEDA2.02",
+          "G05MNCO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05IART0.01 ) OU ( G05IIAR0.01 ) )",
+        "codigos": [
+          "G05IART0.01",
+          "G05IIAR0.01"
+        ]
+      },
+      "ementa": "Introdução à inteligência artificial: histórico da área; fundamentos; paradigmas dainteligência artificial clássica (simbolismo, conexionismo e evolucionismo). Agentesinteligentes: definição; racionalidade; natureza dos ambientes; estrutura de agentes. Representação do conhecimento e solução de problemas: componentes; métodos; espaço de estado; solução de problemas e busca. Estruturas e estratégias de busca: busca não informada; busca informada; busca local e otimização. Lógica matemática, representação e inferência: lógica proposicional; lógica de primeira ordem; unificação; resolução e refutação. Sistemas baseados em regras: regras de produção; encadeamento para frente; encadeamento para trás.Aprendizagem com exemplos: introdução a inteligência computacional e prendizado de máquina; métodos de aprendizado; árvores de decisão; regressão e classificação; agrupamento; métodos não paramétricos e máquinas de vetores de suporte. Computação evolucionária; Inteligência de enxame; Algoritmos imunológicos (bio-inspirados)."
+    },
+    {
+      "sigaa_id": 5195,
+      "codigo": "G05LFAU0.02",
+      "nome": "LINGUAGENS FORMAIS E AUTÔMATOS",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05LPRO0.01 E G05MDIS0.02 ) )",
+        "codigos": [
+          "G05LPRO0.01",
+          "G05MDIS0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conceitos básicos das linguagens formais; linguagens regulares: livres de contexto, sensíveis ao contexto e irrestritas; introdução ao parsing; autômatos finitos e expressões regulares; autômatos de pilha; máquinas de Turing; hierarquia das classes de linguagem."
+    },
+    {
+      "sigaa_id": 5200,
+      "codigo": "G05LRCO1.01",
+      "nome": "LABORATÓRIO DE REDES DE COMPUTADORES I",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO2.02 E G05LAOC2.02 ) )",
+        "codigos": [
+          "G05AOCO2.02",
+          "G05LAOC2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05RCOM1.02 ) )",
+        "codigos": [
+          "G05RCOM1.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LRCO0.01 ) )",
+        "codigos": [
+          "G05LRCO0.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Redes deComputadores I”"
+    },
+    {
+      "sigaa_id": 5197,
+      "codigo": "G05LTCO0.01",
+      "nome": "LABORATÓRIO DE TEORIA DE CONTROLE",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SSLI0.01 ) )",
+        "codigos": [
+          "G05SSLI0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05TCON0.01 ) )",
+        "codigos": [
+          "G05TCON0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05LCSD0.01 ) )",
+        "codigos": [
+          "G05LCSD0.01"
+        ]
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina “Teoria deControle”."
+    },
+    {
+      "sigaa_id": 5199,
+      "codigo": "G05RCOM1.02",
+      "nome": "REDES DE COMPUTADORES I",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO1.02 E G05LAOC1.02 ) )",
+        "codigos": [
+          "G05AOCO1.02",
+          "G05LAOC1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LRCO1.01 ) )",
+        "codigos": [
+          "G05LRCO1.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05RCOM1.01 ) )",
+        "codigos": [
+          "G05RCOM1.01"
+        ]
+      },
+      "ementa": "Conceitos básicos de redes: modelo de rede, camada de rede, protocolo, serviços,arquitetura; noções de endereçamento; tipos de rede: locais, de longa distância emetropolitanas; modelos em camadas: modelo de referência OSI/ISSO, TCP/IP; princípios de roteamento; protocolo IP: princípio de operação e endereçamento; protocolo de transporte: TCP, UDP; algoritmos de controle de congestionamento; protocolos de aplicação da família TCP/IP: funcionalidades básicas e operação dos protocolos de segurança das redes, sistema de nomes, correio eletrônico, transferência de arquivos, emulação de terminais, serviços de diretório de redes, suporte a aplicações world wide web."
+    },
+    {
+      "sigaa_id": 5198,
+      "codigo": "G05SOPE0.02",
+      "nome": "SISTEMAS OPERACIONAIS",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO1.02 E G05LAOC1.02 ) )",
+        "codigos": [
+          "G05AOCO1.02",
+          "G05LAOC1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05SOPE0.01 ) )",
+        "codigos": [
+          "G05SOPE0.01"
+        ]
+      },
+      "ementa": "Introdução aos conceitos de sistemas operacionais; processos sequenciais econcorrentes; gerenciamento de memória primária e secundária; gerenciamento doprocessador; gerenciamento de dispositivos de entrada/saída; sistemas de arquivos; análise de desempenho alguns sistemas operacionais; sistemas operacionais multimídia."
+    },
+    {
+      "sigaa_id": 5196,
+      "codigo": "G05TCON0.01",
+      "nome": "TEORIA DE CONTROLE",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SSLI0.01 ) )",
+        "codigos": [
+          "G05SSLI0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LTCO0.01 ) )",
+        "codigos": [
+          "G05LTCO0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05CSDI0.01 ) )",
+        "codigos": [
+          "G05CSDI0.01"
+        ]
+      },
+      "ementa": "Introdução aos sistemas de controle. Modelagem e análise de comportamento desistemas dinâmicos. Funções de transferência e diagrama de blocos. Análise de resposta transitória e índices de desempenho de sistemas de controle. Análise da estabilidade de sistemas contínuos. Ações de Controle. Estratégias de compensação e PID. Métodos de Sintonia. Técnicas modernas de controle. Aplicações de controle em engenharia da computação."
+    },
+    {
+      "sigaa_id": 5202,
+      "codigo": "G05COMP0.02",
+      "nome": "COMPILADORES",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA2.02 E G05LFAU0.02 ) )",
+        "codigos": [
+          "G05AEDA2.02",
+          "G05LFAU0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05COMP0.01 ) )",
+        "codigos": [
+          "G05COMP0.01"
+        ]
+      },
+      "ementa": "Conceitos básicos: linguagens, tradutores, interpretadores e compiladores; estrutura de um compilador; análises léxica e sintática; tabela de símbolos; esquemas de tradução; ambiente de tempo de execução; representação intermediária; análise semântica; geração de código; otimização de código; interpretadores; estudo de caso: projeto, implementação e teste deum compilador utilizando ferramentas de auxílio ao projeto e construção de compiladores"
+    },
+    {
+      "sigaa_id": 5205,
+      "codigo": "G05ICOM0.01",
+      "nome": "INTELIGÊNCIA COMPUTACIONAL",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05IART0.02 ) )",
+        "codigos": [
+          "G05IART0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05ICOM1.01 ) )",
+        "codigos": [
+          "G05ICOM1.01"
+        ]
+      },
+      "ementa": "Introdução à inteligência computacional. Tipos de aprendizado: em lote;incremental; online. Sistemas fuzzy: introdução; conjuntos fuzzy; operações com conjuntos fuzzy; caracterização de conjuntos fuzzy; operadores de agregação; relações fuzzy; números fuzzy; variáveis linguísticas; mecanismos de inferência e sistemas baseados em regras; agrupamento fuzzy; sistemas fuzzy tipo 2. Redes Neurais Artificiais: introdução e fundamentos; tipos de aprendizado; redes multilayer perceptron; algoritmos de treinamento; kernels e redes de função de base radial; self-organizing maps; redes de aprendizado profundo; redes neurais convolucionais. Hibridizações: fuzzy; neural; evolucionária. Sistemas evolutivos. Experimentos e aplicações."
+    },
+    {
+      "sigaa_id": 5204,
+      "codigo": "G05LMMI0.03",
+      "nome": "LABORATÓRIO DE MICROPROCESSADORES E MICROCONTROLADORES",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO2.02 E G05LAOC2.02 ) )",
+        "codigos": [
+          "G05AOCO2.02",
+          "G05LAOC2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05MMIC0.03 ) )",
+        "codigos": [
+          "G05MMIC0.03"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Práticas em laboratório dos temas e tópicos abordados na disciplina“Microprocessadores e Microcontroladores”."
+    },
+    {
+      "sigaa_id": 5203,
+      "codigo": "G05MMIC0.03",
+      "nome": "MICROPROCESSADORES E MICROCONTROLADORES",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AOCO2.02 E G05LAOC2.02 ) )",
+        "codigos": [
+          "G05AOCO2.02",
+          "G05LAOC2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05LMMI0.03 ) )",
+        "codigos": [
+          "G05LMMI0.03"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MMIC0.01 ) )",
+        "codigos": [
+          "G05MMIC0.01"
+        ]
+      },
+      "ementa": "Arquitetura de microprocessadores. Unidade de controle, memória, entrada e saída.Dispositivos periféricos, interrupção, acesso direto à memória. Barramentos padrões.Ferramentas para análise, desenvolvimento e depuração. Microprocessadores comerciais.Aplicações."
+    },
+    {
+      "sigaa_id": 5206,
+      "codigo": "G05POPE0.01",
+      "nome": "PESQUISA OPERACIONAL",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05GAAL0.01 E G05AEDA2.02 E G05MNCO0.02 ) )",
+        "codigos": [
+          "G05GAAL0.01",
+          "G05AEDA2.02",
+          "G05MNCO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05OTIM1.01 ) )",
+        "codigos": [
+          "G05OTIM1.01"
+        ]
+      },
+      "ementa": "Introdução à pesquisa operacional; modelagem de problemas; fundamentos daprogramação matemática; classificação de modelos de programação matemática; programação linear e suas aplicações; método simplex; análise de sensibilidade e dualidade; programação linear inteira e inteira mista e suas aplicações; método branch-and-bound; otimização em redes; pacotes computacionais para otimização."
+    },
+    {
+      "sigaa_id": 5210,
+      "codigo": "G05CDAD0.01",
+      "nome": "CIÊNCIA DOS DADOS",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA1.02 ) )",
+        "codigos": [
+          "G05AEDA1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCO003.1 ) )",
+        "codigos": [
+          "GT05PCO003.1"
+        ]
+      },
+      "ementa": "Introdução a ciência dos dados; natureza dos dados; coleta, tratamento e visualizaçãode dados; ambientes e aplicações em ciência dos dados."
+    },
+    {
+      "sigaa_id": 5207,
+      "codigo": "G05CGRA0.02",
+      "nome": "COMPUTAÇÃO GRÁFICA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05AEDA2.02 E G05GAAL0.01 ) )",
+        "codigos": [
+          "G05AEDA2.02",
+          "G05GAAL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05CGRA0.01 ) )",
+        "codigos": [
+          "G05CGRA0.01"
+        ]
+      },
+      "ementa": "Fundamentos da computação gráfica: origem e definição; dispositivos e primitivasde entrada e saída gráficas; fundamentos de cor; Modelagem gráfica: projeções geométricas; Transformações gráficas bidimensionais e tridimensionais; Representação de Objetos; Visualização e processamento de imagens: projeções; superfícies; técnicas de renderização imagens; iluminação; manipulação de imagens; técnicas de animação."
+    },
+    {
+      "sigaa_id": 3774,
+      "codigo": "G05GORG0.01",
+      "nome": "GESTÃO ORGANIZACIONAL",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( INTADM ) OU ( SEM.080 ) OU ( 2DG.041 ) OU ( G05OEMA0.01 ) )",
+        "codigos": [
+          "SEM.080",
+          "G05OEMA0.01"
+        ]
+      },
+      "ementa": "Fundamentos e Histórico da Administração. Teoria das Organizações. Funções Administrativas. Gestão Estratégica. Estrutura Formal da Organização. Áreas de Atuação da Administração. Modelos de Gestão Organizacional."
+    },
+    {
+      "sigaa_id": 5208,
+      "codigo": "G05IHCO0.02",
+      "nome": "INTERAÇÃO HUMANO-COMPUTADOR",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05ESOF0.01 ) )",
+        "codigos": [
+          "G05ESOF0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05IHCO0.01 ) )",
+        "codigos": [
+          "G05IHCO0.01"
+        ]
+      },
+      "ementa": "Fundamentos da interação humano-computador; modelos da interação humanocomputador, aspectos da fisiologia e cognição humanas; modelagem do usuário de sistemas computacionais: princípios, teoria e técnicas; tecnologias de interação: dispositivos, estilos, padrões de interface, técnicas, linguagens e ferramentas de apoio; desenvolvimento de sistemas interativos: ambientes e técnicas; usabilidade: definição, avaliação e testes; aspectos sociais eorganizacionais da interação humano-computador."
+    },
+    {
+      "sigaa_id": 5209,
+      "codigo": "G05SDIS0.02",
+      "nome": "SISTEMAS DISTRIBUÍDOS",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": "( ( G05SOPE0.02 ) )",
+        "codigos": [
+          "G05SOPE0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05SDIS0.01 ) )",
+        "codigos": [
+          "G05SDIS0.01"
+        ]
+      },
+      "ementa": "Conceituação e caracterização de sistemas distribuídos; arquitetura de um sistema distribuído; comunicação e sincronização de processos: condição de corrida, exclusão mútua, sincronização de condição, mutex (locks), semáforos, monitores; modelo cliente-servidor; troca de mensagens; chamada remota de procedimento; comunicação de grupo; threads; microkernel; serviços distribuídos: sincronização de relógios e serviços de tempo; alocação de processadores; introdução aos sistemas distribuídos de tempo real; serviço de nomes; sistemas de arquivos distribuídos; transações distribuídas; deadlocks em ambiente distribuído. memória compartilhada distribuída; tolerância a falhas em ambiente distribuído; aspectos de segurança em ambiente distribuído; estudo de casos selecionados"
+    },
+    {
+      "sigaa_id": 5271,
+      "codigo": "G05EPNE.01",
+      "nome": "EMPREENDEDORISMO E PLANO DE NEGÓCIOS",
+      "periodo": 9,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Empreendedorismo e Inovação. Contexto e Ecossistema Empreendedor. CompetênciasEmpreendedoras. Avaliação de Oportunidades. Plano de Negócios. Análise de Viabilidade."
+    },
+    {
+      "sigaa_id": 5272,
+      "codigo": "G05MPEC0.02",
+      "nome": "METODOLOGIA DE PESQUISA",
+      "periodo": 9,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MPEC0.01 ) )",
+        "codigos": [
+          "G05MPEC0.01"
+        ]
+      },
+      "ementa": "Produção do trabalho técnico-científico, versando sobre tema da área da Engenhariade Computação; aplicação dos conhecimentos sobre a produção da pesquisa científica: a questão, o problema, a escolha do método."
+    },
+    {
+      "sigaa_id": 3777,
+      "codigo": "G05PAOR0.01",
+      "nome": "PSICOLOGIA APLICADA ÀS ORGANIZAÇÕES",
+      "periodo": 9,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.014 ) OU ( 2DG.023 ) OU ( G04PAOR0.01 ) OU ( G08PSIAO ) OU ( 4ENGM.706 ) OU ( DFG.40 ) OU ( G10PAOR0.01 ) OU ( G03PAOR0.01 ) OU ( 3ECAUT.033 ) OU ( G09PAOR0.01 ) OU ( G09PSIAO ) OU ( 7CECOM.069 ) OU ( G07PAOR0.01 ) OU ( G08PAOR0.01 ) )",
+        "codigos": [
+          "SEM.014",
+          "G04PAOR0.01",
+          "G08PSIAO",
+          "ENGM.706",
+          "DFG.40",
+          "G10PAOR0.01",
+          "G03PAOR0.01",
+          "ECAUT.033",
+          "G09PAOR0.01",
+          "G09PSIAO",
+          "CECOM.069",
+          "G07PAOR0.01",
+          "G08PAOR0.01"
+        ]
+      },
+      "ementa": "O trabalho, sua história, seus significados e função psicológica. O trabalho no contexto neoliberal e a precarização. Comportamento versus subjetividade. Saúde mental e trabalho, adoecimento e assédio. Direitos humanos e trabalho. Diversidades, inclusão e equidade: relações étnico-raciais e cultura, sexualidade, relações de gênero, pessoas com deficiências. Discussões contemporâneas sobre o trabalho."
+    },
+    {
+      "sigaa_id": 5273,
+      "codigo": "G05PFCOMP1.01",
+      "nome": "ATIVIDADE DE PROJETO FINAL DE CURSO I - ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": 9,
+      "natureza": "obrigatoria",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05TCCEC1.01 ) )",
+        "codigos": [
+          "G05TCCEC1.01"
+        ]
+      },
+      "ementa": "Atividade integradora de conhecimentos adquiridos no curso, por meio da pesquisa, sendo desenvolvida pelo discente, a partir de uma temática pertinente ao curso, com fins de aprendizagem profissional cultural, em consonância com as Diretrizes Curriculares Nacionais (DCN) do curso e/ou da área"
+    },
+    {
+      "sigaa_id": 5275,
+      "codigo": "G05AESCOM.01",
+      "nome": "ATIVIDADE DE ESTÁGIO SUPERVISIONADO - ENGENHARIA COMPUTAÇÃO",
+      "periodo": 10,
+      "natureza": "obrigatoria",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A Atividade de Estágio Supervisionado trata da orientação acadêmica e profissional mediante encontros regulares e programados, tanto no âmbito acadêmico quanto no ambiente profissional onde o estágio é realizado, e da participação do aluno nas atividades relacionadas ao estágio."
+    },
+    {
+      "sigaa_id": 5276,
+      "codigo": "G05ECOCOM.01",
+      "nome": "ESTÁGIO CURRICULAR OBRIGATÓRIO - ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": 10,
+      "natureza": "obrigatoria",
+      "carga_horaria": 300,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Atividade que tem por finalidade a aprendizagem profissional, social e cultural, além do aprimoramento dos conhecimentos, e o desenvolvimento de habilidades e competências relativas à área de formação profissional do curso."
+    },
+    {
+      "sigaa_id": 5274,
+      "codigo": "G05PFCOMP2.01",
+      "nome": "ATIVIDADE DE PROJETO FINAL DE CURSO II - ENGENHARIA DE COMPUTAÇÃO",
+      "periodo": 10,
+      "natureza": "obrigatoria",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "DEPARTAMENTO DE COMPUTAÇÃO - DV - DIVINÓPOLIS - 11.60.11",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05TCCEC2.01 ) )",
+        "codigos": [
+          "G05TCCEC2.01"
+        ]
+      },
+      "ementa": "Atividade integradora de conhecimentos adquiridos no curso, por meio da pesquisa, sendo desenvolvida pelo discente, a partir de uma temática pertinente ao curso, com fins de aprendizagem profissional cultural, em consonância com as Diretrizes Curriculares Nacionais (DCN) do curso e/ou da área."
+    }
+  ]
+}

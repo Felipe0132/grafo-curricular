@@ -1,0 +1,1944 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+
+const apiUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+
+const RISCO_LABEL = {
+  critico: 'Crítico',
+  alto: 'Alto',
+  moderado: 'Moderado',
+  baixo: 'Baixo',
+}
+
+const EDGE_COLOR_LIGHT = {
+  gap1: '#a62639',
+  gap2: '#c45d27',
+  gap3: '#b88c2e',
+  coMutuo: '#4a5596',
+  coUni: '#3b6e8c',
+}
+
+const EDGE_COLOR_DARK = {
+  gap1: '#de5a6c',
+  gap2: '#e07a43',
+  gap3: '#d8ae4e',
+  coMutuo: '#8b95d6',
+  coUni: '#6ba5c9',
+}
+
+function codigoCurto(codigo) {
+  return (codigo || '').replace(/^G05/, '').split('.')[0]
+}
+
+const NOME_MAP = {
+  'CÁLCULO COM FUNÇÕES DE UMA VARIÁVEL REAL': 'Cálculo I',
+  'CÁLCULO COM FUNÇÕES DE VÁRIAS VARIÁVEIS I': 'Cálculo II',
+  'CÁLCULO COM FUNÇÕES DE VÁRIAS VARIÁVEIS II': 'Cálculo III',
+  'GEOMETRIA ANALÍTICA E ÁLGEBRA LINEAR': 'GAAL',
+  'INTRODUÇÃO À PROGRAMAÇÃO DE COMPUTADORES': 'Intro. Prog.',
+  'LABORATÓRIO DE INTRODUÇÃO À PROGRAMAÇÃO DE COMPUTADORES': 'Lab. Prog.',
+  'PROGRAMAÇÃO ORIENTADA À OBJETOS': 'POO',
+  'PROGRAMAÇÃO ORIENTADA A OBJETOS': 'POO',
+  'LABORATÓRIO DE PROGRAMAÇÃO ORIENTADA A OBJETOS': 'Lab. POO',
+  'SISTEMAS DIGITAIS PARA COMPUTAÇÃO': 'Sist. Dig.',
+  'LABORATÓRIO DE SISTEMAS DIGITAIS PARA COMPUTAÇÃO': 'Lab. SD',
+  'CONTEXTO SOCIAL E PROFISSIONAL DA ENGENHARIA DE COMPUTAÇÃO': 'Ctx. Eng.',
+  'FILOSOFIA DA TECNOLOGIA': 'Filosofia',
+  'MATEMÁTICA DISCRETA': 'Mat. Disc.',
+  'FUNDAMENTOS DE MECÂNICA': 'Mecânica',
+  'INTEGRAÇÃO E SÉRIES': 'Integração',
+  'INTRODUÇÃO À SOCIOLOGIA': 'Sociologia',
+  'METODOLOGIA CIENTÍFICA': 'Met. Cient.',
+  'ALGORITMOS E ESTRUTURAS DE DADOS I': 'AED I',
+  'LABORATÓRIO DE ALGORITMOS E ESTRUTURAS DE DADOS I': 'Lab. AED I',
+  'ALGORITMOS E ESTRUTURAS DE DADOS II': 'AED II',
+  'ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES I': 'AOC I',
+  'LABORATÓRIO DE ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES I': 'Lab. AOC I',
+  'ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II': 'AOC II',
+  'LABORATÓRIO DE ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II': 'Lab. AOC II',
+  'EQUAÇÕES DIFERENCIAIS ORDINÁRIAS': 'EDO',
+  'FÍSICA EXPERIMENTAL - MECÂNICA, OSCILAÇÕES, FLUIDOS E TERMODINÂMICA-(MOFT)': 'Fís. MOFT',
+  'FUNDAMENTOS DE OSCILAÇÕES, FLUIDOS E TERMODINÂMICA - (OFT)': 'Fís. OFT',
+  'ANÁLISE DE CIRCUITOS ELÉTRICOS': 'Circuitos',
+  'FÍSICA EXPERIMENTAL - ELETROMAGNETISMO': 'Fís. Eletr.',
+  'FUNDAMENTOS DE ELETROMAGNETISMO': 'Eletromag.',
+  'LINGUAGENS DE PROGRAMAÇÃO': 'Ling. Prog.',
+  'MÉTODOS NUMÉRICOS COMPUTACIONAIS': 'Mét. Num.',
+  'BANCO DE DADOS I': 'BD I',
+  'ELETRÔNICA': 'Eletrônica',
+  'LABORATÓRIO DE ELETRÔNICA': 'Lab. Eletr.',
+  'ENGENHARIA DE SOFTWARE': 'Eng. Soft.',
+  'ESTATÍSTICA': 'Estatística',
+  'SINAIS E SISTEMAS LINEARES': 'Sinais',
+  'INTELIGÊNCIA ARTIFICIAL': 'IA',
+  'LINGUAGENS FORMAIS E AUTÔMATOS': 'LFA',
+  'REDES DE COMPUTADORES I': 'Redes I',
+  'LABORATÓRIO DE REDES DE COMPUTADORES I': 'Lab. Redes',
+  'TEORIA DE CONTROLE': 'Controle',
+  'LABORATÓRIO DE TEORIA DE CONTROLE': 'Lab. Contr.',
+  'SISTEMAS OPERACIONAIS': 'SO',
+  'COMPILADORES': 'Compilad.',
+  'INTELIGÊNCIA COMPUTACIONAL': 'Int. Comp.',
+  'MICROPROCESSADORES E MICROCONTROLADORES': 'Microproc.',
+  'LABORATÓRIO DE MICROPROCESSADORES E MICROCONTROLADORES': 'Lab. Micro',
+  'PESQUISA OPERACIONAL': 'Pesq. Op.',
+  'CIÊNCIA DOS DADOS': 'C. Dados',
+  'COMPUTAÇÃO GRÁFICA': 'Comp. Gráf.',
+  'GESTÃO ORGANIZACIONAL': 'Gestão Org.',
+  'INTERAÇÃO HUMANO-COMPUTADOR': 'IHC',
+  'SISTEMAS DISTRIBUÍDOS': 'Sist. Dist.',
+  'EMPREENDEDORISMO E PLANO DE NEGÓCIOS': 'Empreend.',
+  'METODOLOGIA DE PESQUISA': 'Met. Pesq.',
+  'PSICOLOGIA APLICADA ÀS ORGANIZAÇÕES': 'Psicologia',
+  'ATIVIDADE DE PROJETO FINAL DE CURSO I - ENGENHARIA DE COMPUTAÇÃO': 'TCC I',
+  'ATIVIDADE DE PROJETO FINAL DE CURSO II - ENGENHARIA DE COMPUTAÇÃO': 'TCC II',
+  'ATIVIDADE DE ESTÁGIO SUPERVISIONADO - ENGENHARIA COMPUTAÇÃO': 'Ativ. Est.',
+  'ESTÁGIO CURRICULAR OBRIGATÓRIO - ENGENHARIA DE COMPUTAÇÃO': 'Estágio',
+}
+
+function abreviarNome(nome) {
+  if (!nome) return ''
+  const key = nome.trim().toUpperCase().replace(/\s+/g, ' ')
+  if (NOME_MAP[key]) return NOME_MAP[key]
+  return nome
+    .replace(/^LABORATÓRIO DE /i, 'Lab. ')
+    .replace(/^FUNDAMENTOS DE /i, 'Fund. ')
+    .replace(/^INTRODUÇÃO À /i, 'Intro. ')
+    .replace(/^ENGENHARIA DE /i, 'Eng. ')
+    .replace(/^ORGANIZAÇÃO DE /i, 'Org. ')
+}
+
+function LegendArrow({ color, dashed = false, arrow = true }) {
+  return (
+    <svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true" className="legend-svg">
+      <line
+        x1="2"
+        y1="5"
+        x2={arrow ? '21' : '26'}
+        y2="5"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray={dashed ? '4 3.5' : undefined}
+      />
+      {arrow && (
+        <path d="M 18 1.6 L 26.5 5 L 18 8.4 L 20.3 5 Z" fill={color} />
+      )}
+    </svg>
+  )
+}
+
+function tipoArestaTexto(edge) {
+  if (edge.tipo === 'corequisito') {
+    return edge.bidirecional
+      ? 'Co-requisito Mútuo (Teoria ↔ Lab)'
+      : 'Co-requisito Direcionado'
+  }
+  return 'Pré-requisito'
+}
+
+function explicacaoAresta(edge) {
+  if (edge.tipo === 'corequisito' && edge.bidirecional) {
+    return 'Par simultâneo no mesmo período. Não gera ciclo no DAG, mas reprovar em apenas uma das duas (ex.: só no Lab) trava a cadeia que exige essa matéria.'
+  }
+  if (edge.tipo === 'corequisito') {
+    return 'Deve ser cursada junto ou após a disciplina de origem. Se a origem atrasar, esta disciplina fica impedida de avançar.'
+  }
+  if (edge.gap_periodos <= 1) {
+    return 'Intervalo crítico (gap = 1): pela oferta par/ímpar, reprovar na origem trava o destino no período seguinte e gera atraso de pelo menos 1 ano (2 semestres).'
+  }
+  if (edge.gap_periodos === 2) {
+    return 'Janela justa (gap = 2): mesma paridade par/ímpar. Permite uma tentativa de recuperação antes de atrasar o fluxo.'
+  }
+  return `Folga ampla (gap = ${edge.gap_periodos}): permite refazer a origem antes de chegar ao período do destino, sem atrasar imediatamente o curso.`
+}
+
+function corDaAresta(edge, palette) {
+  if (edge.tipo === 'corequisito') {
+    return edge.bidirecional ? palette.coMutuo : palette.coUni
+  }
+  if (edge.gap_periodos <= 1) return palette.gap1
+  if (edge.gap_periodos === 2) return palette.gap2
+  return palette.gap3
+}
+
+function gerarPathAresta(edge, rectA, rectB, canvasHeight, offsetOut = 0, offsetIn = 0) {
+  if (!rectA || !rectB) return { d: '', x1: 0, y1: 0, x2: 0, y2: 0 }
+
+  // Co-requisito mútuo (mesmo período, par Teoria ↔ Lab)
+  if (edge.bidirecional && Math.abs(rectA.cx - rectB.cx) < 16) {
+    const topo = rectA.cy <= rectB.cy ? rectA : rectB
+    const base = rectA.cy <= rectB.cy ? rectB : rectA
+    const x = Math.max(topo.right, base.right) + 1
+    const y1 = topo.cy + 5
+    const y2 = base.cy - 5
+    const offset = 13
+    return {
+      d: `M ${x} ${y1} C ${x + offset} ${y1}, ${x + offset} ${y2}, ${x} ${y2}`,
+      x1: x,
+      y1,
+      x2: x,
+      y2,
+    }
+  }
+
+  // Direcionada no mesmo período (ex.: EDOR -> FOFT, FELE1 -> ACEL)
+  if (Math.abs(rectA.cx - rectB.cx) < 16) {
+    const x = Math.min(rectA.left, rectB.left) - 1
+    const offset = 15
+    const y1 = rectA.cy + offsetOut * 0.5
+    const y2 = rectB.cy + offsetIn * 0.5
+    return {
+      d: `M ${x} ${y1} C ${x - offset} ${y1}, ${x - offset} ${y2}, ${x} ${y2}`,
+      x1: x,
+      y1,
+      x2: x,
+      y2,
+    }
+  }
+
+  // Fluxo esquerda -> direita com micro-segmento horizontal (entrada a 0° sem inclinar ponta da seta)
+  if (rectA.cx < rectB.cx) {
+    const x1 = rectA.right + 1
+    const y1 = rectA.cy + offsetOut
+    const x2 = rectB.left - 1
+    const y2 = rectB.cy + offsetIn
+    const leadOut = 6
+    const leadIn = 7
+    const sx = x1 + leadOut
+    const tx = x2 - leadIn
+    const dist = Math.max(8, tx - sx)
+
+    // Curva S suave para colunas adjacentes (gap = 1)
+    if (edge.gap_periodos <= 1) {
+      const dx = dist * 0.5
+      return {
+        d: `M ${x1} ${y1} L ${sx} ${y1} C ${sx + dx} ${y1}, ${tx - dx} ${y2}, ${tx} ${y2} L ${x2} ${y2}`,
+        x1,
+        y1,
+        x2,
+        y2,
+      }
+    }
+
+    // Arco suave para arestas que pulam colunas (gap >= 2), evitando cruzar reto por cima de outros cards
+    const arch = Math.min(44, 14 + (edge.gap_periodos - 1) * 7)
+    const midY = (y1 + y2) / 2
+    const dir = midY < (canvasHeight || 700) * 0.45 ? -1 : 1
+    return {
+      d: `M ${x1} ${y1} L ${sx} ${y1} C ${sx + dist * 0.28} ${y1 + dir * arch}, ${tx - dist * 0.28} ${y2 + dir * arch}, ${tx} ${y2} L ${x2} ${y2}`,
+      x1,
+      y1,
+      x2,
+      y2,
+    }
+  }
+
+  // Caso reverso (segurança)
+  const x1 = rectA.left - 1
+  const y1 = rectA.cy + offsetOut
+  const x2 = rectB.right + 1
+  const y2 = rectB.cy + offsetIn
+  const dist = Math.abs(x1 - x2)
+  const dx = Math.max(18, Math.min(dist * 0.45, 140))
+  return {
+    d: `M ${x1} ${y1} C ${x1 - dx} ${y1}, ${x2 + dx} ${y2}, ${x2} ${y2}`,
+    x1,
+    y1,
+    x2,
+    y2,
+  }
+}
+
+function formatarAtraso(semestres) {
+  if (semestres === 0) return '0 semestres'
+  if (semestres === 1) return '1 semestre'
+  return `${semestres} semestres (${Math.round(semestres / 2)} ano${semestres >= 4 ? 's' : ''})`
+}
+
+function badgeGap(gap) {
+  if (gap <= 1) return 'gap 1 · 1 ano'
+  if (gap === 2) return 'gap 2 · justa'
+  return `gap ${gap} · folga`
+}
+
+export default function App() {
+  const [grafo, setGrafo] = useState(null)
+  const [analises, setAnalises] = useState(null)
+  const [optativas, setOptativas] = useState([])
+  const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState(null)
+  const [apiStatus, setApiStatus] = useState('verificando')
+
+  const [abaAtiva, setAbaAtiva] = useState('grafo')
+  const [abaAnalise, setAbaAnalise] = useState('mais')
+  const [tema, setTema] = useState(() => {
+    try {
+      return localStorage.getItem('com2023-tema') === 'dark' ? 'dark' : 'light'
+    } catch {
+      return 'light'
+    }
+  })
+  const [modalAjudaAberto, setModalAjudaAberto] = useState(false)
+  const [selectedCode, setSelectedCode] = useState(null)
+  const [hoveredCode, setHoveredCode] = useState(null)
+  const [hoveredEdgeId, setHoveredEdgeId] = useState(null)
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 })
+  const [mostrarTodas, setMostrarTodas] = useState(true)
+
+  const [modoSimulacao, setModoSimulacao] = useState(false)
+  const [reprovadas, setReprovadas] = useState([])
+  const [simulacao, setSimulacao] = useState(null)
+  const [carregandoSimulacao, setCarregandoSimulacao] = useState(false)
+
+  const [buscaOpt, setBuscaOpt] = useState('')
+  const [filtroOpt, setFiltroOpt] = useState('todas')
+  const [ordemOpt, setOrdemOpt] = useState('codigo')
+
+  const canvasRef = useRef(null)
+  const cardRefs = useRef({})
+  const [layoutMedido, setLayoutMedido] = useState({ width: 0, height: 0, rects: {} })
+
+  const carregarDados = useCallback(async () => {
+    setCarregando(true)
+    setErro(null)
+    try {
+      const [resHealth, resGrafo, resAnalises, resOpt] = await Promise.all([
+        fetch(`${apiUrl}/api/health`, { cache: 'no-store' }),
+        fetch(`${apiUrl}/api/grafo`, { cache: 'no-store' }),
+        fetch(`${apiUrl}/api/analises`, { cache: 'no-store' }),
+        fetch(`${apiUrl}/api/optativas`, { cache: 'no-store' }),
+      ])
+      if (!resHealth.ok || !resGrafo.ok || !resAnalises.ok || !resOpt.ok) {
+        throw new Error('Falha ao consultar a API FastAPI.')
+      }
+      const [healthData, grafoData, analisesData, optData] = await Promise.all([
+        resHealth.json(),
+        resGrafo.json(),
+        resAnalises.json(),
+        resOpt.json(),
+      ])
+      setApiStatus(healthData.status === 'ok' ? 'online' : 'offline')
+      setGrafo(grafoData)
+      setAnalises(analisesData)
+      setOptativas(optData.optativas ?? [])
+    } catch (e) {
+      setApiStatus('offline')
+      setErro(e.message || 'Não foi possível conectar ao servidor.')
+    } finally {
+      setCarregando(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    carregarDados()
+  }, [carregarDados])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = tema
+    try {
+      localStorage.setItem('com2023-tema', tema)
+    } catch {
+      // ignora restrição de storage
+    }
+  }, [tema])
+
+  const edgeColors = tema === 'dark' ? EDGE_COLOR_DARK : EDGE_COLOR_LIGHT
+
+  // Atalho Escape para fechar modal, limpar seleção ou sair da simulação
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (modalAjudaAberto) {
+          setModalAjudaAberto(false)
+        } else if (modoSimulacao) {
+          setModoSimulacao(false)
+          setReprovadas([])
+        } else {
+          setSelectedCode(null)
+          setHoveredCode(null)
+        }
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [modoSimulacao, modalAjudaAberto])
+
+  // Consulta simulação no backend
+  useEffect(() => {
+    if (!modoSimulacao || reprovadas.length === 0) {
+      setSimulacao(null)
+      return
+    }
+    const controller = new AbortController()
+    setCarregandoSimulacao(true)
+
+    fetch(`${apiUrl}/api/simular-reprovacao?codigos=${encodeURIComponent(reprovadas.join(','))}`, {
+      signal: controller.signal,
+      cache: 'no-store',
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Falha na simulação')
+        return res.json()
+      })
+      .then((data) => setSimulacao(data))
+      .catch((err) => {
+        if (!controller.signal.aborted) console.error(err)
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCarregandoSimulacao(false)
+      })
+
+    return () => controller.abort()
+  }, [modoSimulacao, reprovadas])
+
+  const nodesByCode = useMemo(() => {
+    const map = {}
+    if (!grafo) return map
+    for (const n of grafo.nodes) map[n.codigo] = n
+    return map
+  }, [grafo])
+
+  const nodesPorPeriodo = useMemo(() => {
+    const map = {}
+    if (!grafo) return map
+
+    // Semente do 1º período agrupando trilhas (Exatas/Física -> Prog/Hardware -> Humanas)
+    const SEED_P1 = [
+      'G05CFVR1.01',
+      'G05GAAL0.01',
+      'G05IPCO0.01',
+      'G05LIPC0.01',
+      'G05MDIS0.02',
+      'G05CSPEC0.02',
+      'G05FITE0.01',
+    ]
+
+    const pos = {}
+    const periodosOrdenados = [...grafo.periodos].sort((a, b) => a.periodo - b.periodo)
+
+    for (const p of periodosOrdenados) {
+      const lista = p.codigos.map((c) => nodesByCode[c]).filter(Boolean)
+
+      if (p.periodo === 1) {
+        const seedIndex = (c) => {
+          const idx = SEED_P1.indexOf(c)
+          return idx === -1 ? 999 : idx
+        }
+        const ordenados = [...lista].sort(
+          (a, b) => seedIndex(a.codigo) - seedIndex(b.codigo) || a.codigo.localeCompare(b.codigo),
+        )
+        map[p.periodo] = ordenados
+        ordenados.forEach((n, i) => {
+          pos[n.codigo] = i
+        })
+        continue
+      }
+
+      // Agrupa pares co-requisitos mútuos (Teoria imediatamente acima do Lab)
+      const codigosNoPeriodo = new Set(lista.map((n) => n.codigo))
+      const usados = new Set()
+      const unidades = []
+
+      for (const node of lista) {
+        if (usados.has(node.codigo)) continue
+        const parceiro = node.corequisitos_mutuos
+          .map((m) => nodesByCode[m.codigo])
+          .find((m) => m && codigosNoPeriodo.has(m.codigo) && !usados.has(m.codigo))
+
+        if (parceiro) {
+          usados.add(node.codigo)
+          usados.add(parceiro.codigo)
+          const dupla =
+            node.eh_laboratorio && !parceiro.eh_laboratorio
+              ? [parceiro, node]
+              : [node, parceiro]
+          unidades.push(dupla)
+        } else {
+          usados.add(node.codigo)
+          unidades.push([node])
+        }
+      }
+
+      // Ordenação Baricêntrica (estilo Sugiyama): cada unidade alinha com a média dos seus pais
+      const unidadesComScore = unidades.map((dupla) => {
+        const paisPos = []
+        for (const n of dupla) {
+          for (const pai of n.pais) {
+            if (pos[pai.codigo] !== undefined) {
+              paisPos.push(pos[pai.codigo])
+            }
+          }
+        }
+        const baricentro =
+          paisPos.length > 0
+            ? paisPos.reduce((acc, v) => acc + v, 0) / paisPos.length
+            : 999
+        const minPai = paisPos.length > 0 ? Math.min(...paisPos) : 999
+        return { dupla, baricentro, minPai, chave: dupla[0].codigo }
+      })
+
+      unidadesComScore.sort(
+        (a, b) =>
+          a.baricentro - b.baricentro ||
+          a.minPai - b.minPai ||
+          a.chave.localeCompare(b.chave),
+      )
+
+      const ordenados = unidadesComScore.flatMap((u) => u.dupla)
+      map[p.periodo] = ordenados
+      ordenados.forEach((n, i) => {
+        pos[n.codigo] = i
+      })
+    }
+
+    return map
+  }, [grafo, nodesByCode])
+
+  const medirPosicoes = useCallback(() => {
+    const canvas = canvasRef.current
+    if (!canvas || !grafo) return
+    const cRect = canvas.getBoundingClientRect()
+    if (cRect.width === 0 || cRect.height === 0) return
+
+    const rects = {}
+    for (const n of grafo.nodes) {
+      const el = cardRefs.current[n.codigo]
+      if (!el) continue
+      const r = el.getBoundingClientRect()
+      const left = r.left - cRect.left
+      const top = r.top - cRect.top
+      rects[n.codigo] = {
+        left,
+        right: left + r.width,
+        top,
+        bottom: top + r.height,
+        cx: left + r.width / 2,
+        cy: top + r.height / 2,
+      }
+    }
+    setLayoutMedido({
+      width: canvas.scrollWidth,
+      height: canvas.scrollHeight,
+      rects,
+    })
+  }, [grafo])
+
+  useLayoutEffect(() => {
+    if (abaAtiva !== 'grafo' || !grafo) return
+    medirPosicoes()
+    const rafId = requestAnimationFrame(medirPosicoes)
+
+    const canvas = canvasRef.current
+    let ro
+    if (canvas && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => medirPosicoes())
+      ro.observe(canvas)
+    }
+    window.addEventListener('resize', medirPosicoes)
+    return () => {
+      cancelAnimationFrame(rafId)
+      ro?.disconnect()
+      window.removeEventListener('resize', medirPosicoes)
+    }
+  }, [abaAtiva, grafo, modoSimulacao, simulacao, selectedCode, reprovadas.length, medirPosicoes])
+
+  const atualizarTooltipPos = useCallback((e) => {
+    const maxW = 292
+    const maxH = 220
+    const x = Math.max(10, Math.min(e.clientX + 18, window.innerWidth - maxW))
+    const y = Math.max(10, Math.min(e.clientY + 18, window.innerHeight - maxH))
+    setTooltipPos({ x, y })
+  }, [])
+
+  const portOffsets = useMemo(() => {
+    const outMap = {}
+    const inMap = {}
+    if (!grafo || Object.keys(layoutMedido.rects).length === 0) {
+      return { outMap, inMap }
+    }
+
+    const outGroups = {}
+    const inGroups = {}
+    for (const e of grafo.edges) {
+      if (e.bidirecional) continue
+      if (!layoutMedido.rects[e.source] || !layoutMedido.rects[e.target]) continue
+      if (!outGroups[e.source]) outGroups[e.source] = []
+      outGroups[e.source].push(e)
+      if (!inGroups[e.target]) inGroups[e.target] = []
+      inGroups[e.target].push(e)
+    }
+
+    const assign = (groups, isOut, targetMap) => {
+      for (const lista of Object.values(groups)) {
+        if (lista.length <= 1) continue
+        lista.sort((a, b) => {
+          const ra = layoutMedido.rects[isOut ? a.target : a.source]
+          const rb = layoutMedido.rects[isOut ? b.target : b.source]
+          return (ra?.cy || 0) - (rb?.cy || 0)
+        })
+        const span = Math.min(16, (lista.length - 1) * 4.5)
+        lista.forEach((e, idx) => {
+          const frac = idx / (lista.length - 1) - 0.5
+          targetMap[e.id] = Math.max(-8, Math.min(8, frac * span))
+        })
+      }
+    }
+
+    assign(outGroups, true, outMap)
+    assign(inGroups, false, inMap)
+    return { outMap, inMap }
+  }, [grafo, layoutMedido.rects])
+
+  const edgesById = useMemo(() => {
+    const map = {}
+    if (!grafo) return map
+    for (const e of grafo.edges) map[e.id] = e
+    return map
+  }, [grafo])
+
+  const hoveredEdge = hoveredEdgeId ? edgesById[hoveredEdgeId] : null
+  const activeCode = !modoSimulacao ? hoveredCode || selectedCode : null
+
+  const destaque = useMemo(() => {
+    const paisSet = new Set()
+    const diretosSet = new Set()
+    const indiretosSet = new Set()
+    const mutuosSet = new Set()
+    const parceirasAprovadasSet = new Set()
+    const reprovSet = new Set(reprovadas)
+
+    if (hoveredEdge) {
+      if (hoveredEdge.bidirecional) {
+        mutuosSet.add(hoveredEdge.source)
+        mutuosSet.add(hoveredEdge.target)
+      } else {
+        paisSet.add(hoveredEdge.source)
+        diretosSet.add(hoveredEdge.target)
+      }
+      return {
+        ativo: true,
+        paisSet,
+        diretosSet,
+        indiretosSet,
+        mutuosSet,
+        parceirasAprovadasSet,
+        reprovSet: new Set(),
+      }
+    }
+
+    if (modoSimulacao && simulacao) {
+      for (const x of simulacao.bloqueadas_diretas) diretosSet.add(x.codigo)
+      for (const x of simulacao.bloqueadas_indiretas) indiretosSet.add(x.codigo)
+      for (const al of simulacao.pares_corequisito_alerta || []) {
+        if (!reprovSet.has(al.parceira)) parceirasAprovadasSet.add(al.parceira)
+      }
+      return {
+        ativo: reprovSet.size > 0,
+        paisSet,
+        diretosSet,
+        indiretosSet,
+        mutuosSet,
+        parceirasAprovadasSet,
+        reprovSet,
+      }
+    }
+
+    if (activeCode && nodesByCode[activeCode]) {
+      const node = nodesByCode[activeCode]
+      for (const p of node.pais) paisSet.add(p.codigo)
+      for (const f of node.filhos) diretosSet.add(f.codigo)
+      for (const d of node.descendentes) {
+        if (!diretosSet.has(d)) indiretosSet.add(d)
+      }
+      for (const m of node.corequisitos_mutuos) mutuosSet.add(m.codigo)
+      return {
+        ativo: true,
+        paisSet,
+        diretosSet,
+        indiretosSet,
+        mutuosSet,
+        parceirasAprovadasSet,
+        reprovSet: new Set(),
+      }
+    }
+
+    return {
+      ativo: false,
+      paisSet,
+      diretosSet,
+      indiretosSet,
+      mutuosSet,
+      parceirasAprovadasSet,
+      reprovSet: new Set(),
+    }
+  }, [hoveredEdge, modoSimulacao, simulacao, reprovadas, activeCode, nodesByCode])
+
+  const classeDoNo = (codigo) => {
+    const n = nodesByCode[codigo]
+    const classes = ['course-card', `risco-${n?.metricas.nivel_risco || 'baixo'}`]
+    if (!destaque.ativo) return classes.join(' ')
+
+    if (hoveredEdge) {
+      if (destaque.mutuosSet.has(codigo)) classes.push('state-mutual')
+      else if (destaque.paisSet.has(codigo)) classes.push('state-parent')
+      else if (destaque.diretosSet.has(codigo)) classes.push('state-child')
+      else classes.push('state-dimmed')
+      return classes.join(' ')
+    }
+
+    if (modoSimulacao) {
+      if (destaque.reprovSet.has(codigo)) classes.push('state-failed')
+      else if (destaque.parceirasAprovadasSet.has(codigo)) classes.push('state-partner-pass')
+      else if (destaque.diretosSet.has(codigo)) classes.push('state-child')
+      else if (destaque.indiretosSet.has(codigo)) classes.push('state-descendant')
+      else classes.push('state-dimmed')
+      return classes.join(' ')
+    }
+
+    if (codigo === activeCode) classes.push('state-selected')
+    else if (destaque.paisSet.has(codigo)) classes.push('state-parent')
+    else if (destaque.mutuosSet.has(codigo)) classes.push('state-mutual')
+    else if (destaque.diretosSet.has(codigo)) classes.push('state-child')
+    else if (destaque.indiretosSet.has(codigo)) classes.push('state-descendant')
+    else classes.push('state-dimmed')
+    return classes.join(' ')
+  }
+
+  const arestaEmDestaque = (edge) => {
+    if (hoveredEdgeId) return edge.id === hoveredEdgeId
+    if (!destaque.ativo) return false
+    if (modoSimulacao) {
+      if (edge.bidirecional) {
+        return (
+          (destaque.reprovSet.has(edge.source) && destaque.parceirasAprovadasSet.has(edge.target)) ||
+          (destaque.reprovSet.has(edge.target) && destaque.parceirasAprovadasSet.has(edge.source))
+        )
+      }
+      const sFailed = destaque.reprovSet.has(edge.source)
+      const sBlocked = destaque.diretosSet.has(edge.source) || destaque.indiretosSet.has(edge.source)
+      const tBlocked = destaque.diretosSet.has(edge.target) || destaque.indiretosSet.has(edge.target)
+      return (sFailed && tBlocked) || (sBlocked && tBlocked)
+    }
+
+    if (edge.source === activeCode || edge.target === activeCode) return true
+    const inSub = (c) => destaque.diretosSet.has(c) || destaque.indiretosSet.has(c)
+    if (!edge.bidirecional && inSub(edge.source) && inSub(edge.target)) return true
+    return false
+  }
+
+  const relacaoComSelecionada = useMemo(() => {
+    if (!selectedCode || !hoveredCode || selectedCode === hoveredCode || !grafo) return null
+    const selNode = nodesByCode[selectedCode]
+    const hovNode = nodesByCode[hoveredCode]
+    if (!selNode || !hovNode) return null
+
+    const mutuo = selNode.corequisitos_mutuos.find((m) => m.codigo === hoveredCode)
+    if (mutuo) {
+      return {
+        tipo: 'mutual',
+        texto: `Par co-requisito mútuo (Teoria ↔ Lab) com ${codigoCurto(selectedCode)} — reprovar em uma delas trava o fluxo dependente.`,
+      }
+    }
+
+    const comoFilho = selNode.filhos.find((f) => f.codigo === hoveredCode)
+    if (comoFilho) {
+      return {
+        tipo: 'child',
+        texto: `${codigoCurto(selectedCode)} é ${comoFilho.tipo === 'corequisito' ? 'co-requisito' : 'pré-requisito'} direto desta matéria (${badgeGap(comoFilho.gap_periodos)}).`,
+      }
+    }
+
+    const comoPai = selNode.pais.find((p) => p.codigo === hoveredCode)
+    if (comoPai) {
+      return {
+        tipo: 'parent',
+        texto: `Esta matéria é ${comoPai.tipo === 'corequisito' ? 'co-requisito' : 'pré-requisito'} direto de ${codigoCurto(selectedCode)} (${badgeGap(comoPai.gap_periodos)}).`,
+      }
+    }
+
+    if (selNode.descendentes.includes(hoveredCode)) {
+      return {
+        tipo: 'desc',
+        texto: `Bloqueada indiretamente em cascata por ${codigoCurto(selectedCode)}.`,
+      }
+    }
+
+    if (hovNode.descendentes.includes(selectedCode)) {
+      return {
+        tipo: 'parent',
+        texto: `É requisito indireto (ancestral) de ${codigoCurto(selectedCode)}.`,
+      }
+    }
+
+    return null
+  }, [selectedCode, hoveredCode, grafo, nodesByCode])
+
+  const handleCardClick = (codigo) => {
+    if (modoSimulacao) {
+      setReprovadas((prev) =>
+        prev.includes(codigo) ? prev.filter((c) => c !== codigo) : [...prev, codigo],
+      )
+      return
+    }
+    setSelectedCode((prev) => (prev === codigo ? null : codigo))
+  }
+
+  const iniciarSimulacaoCom = (codigo) => {
+    setAbaAtiva('grafo')
+    setModoSimulacao(true)
+    setSelectedCode(null)
+    setHoveredCode(null)
+    setReprovadas([codigo])
+  }
+
+  const irParaObrigatoria = (codigo) => {
+    if (!nodesByCode[codigo]) return
+    setAbaAtiva('grafo')
+    setModoSimulacao(false)
+    setSelectedCode(codigo)
+  }
+
+  const optativasFiltradas = useMemo(() => {
+    const termo = buscaOpt.trim().toLowerCase()
+    const lista = optativas.filter((opt) => {
+      if (filtroOpt === 'com_req' && !opt.tem_requisitos) return false
+      if (filtroOpt === 'sem_req' && opt.tem_requisitos) return false
+      if (!termo) return true
+      if (opt.codigo.toLowerCase().includes(termo) || opt.nome.toLowerCase().includes(termo)) {
+        return true
+      }
+      const reqs = [...opt.prerequisitos, ...opt.corequisitos]
+      return reqs.some(
+        (r) =>
+          (r.codigo || '').toLowerCase().includes(termo) ||
+          (r.nome || '').toLowerCase().includes(termo),
+      )
+    })
+
+    if (ordemOpt === 'periodo') {
+      return [...lista].sort(
+        (a, b) => a.periodo_minimo_recomendado - b.periodo_minimo_recomendado || a.codigo.localeCompare(b.codigo),
+      )
+    }
+    if (ordemOpt === 'carga') {
+      return [...lista].sort((a, b) => (b.carga_horaria || 0) - (a.carga_horaria || 0) || a.codigo.localeCompare(b.codigo))
+    }
+    return [...lista].sort((a, b) => a.codigo.localeCompare(b.codigo))
+  }, [optativas, buscaOpt, filtroOpt, ordemOpt])
+
+  const selectedNode = selectedCode ? nodesByCode[selectedCode] : null
+  const inspecionado = !modoSimulacao ? selectedNode : null
+  const topGargalos = grafo?.resumo?.top_gargalos?.slice(0, 5) ?? []
+
+  if (carregando) {
+    return (
+      <div className="app-shell">
+        <div className="loading-state">
+          <div className="spinner" />
+          <p>Carregando grafo curricular e análises da matriz COM2023…</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (erro || !grafo || !analises) {
+    return (
+      <div className="app-shell">
+        <div className="error-state">
+          <h1>Não foi possível carregar o backend</h1>
+          <p>{erro}</p>
+          <p className="hint">
+            Certifique-se de que o FastAPI está rodando em <code>http://127.0.0.1:8000</code>.
+          </p>
+          <button className="btn btn-primary" onClick={carregarDados}>
+            Tentar novamente
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar-left">
+          <div className="brand">
+            <span className="brand-badge">COM2023</span>
+            <div>
+              <h1>Eng. de Computação</h1>
+            </div>
+          </div>
+
+          <nav className="tabs" aria-label="Navegação principal">
+            <button
+              className={`tab-btn ${abaAtiva === 'grafo' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('grafo')}
+            >
+              Grade &amp; Grafo (1º–10º)
+            </button>
+            <button
+              className={`tab-btn ${abaAtiva === 'analises' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('analises')}
+            >
+              Análises
+            </button>
+            <button
+              className={`tab-btn ${abaAtiva === 'optativas' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('optativas')}
+            >
+              Optativas ({grafo.resumo.total_optativas})
+            </button>
+          </nav>
+        </div>
+
+        <div className="topbar-right">
+          <div className="mini-kpis">
+            <span className="mini-kpi">
+              <strong>{grafo.resumo.total_obrigatorias}</strong> obrig.
+            </span>
+            <span className="mini-kpi">
+              cadeia máx <strong>{grafo.resumo.maior_cadeia_periodos}</strong>
+            </span>
+          </div>
+
+          <button
+            className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-outline'}`}
+            onClick={() => {
+              setAbaAtiva('grafo')
+              setModoSimulacao((v) => !v)
+              setSelectedCode(null)
+              setHoveredCode(null)
+              if (modoSimulacao) setReprovadas([])
+            }}
+          >
+            {modoSimulacao ? '✕ Sair da Simulação' : 'Simular Reprovação'}
+          </button>
+
+          <button
+            type="button"
+            className="icon-circle-btn"
+            onClick={() => setTema((t) => (t === 'light' ? 'dark' : 'light'))}
+            title={tema === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'}
+            aria-label={tema === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'}
+          >
+            {tema === 'light' ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="icon-circle-btn"
+            onClick={() => setModalAjudaAberto(true)}
+            title="Metodologia, pesos e dicas"
+            aria-label="Como funcionam os pesos e métricas"
+          >
+            ?
+          </button>
+
+          <span className={`status-indicator status-${apiStatus}`} title={`API ${apiStatus}`}>
+            <span className="status-dot" />
+          </span>
+        </div>
+      </header>
+
+      {abaAtiva === 'grafo' && (
+        <main className="grafo-shell">
+          <div className="legend-strip">
+            <div className="legend-spacer" aria-hidden="true" />
+            <div className="legend-items">
+              <span className="legend-item" title="Pré-requisito imediato (atraso de 1 ano pela oferta par/ímpar)">
+                <LegendArrow color={edgeColors.gap1} />
+                Crítico · gap 1
+              </span>
+              <span className="legend-item" title="Pré-requisito com janela justa (mesma paridade)">
+                <LegendArrow color={edgeColors.gap2} />
+                Alto · gap 2
+              </span>
+              <span className="legend-item" title="Pré-requisito com folga de 3+ períodos">
+                <LegendArrow color={edgeColors.gap3} />
+                Moderado · gap 3+
+              </span>
+              <span className="legend-item" title="Risco baixo / matéria terminal">
+                <span className="dot risco-bg-baixo" />
+                Baixo
+              </span>
+              <span className="legend-item" title="Linha tracejada índigo sem seta: par simultâneo Teoria ↔ Lab">
+                <LegendArrow color={edgeColors.coMutuo} dashed arrow={false} />
+                Co-req (Teoria ↔ Lab)
+              </span>
+            </div>
+
+            <div className="strip-controls">
+              <button
+                className={`toggle-chip ${mostrarTodas ? 'active' : ''}`}
+                onClick={() => setMostrarTodas((v) => !v)}
+              >
+                {mostrarTodas ? 'Arestas: Sempre' : 'Arestas: Foco'}
+              </button>
+              {(selectedCode || reprovadas.length > 0) && (
+                <button
+                  className="toggle-chip ghost"
+                  onClick={() => {
+                    setSelectedCode(null)
+                    setHoveredCode(null)
+                    setReprovadas([])
+                  }}
+                >
+                  Limpar
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="workspace">
+            <section className="graph-pane">
+              {modoSimulacao && (
+                <div className="sim-strip" aria-live="polite">
+                  <div className="sim-strip-left">
+                    <strong>Simulação:</strong>
+                    {reprovadas.length === 0 ? (
+                      <span className="sim-hint">
+                        Clique em qualquer matéria (ou só em um <em>Lab</em>) para medir o efeito cascata.
+                      </span>
+                    ) : (
+                      <div className="sim-chips">
+                        {reprovadas.map((c) => (
+                          <button
+                            key={c}
+                            className="chip chip-failed"
+                            onClick={() => setReprovadas((prev) => prev.filter((x) => x !== c))}
+                          >
+                            {codigoCurto(c)} ✕
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {carregandoSimulacao && <span className="sim-hint">Calculando…</span>}
+
+                  {simulacao && reprovadas.length > 0 && (
+                    <div className="sim-strip-stats">
+                      <span className="sim-metric danger">
+                        <strong>{simulacao.bloqueadas_total.length}</strong> bloq. ({simulacao.bloqueadas_diretas.length} dir. / {simulacao.bloqueadas_indiretas.length} ind.)
+                      </span>
+                      <span className="sim-metric warning">
+                        atraso: <strong>{formatarAtraso(simulacao.atraso_estimado_semestres)}</strong>
+                      </span>
+                      {simulacao.pares_corequisito_alerta?.length > 0 && (
+                        <span className="sim-metric mutual" title={simulacao.pares_corequisito_alerta[0].mensagem}>
+                          ⚠ {simulacao.pares_corequisito_alerta[0].parceira} passada, mas {simulacao.pares_corequisito_alerta[0].reprovada} trava o fluxo
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="grade-scroll">
+                <div className="grade-canvas" ref={canvasRef}>
+                  <svg
+                    className="edges-layer"
+                    width={layoutMedido.width}
+                    height={layoutMedido.height}
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <filter id="edge-glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="1.6" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                      {Object.entries(edgeColors).map(([chave, cor]) => (
+                        <marker
+                          key={chave}
+                          id={`arrow-${chave}`}
+                          viewBox="0 0 12 12"
+                          refX="10.2"
+                          refY="6"
+                          markerWidth="9"
+                          markerHeight="9"
+                          markerUnits="userSpaceOnUse"
+                          orient="auto-start-reverse"
+                        >
+                          <path d="M 1.5 2.2 L 10.5 6 L 1.5 9.8 L 3.8 6 Z" fill={cor} />
+                        </marker>
+                      ))}
+                    </defs>
+
+                    {grafo.edges
+                      .map((edge) => {
+                        const rectA = layoutMedido.rects[edge.source]
+                        const rectB = layoutMedido.rects[edge.target]
+                        if (!rectA || !rectB) return null
+                        const highlighted = arestaEmDestaque(edge)
+                        const visivel = highlighted || mostrarTodas
+                        if (!visivel) return null
+                        const isHovered = hoveredEdgeId === edge.id
+                        const prioridade = isHovered ? 3 : highlighted ? 2 : destaque.ativo ? 0 : 1
+                        return { edge, rectA, rectB, highlighted, isHovered, prioridade }
+                      })
+                      .filter(Boolean)
+                      .sort((a, b) => a.prioridade - b.prioridade)
+                      .map(({ edge, rectA, rectB, highlighted, isHovered, prioridade }) => {
+                        const { d, x1, y1 } = gerarPathAresta(
+                          edge,
+                          rectA,
+                          rectB,
+                          layoutMedido.height,
+                          portOffsets.outMap[edge.id] || 0,
+                          portOffsets.inMap[edge.id] || 0,
+                        )
+                        const stroke = corDaAresta(edge, edgeColors)
+                        const markerKey =
+                          edge.tipo === 'corequisito'
+                            ? edge.bidirecional
+                              ? null
+                              : 'coUni'
+                            : edge.gap_periodos <= 1
+                              ? 'gap1'
+                              : edge.gap_periodos === 2
+                                ? 'gap2'
+                                : 'gap3'
+
+                        const opacity = isHovered
+                          ? 1
+                          : highlighted
+                            ? 0.96
+                            : destaque.ativo
+                              ? 0.06
+                              : 0.34
+                        const strokeWidth = isHovered ? 2.8 : highlighted ? 2.2 : destaque.ativo ? 1.15 : 1.35
+                        const showArrow = markerKey && (highlighted || !destaque.ativo)
+                        const showCasing = prioridade >= 2
+                        const showOriginDot = showCasing && !edge.bidirecional
+
+                        return (
+                          <g key={edge.id}>
+                            {showCasing && (
+                              <path
+                                d={d}
+                                fill="none"
+                                stroke="var(--bg)"
+                                strokeWidth={strokeWidth + 4}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeOpacity={0.9}
+                              />
+                            )}
+                            <path
+                              d={d}
+                              fill="none"
+                              stroke={stroke}
+                              strokeWidth={strokeWidth}
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeDasharray={edge.tipo === 'corequisito' ? '4.5 4' : undefined}
+                              strokeOpacity={opacity}
+                              filter={isHovered ? 'url(#edge-glow)' : undefined}
+                              markerEnd={showArrow ? `url(#arrow-${markerKey})` : undefined}
+                            />
+                            {showOriginDot && (
+                              <circle
+                                cx={x1}
+                                cy={y1}
+                                r={isHovered ? 3.2 : 2.6}
+                                fill={stroke}
+                                stroke="var(--surface)"
+                                strokeWidth="1.2"
+                              />
+                            )}
+                            <path
+                              d={d}
+                              fill="none"
+                              stroke="transparent"
+                              strokeWidth={14}
+                              style={{ pointerEvents: 'stroke', cursor: 'pointer' }}
+                              onMouseEnter={(e) => {
+                                setHoveredEdgeId(edge.id)
+                                atualizarTooltipPos(e)
+                              }}
+                              onMouseMove={atualizarTooltipPos}
+                              onMouseLeave={() => setHoveredEdgeId(null)}
+                            />
+                          </g>
+                        )
+                      })}
+                  </svg>
+
+                  {grafo.periodos.map((per) => (
+                    <div key={per.periodo} className="period-column">
+                      <div className="period-header">
+                        <h2>{per.periodo}º Per.</h2>
+                        <span className="period-meta">
+                          <span className={`parity-tag ${per.paridade}`}>
+                            {per.paridade === 'impar' ? 'Ímp' : 'Par'}
+                          </span>
+                          {' · '}
+                          {per.carga_horaria_total}h
+                        </span>
+                      </div>
+
+                      <div className="period-cards">
+                        {(nodesPorPeriodo[per.periodo] || []).map((node) => (
+                          <button
+                            key={node.codigo}
+                            ref={(el) => {
+                              cardRefs.current[node.codigo] = el
+                            }}
+                            type="button"
+                            className={classeDoNo(node.codigo)}
+                            onClick={() => handleCardClick(node.codigo)}
+                            onMouseEnter={(e) => {
+                              setHoveredEdgeId(null)
+                              setHoveredCode(node.codigo)
+                              atualizarTooltipPos(e)
+                            }}
+                            onMouseMove={atualizarTooltipPos}
+                            onMouseLeave={() => setHoveredCode(null)}
+                          >
+                            <div className="card-name">{abreviarNome(node.nome)}</div>
+                            <div className="card-sub">
+                              {codigoCurto(node.codigo)}
+                              {node.eh_laboratorio ? ' · Lab' : ''}
+                              {destaque.parceirasAprovadasSet.has(node.codigo) ? ' · OK' : ''}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {((modoSimulacao && reprovadas.length > 0) || Boolean(inspecionado)) && (
+              <aside className="inspector" aria-label="Inspetor da disciplina">
+                {modoSimulacao ? (
+                <div className="inspector-body">
+                  <div className="inspector-kicker danger">Simulação Ativa</div>
+                  <h3>Impacto da Reprovação</h3>
+                  {!simulacao || reprovadas.length === 0 ? (
+                    <p className="empty-hint">
+                      Selecione uma ou mais disciplinas na grade para ver a lista exata de matérias travadas e alertas de par Teoria ↔ Lab.
+                    </p>
+                  ) : (
+                    <>
+                      <div className="metrics-grid">
+                        <div className="metric-box">
+                          <span className="metric-val danger">{simulacao.bloqueadas_total.length}</span>
+                          <span className="metric-lbl">Total travadas</span>
+                        </div>
+                        <div className="metric-box">
+                          <span className="metric-val warning">{simulacao.atraso_estimado_semestres} sem.</span>
+                          <span className="metric-lbl">Atraso est.</span>
+                        </div>
+                      </div>
+                      <p className="inspector-note">{simulacao.motivo_atraso}</p>
+
+                      {simulacao.pares_corequisito_alerta?.map((al) => (
+                        <div key={`${al.reprovada}-${al.parceira}`} className="alert-card">
+                          <strong>Par Teoria ↔ Lab</strong>
+                          <p>{al.mensagem}</p>
+                        </div>
+                      ))}
+
+                      <div className="drawer-section">
+                        <h4>Diretas ({simulacao.bloqueadas_diretas.length})</h4>
+                        <div className="rel-list">
+                          {simulacao.bloqueadas_diretas.map((b) => (
+                            <div key={b.codigo} className="rel-item child sev-critica static">
+                              <div>
+                                <strong>{b.codigo}</strong>
+                                <span>{b.nome}</span>
+                              </div>
+                              <span className="rel-badge">{b.periodo}º</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {simulacao.bloqueadas_indiretas.length > 0 && (
+                        <div className="drawer-section">
+                          <h4>Indiretas ({simulacao.bloqueadas_indiretas.length})</h4>
+                          <div className="compact-chips">
+                            {simulacao.bloqueadas_indiretas.map((b) => (
+                              <span key={b.codigo} className="mini-chip amber" title={b.nome}>
+                                {codigoCurto(b.codigo)} · {b.periodo}º
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              ) : inspecionado ? (
+                <div className="inspector-body">
+                  <div className="inspector-head">
+                    <div className="drawer-badges">
+                      <span className="card-code large">{inspecionado.codigo}</span>
+                      <span className="period-chip">{inspecionado.periodo}º per.</span>
+                      <span className="period-chip">{inspecionado.carga_horaria}h</span>
+                      <span className={`risco-pill risco-bg-${inspecionado.metricas.nivel_risco}`}>
+                        {RISCO_LABEL[inspecionado.metricas.nivel_risco]}
+                      </span>
+                    </div>
+                    <button
+                      className="icon-btn"
+                      onClick={() => setSelectedCode(null)}
+                      aria-label="Fechar seleção"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  <h3>{inspecionado.nome}</h3>
+
+                  <div className="metrics-grid">
+                    <div className="metric-box">
+                      <span className="metric-val">{inspecionado.metricas.score_criticidade}</span>
+                      <span className="metric-lbl">Score (0–100)</span>
+                    </div>
+                    <div className="metric-box">
+                      <span className="metric-val">{inspecionado.metricas.blocking_factor}</span>
+                      <span className="metric-lbl">Blocking Factor</span>
+                    </div>
+                    <div className="metric-box">
+                      <span className="metric-val">{inspecionado.metricas.delay_factor}</span>
+                      <span className="metric-lbl">Delay Factor</span>
+                    </div>
+                    <div className="metric-box">
+                      <span className="metric-val">{inspecionado.metricas.cruciality}</span>
+                      <span className="metric-lbl">Cruciality</span>
+                    </div>
+                  </div>
+
+                  <button
+                    className="btn btn-danger full-width"
+                    onClick={() => iniciarSimulacaoCom(inspecionado.codigo)}
+                  >
+                    Simular reprovação
+                  </button>
+
+                  {inspecionado.corequisitos_mutuos.length > 0 && (
+                    <div className="drawer-section">
+                      <h4>Par Co-requisito (Teoria ↔ Lab)</h4>
+                      <div className="rel-list">
+                        {inspecionado.corequisitos_mutuos.map((m) => (
+                          <button
+                            key={m.codigo}
+                            className="rel-item mutual"
+                            onClick={() => irParaObrigatoria(m.codigo)}
+                          >
+                            <div>
+                              <strong>{m.codigo}</strong>
+                              <span>{m.nome}</span>
+                            </div>
+                            <span className="rel-badge mutual">Mútuo</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="drawer-section">
+                    <h4>Pais — Requisitos ({inspecionado.pais.length})</h4>
+                    {inspecionado.pais.length === 0 ? (
+                      <p className="empty-hint">Matéria raiz: sem pré-requisitos obrigatórios.</p>
+                    ) : (
+                      <div className="rel-list">
+                        {inspecionado.pais.map((p) => (
+                          <button
+                            key={`${p.tipo}-${p.codigo}`}
+                            className="rel-item parent"
+                            onClick={() => irParaObrigatoria(p.codigo)}
+                          >
+                            <div>
+                              <strong>{p.codigo}</strong>
+                              <span>{p.nome}</span>
+                            </div>
+                            <span className="rel-badge">
+                              {p.periodo}º · {p.tipo === 'corequisito' ? 'Co' : `gap ${p.gap_periodos}`}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="drawer-section">
+                    <h4>Filhos diretos ({inspecionado.filhos.length})</h4>
+                    {inspecionado.filhos.length === 0 ? (
+                      <p className="empty-hint">Não trava nenhuma matéria obrigatória.</p>
+                    ) : (
+                      <div className="rel-list">
+                        {inspecionado.filhos.map((f) => (
+                          <button
+                            key={`${f.tipo}-${f.codigo}`}
+                            className={`rel-item child sev-${f.severidade}`}
+                            onClick={() => irParaObrigatoria(f.codigo)}
+                          >
+                            <div>
+                              <strong>{f.codigo}</strong>
+                              <span>{f.nome}</span>
+                            </div>
+                            <span className={`rel-badge sev-badge-${f.severidade}`}>
+                              {f.tipo === 'corequisito' ? 'Co' : badgeGap(f.gap_periodos)}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {inspecionado.ementa && (
+                    <div className="drawer-section">
+                      <h4>Ementa</h4>
+                      <p className="ementa-text">{inspecionado.ementa}</p>
+                    </div>
+                  )}
+                </div>
+                ) : null}
+              </aside>
+            )}
+          </div>
+
+          {(hoveredEdge || (hoveredCode && nodesByCode[hoveredCode])) && (
+            <div
+              className="floating-tooltip"
+              style={{ left: tooltipPos.x, top: tooltipPos.y }}
+              role="tooltip"
+            >
+              {hoveredEdge ? (
+                <>
+                  <div className="tt-header">
+                    <span
+                      className={`tt-badge ${
+                        hoveredEdge.tipo === 'corequisito'
+                          ? hoveredEdge.bidirecional
+                            ? 'mutual'
+                            : 'co-uni'
+                          : `sev-${hoveredEdge.severidade}`
+                      }`}
+                    >
+                      {tipoArestaTexto(hoveredEdge)}
+                    </span>
+                    <span className="tt-meta">
+                      {hoveredEdge.bidirecional ? 'mesmo per.' : `gap ${hoveredEdge.gap_periodos}`} · peso {hoveredEdge.peso}
+                    </span>
+                  </div>
+                  <div className="tt-edge-pair">
+                    <div className="tt-node">
+                      <strong>
+                        {nodesByCode[hoveredEdge.source]?.codigo} ({nodesByCode[hoveredEdge.source]?.periodo}º)
+                      </strong>
+                      <span>{nodesByCode[hoveredEdge.source]?.nome}</span>
+                    </div>
+                    <div className="tt-arrow-sep">
+                      {hoveredEdge.bidirecional ? '↕' : '↓'}
+                    </div>
+                    <div className="tt-node">
+                      <strong>
+                        {nodesByCode[hoveredEdge.target]?.codigo} ({nodesByCode[hoveredEdge.target]?.periodo}º)
+                      </strong>
+                      <span>{nodesByCode[hoveredEdge.target]?.nome}</span>
+                    </div>
+                  </div>
+                  <p className="tt-desc">{explicacaoAresta(hoveredEdge)}</p>
+                </>
+              ) : (
+                (() => {
+                  const hn = nodesByCode[hoveredCode]
+                  return (
+                    <>
+                      <div className="tt-header">
+                        <span className="card-code">{hn.codigo}</span>
+                        <span className={`risco-pill risco-bg-${hn.metricas.nivel_risco}`}>
+                          {RISCO_LABEL[hn.metricas.nivel_risco]} · {hn.metricas.score_criticidade.toFixed(0)}
+                        </span>
+                      </div>
+                      <div className="tt-title">{hn.nome}</div>
+                      <div className="tt-sub">
+                        {hn.periodo}º período · {hn.carga_horaria}h · Bloqueia {hn.metricas.blocking_factor}
+                      </div>
+
+                      {relacaoComSelecionada && (
+                        <div className={`tt-rel-callout ${relacaoComSelecionada.tipo}`}>
+                          {relacaoComSelecionada.texto}
+                        </div>
+                      )}
+
+                      {hn.corequisitos_mutuos.length > 0 && (
+                        <div className="tt-row">
+                          <span className="tt-lbl mutual">Teoria ↔ Lab:</span>{' '}
+                          {hn.corequisitos_mutuos
+                            .map((m) => `${codigoCurto(m.codigo)} (${abreviarNome(m.nome)})`)
+                            .join(', ')}
+                        </div>
+                      )}
+
+                      <div className="tt-row">
+                        <span className="tt-lbl parent">Exige (Pais):</span>{' '}
+                        {hn.pais.length === 0
+                          ? 'Raiz (sem pré-requisitos)'
+                          : hn.pais
+                              .map(
+                                (p) =>
+                                  `${codigoCurto(p.codigo)} (${p.tipo === 'corequisito' ? 'co' : `${p.periodo}º`})`,
+                              )
+                              .join(', ')}
+                      </div>
+
+                      <div className="tt-row">
+                        <span className="tt-lbl child">Trava (Filhos):</span>{' '}
+                        {hn.filhos.length === 0
+                          ? 'Terminal (não trava matérias)'
+                          : hn.filhos
+                              .map(
+                                (f) =>
+                                  `${codigoCurto(f.codigo)} (${f.tipo === 'corequisito' ? 'co' : `gap ${f.gap_periodos}`})`,
+                              )
+                              .join(', ')}
+                      </div>
+                    </>
+                  )
+                })()
+              )}
+            </div>
+          )}
+        </main>
+      )}
+
+      {abaAtiva === 'analises' && (() => {
+        const listaAtiva =
+          abaAnalise === 'mais'
+            ? analises.top_10_mais_perigosas
+            : analises.top_10_menos_perigosas_com_trava
+
+        return (
+          <main className="analises-view">
+            <header className="analises-intro">
+              <h2>Análise Crítica da Matriz COM2023</h2>
+              <p>
+                Ranking baseado em <em>Curricular Analytics</em> (bloqueio em cascata e caminho crítico)
+                combinado com a penalidade de oferta par/ímpar (intervalo entre períodos).
+              </p>
+            </header>
+
+            <section className="insight-strip" aria-label="Resumo executivo">
+              {analises.analise_geral.map((item) => (
+                <article key={item.titulo} className="insight-cell">
+                  <span className="insight-stat">{item.destaque}</span>
+                  <h3>{item.titulo}</h3>
+                  <p>{item.texto}</p>
+                </article>
+              ))}
+            </section>
+
+            <section className="ledger-section">
+              <div className="ledger-bar">
+                <div className="segmented-tabs" role="tablist" aria-label="Recortes de análise">
+                  <button
+                    role="tab"
+                    aria-selected={abaAnalise === 'mais'}
+                    className={`seg-tab ${abaAnalise === 'mais' ? 'active' : ''}`}
+                    onClick={() => setAbaAnalise('mais')}
+                  >
+                    Mais perigosas
+                    <span className="seg-count">10</span>
+                  </button>
+                  <button
+                    role="tab"
+                    aria-selected={abaAnalise === 'menos'}
+                    className={`seg-tab ${abaAnalise === 'menos' ? 'active' : ''}`}
+                    onClick={() => setAbaAnalise('menos')}
+                  >
+                    Menos perigosas c/ trava
+                    <span className="seg-count">10</span>
+                  </button>
+                  <button
+                    role="tab"
+                    aria-selected={abaAnalise === 'terminais'}
+                    className={`seg-tab ${abaAnalise === 'terminais' ? 'active' : ''}`}
+                    onClick={() => setAbaAnalise('terminais')}
+                  >
+                    Terminais sem trava
+                    <span className="seg-count">{analises.terminais_sem_trava.total}</span>
+                  </button>
+                </div>
+
+                <span className="ledger-note">
+                  {abaAnalise === 'mais' && 'Ordenado por criticidade e cascata de bloqueio'}
+                  {abaAnalise === 'menos' && 'Entre as 30 obrigatórias que possuem ao menos 1 dependente'}
+                  {abaAnalise === 'terminais' && 'Não travam nenhuma outra obrigatória do currículo'}
+                </span>
+              </div>
+
+              {abaAnalise === 'terminais' ? (
+                <div className="terminais-grid">
+                  {analises.terminais_sem_trava.materias.map((m) => (
+                    <button
+                      key={m.codigo}
+                      className="terminal-row"
+                      onClick={() => irParaObrigatoria(m.codigo)}
+                      title={`${m.codigo} — ${m.nome}`}
+                    >
+                      <div>
+                        <strong>{abreviarNome(m.nome)}</strong>
+                        <small>{m.codigo}</small>
+                      </div>
+                      <span>{m.periodo}º · {m.carga_horaria}h</span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="ledger-wrap">
+                  <table className="ledger-table">
+                    <thead>
+                      <tr>
+                        <th className="num">#</th>
+                        <th>Disciplina &amp; Leitura Crítica</th>
+                        <th className="num">Criticidade</th>
+                        <th className="num">Trava</th>
+                        <th>Atraso est.</th>
+                        <th>Dependentes diretas</th>
+                        <th className="num">Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {listaAtiva.map((item, idx) => {
+                        const delayClass =
+                          item.atraso_estimado_semestres >= 2
+                            ? 'd-high'
+                            : item.atraso_estimado_semestres === 1
+                              ? 'd-mid'
+                              : 'd-zero'
+                        const delayTxt =
+                          item.atraso_estimado_semestres === 0
+                            ? '0 sem.'
+                            : item.atraso_estimado_semestres === 1
+                              ? '1 sem.'
+                              : '1 ano (2s)'
+
+                        return (
+                          <tr key={item.codigo}>
+                            <td className="num col-rank">
+                              {String(idx + 1).padStart(2, '0')}
+                            </td>
+                            <td className="col-course">
+                              <div className="course-cell-head">
+                                <span className="course-cell-title">{item.nome}</span>
+                                <span className="course-cell-meta">
+                                  {item.codigo} · {item.periodo}º · {item.carga_horaria}h
+                                </span>
+                                {item.eh_laboratorio && <span className="mini-tag lab">Lab</span>}
+                              </div>
+                              <p className="course-cell-analysis">{item.analise_critica}</p>
+                            </td>
+                            <td className="num col-score">
+                              <div className="score-bar-cell">
+                                <span className="score-num">
+                                  {item.score_criticidade.toFixed(1)}
+                                </span>
+                                <div className="micro-bar-track" aria-hidden="true">
+                                  <div
+                                    className={`micro-bar-fill fill-${item.nivel_risco}`}
+                                    style={{ width: `${Math.max(4, item.score_criticidade)}%` }}
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className="num col-block">
+                              <span className="block-primary">{item.blocking_factor} total</span>
+                              <span className="block-sub">
+                                {item.materias_travadas_diretas.length} direta(s)
+                              </span>
+                            </td>
+                            <td className="col-delay">
+                              <span className={`delay-pill ${delayClass}`}>{delayTxt}</span>
+                            </td>
+                            <td className="col-deps">
+                              <div className="dep-chips">
+                                {item.materias_travadas_diretas.map((f) => (
+                                  <button
+                                    key={`${f.tipo}-${f.codigo}`}
+                                    className={`gap-chip sev-chip-${f.severidade}`}
+                                    onClick={() => irParaObrigatoria(f.codigo)}
+                                    title={f.nome}
+                                  >
+                                    {codigoCurto(f.codigo)} · {f.periodo}º ({f.tipo === 'corequisito' ? 'co' : `g${f.gap_periodos}`})
+                                  </button>
+                                ))}
+                              </div>
+                            </td>
+                            <td className="col-actions">
+                              <button
+                                className="btn-text"
+                                onClick={() => irParaObrigatoria(item.codigo)}
+                              >
+                                Grafo
+                              </button>
+                              <button
+                                className={`btn-text ${abaAnalise === 'mais' ? 'danger' : ''}`}
+                                onClick={() => iniciarSimulacaoCom(item.codigo)}
+                              >
+                                Simular
+                              </button>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          </main>
+        )
+      })()}
+
+      {abaAtiva === 'optativas' && (
+        <main className="optativas-view">
+          <section className="opt-toolbar">
+            <input
+              type="search"
+              className="search-input"
+              placeholder="Buscar por nome, código ou pré-requisito (ex.: banco, G05AEDA2.02)…"
+              value={buscaOpt}
+              onChange={(e) => setBuscaOpt(e.target.value)}
+            />
+
+            <div className="opt-controls">
+              <div className="filter-pills">
+                <button
+                  className={`pill-btn ${filtroOpt === 'todas' ? 'active' : ''}`}
+                  onClick={() => setFiltroOpt('todas')}
+                >
+                  Todas ({optativas.length})
+                </button>
+                <button
+                  className={`pill-btn ${filtroOpt === 'com_req' ? 'active' : ''}`}
+                  onClick={() => setFiltroOpt('com_req')}
+                >
+                  Com req. ({grafo.resumo.optativas_com_requisitos})
+                </button>
+                <button
+                  className={`pill-btn ${filtroOpt === 'sem_req' ? 'active' : ''}`}
+                  onClick={() => setFiltroOpt('sem_req')}
+                >
+                  Sem req. ({optativas.length - grafo.resumo.optativas_com_requisitos})
+                </button>
+              </div>
+
+              <select
+                className="sort-select"
+                value={ordemOpt}
+                onChange={(e) => setOrdemOpt(e.target.value)}
+                aria-label="Ordenar optativas"
+              >
+                <option value="codigo">Ordenar: Código</option>
+                <option value="periodo">Ordenar: Período mín.</option>
+                <option value="carga">Ordenar: Carga horária</option>
+              </select>
+            </div>
+          </section>
+
+          <p className="opt-count">
+            Exibindo <strong>{optativasFiltradas.length}</strong> de {optativas.length} optativas
+          </p>
+
+          <div className="opt-grid">
+            {optativasFiltradas.map((opt) => (
+              <article key={opt.codigo} className="opt-card">
+                <div className="opt-card-head">
+                  <span className="card-code">{opt.codigo}</span>
+                  <div className="opt-head-tags">
+                    <span className="period-chip">{opt.carga_horaria}h</span>
+                    <span className="period-chip rec">≥ {opt.periodo_minimo_recomendado}º per.</span>
+                  </div>
+                </div>
+                <h3>{opt.nome}</h3>
+
+                <div className="opt-reqs">
+                  {!opt.tem_requisitos ? (
+                    <span className="no-req-badge">Sem pré ou co-requisitos</span>
+                  ) : (
+                    <>
+                      {opt.prerequisitos.length > 0 && (
+                        <div className="req-group">
+                          <span className="req-label">Pré-requisitos:</span>
+                          <div className="req-chips">
+                            {opt.prerequisitos.map((r) => {
+                              const ehObr = r.natureza === 'obrigatoria' && !r.externa
+                              return (
+                                <button
+                                  key={`pre-${r.codigo}`}
+                                  type="button"
+                                  className={`req-chip pre ${r.externa ? 'ext' : ''}`}
+                                  disabled={!ehObr}
+                                  onClick={() => ehObr && irParaObrigatoria(r.codigo)}
+                                  title={r.nome || 'Código externo à matriz atual'}
+                                >
+                                  <strong>{r.codigo}</strong>
+                                  {r.periodo ? ` (${r.periodo}º)` : r.externa ? ' (ext.)' : ''}
+                                  {r.nome ? ` · ${r.nome}` : ''}
+                                </button>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      )}
+                      {opt.corequisitos.length > 0 && (
+                        <div className="req-group">
+                          <span className="req-label">Co-requisitos:</span>
+                          <div className="req-chips">
+                            {opt.corequisitos.map((r) => {
+                              const ehObr = r.natureza === 'obrigatoria' && !r.externa
+                              return (
+                                <button
+                                  key={`co-${r.codigo}`}
+                                  type="button"
+                                  className={`req-chip co ${r.externa ? 'ext' : ''}`}
+                                  disabled={!ehObr}
+                                  onClick={() => ehObr && irParaObrigatoria(r.codigo)}
+                                  title={r.nome || 'Código externo à matriz atual'}
+                                >
+                                  <strong>{r.codigo}</strong>
+                                  {r.periodo ? ` (${r.periodo}º)` : r.externa ? ' (ext.)' : ''}
+                                  {r.nome ? ` · ${r.nome}` : ''}
+                                </button>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </main>
+      )}
+
+      {modalAjudaAberto && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={() => setModalAjudaAberto(false)}
+        >
+          <div
+            className="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-ajuda-titulo"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-head">
+              <div>
+                <div className="inspector-kicker">Guia Rápido</div>
+                <h2 id="modal-ajuda-titulo">Como funcionam os pesos e métricas</h2>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setModalAjudaAberto(false)}
+                aria-label="Fechar modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="modal-body">
+              <section className="modal-section">
+                <h3>1. Pesos por Periodicidade (Oferta Par / Ímpar)</h3>
+                <p>
+                  No CEFET-MG, disciplinas costumam abrir apenas em semestres pares ou ímpares. Por isso, o intervalo (<code>gap = período filho − período pai</code>) define o risco real de atraso:
+                </p>
+                <table className="modal-table">
+                  <thead>
+                    <tr>
+                      <th>Ligação</th>
+                      <th className="num">Peso</th>
+                      <th>Impacto prático</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Pré-requisito <strong>gap = 1</strong></td>
+                      <td className="num">3.0</td>
+                      <td>Crítico — trava no período seguinte (atraso mínimo de 1 ano)</td>
+                    </tr>
+                    <tr>
+                      <td>Pré-requisito <strong>gap = 2</strong></td>
+                      <td className="num">1.8</td>
+                      <td>Alto — mesma paridade, janela justa de recuperação</td>
+                    </tr>
+                    <tr>
+                      <td>Pré-requisito <strong>gap = 3</strong></td>
+                      <td className="num">1.0</td>
+                      <td>Moderado — dá tempo de refazer antes do dependente</td>
+                    </tr>
+                    <tr>
+                      <td>Pré-requisito <strong>gap ≥ 4</strong></td>
+                      <td className="num">0.6</td>
+                      <td>Baixo — folga ampla (ex.: Matemática Discreta → LFA)</td>
+                    </tr>
+                    <tr>
+                      <td>Co-req mútuo (Teoria ↔ Lab)</td>
+                      <td className="num">2.0</td>
+                      <td>Simultâneo no mesmo período (não gera ciclo no grafo)</td>
+                    </tr>
+                    <tr>
+                      <td>Co-req direcionado</td>
+                      <td className="num">1.5</td>
+                      <td>Exigido junto ou antes da matéria dependente</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+
+              <section className="modal-section">
+                <h3>2. Métricas de <em>Curricular Analytics</em></h3>
+                <ul className="modal-list">
+                  <li><strong>Blocking Factor:</strong> quantas disciplinas obrigatórias (diretas e indiretas) ficam travadas se você reprovar nessa matéria.</li>
+                  <li><strong>Delay Factor:</strong> tamanho da maior cadeia de pré-requisitos (em períodos) que passa por ela.</li>
+                  <li><strong>Cruciality:</strong> soma direta <code>Blocking + Delay</code> (Heileman et al., 2018).</li>
+                  <li><strong>Score (0–100):</strong> combina <strong>50% Cruciality normalizada</strong> + <strong>50% Risco de Periodicidade</strong> ponderado pelos gaps.</li>
+                </ul>
+              </section>
+
+              <section className="modal-section">
+                <h3>3. Armadilha Teoria ↔ Laboratório</h3>
+                <p>
+                  Mesmo passando na teoria (ex.: <code>G05IPCO0.01</code>), reprovar apenas no laboratório (<code>G05LIPC0.01</code>) <strong>trava toda a cadeia seguinte</strong> que exige o Lab como pré-requisito. Use o modo <strong>Simular Reprovação</strong> para testar esse efeito.
+                </p>
+              </section>
+
+              <section className="modal-section">
+                <h3>4. Dicas de navegação</h3>
+                <ul className="modal-list">
+                  <li>Passe o mouse em qualquer <strong>matéria</strong> ou <strong>seta</strong> para ver o resumo sem poluir a tela.</li>
+                  <li>Clique em um card para abrir o <strong>inspetor lateral</strong> com ementa, pais e filhos.</li>
+                  <li>Use o botão de <strong>Sol/Lua</strong> para alternar entre tema claro e escuro.</li>
+                  <li>Aperte <code>Esc</code> para fechar este guia, limpar a seleção ou sair da simulação.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
