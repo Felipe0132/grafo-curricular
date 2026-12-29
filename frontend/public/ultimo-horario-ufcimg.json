@@ -1,0 +1,15 @@
+{
+  "origemSecao": "atual",
+  "selecionado": {
+    "titulo": "Horário de Aulas 2026.2",
+    "url": "https://www.eng-computacao.divinopolis.cefetmg.br/wp-content/uploads/sites/205/2026/07/Horarios-2026-2-Engenharia-de-Computacao.pdf"
+  },
+  "proximo": null,
+  "atual": {
+    "titulo": "Horário de Aulas 2026.2",
+    "url": "https://www.eng-computacao.divinopolis.cefetmg.br/wp-content/uploads/sites/205/2026/07/Horarios-2026-2-Engenharia-de-Computacao.pdf"
+  },
+  "ultimaModificacao": "Terça-feira, 28 de julho de 2026",
+  "paginaUrl": "https://www.eng-computacao.divinopolis.cefetmg.br/2019/03/18/horario-de-aulas/",
+  "localPdfUrl": "./horarios-exemplo-2026_2.pdf"
+}

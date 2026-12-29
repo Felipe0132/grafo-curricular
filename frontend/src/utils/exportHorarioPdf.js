@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import { DIAS, TIME_SLOTS, getTurma } from './horariosEngine.js'
+import { DIAS, buildHorarioRows, getTurma } from './horariosEngine.js'
 import { abreviarNome, codigoCurto } from './formatters.js'
 
 const COLOR_MAP = {
@@ -50,16 +50,19 @@ export function exportarHorarioPDF({
   doc.setTextColor(analise.conflitos.length === 0 ? 140 : 240, analise.conflitos.length === 0 ? 215 : 130, analise.conflitos.length === 0 ? 185 : 140)
   doc.text(statusText, W - margin, 10, { align: 'right' })
 
-  // Mostrar noite apenas se houver alguma aula à noite
+  // Mostrar noite apenas se houver alguma aula à noite e mesclar horários seguidos (ex.: 1M–2M, 3M–4M)
   const hasNoite = Object.keys(analise.ocupacaoPorCelula).some((k) => k.endsWith('N'))
-  const slots = hasNoite ? TIME_SLOTS : TIME_SLOTS.filter((s) => s.turno !== 'N')
+  const rows = buildHorarioRows({
+    ocupacaoPorCelula: analise.ocupacaoPorCelula,
+    exibirNoite: hasNoite,
+  })
 
   const gridTop = 21
   const gridLeft = margin
-  const timeColW = 19
+  const timeColW = 22
   const dayColW = (W - margin * 2 - timeColW) / DIAS.length
   const headerH = 7.5
-  const rowH = Math.min(11.8, (H - gridTop - headerH - 36) / slots.length)
+  const rowH = Math.min(22, (H - gridTop - headerH - 36) / Math.max(1, rows.length))
 
   // Cabeçalho dos dias
   doc.setFillColor(231, 238, 244)
@@ -78,8 +81,8 @@ export function exportarHorarioPDF({
     doc.text(dia, x + dayColW / 2, gridTop + 5, { align: 'center' })
   })
 
-  // Linhas de horário
-  slots.forEach((slot, rIdx) => {
+  // Linhas de horário (blocos mesclados)
+  rows.forEach((row, rIdx) => {
     const y = gridTop + headerH + rIdx * rowH
     doc.setFillColor(rIdx % 2 === 0 ? 255 : 250, rIdx % 2 === 0 ? 255 : 249, rIdx % 2 === 0 ? 255 : 246)
     doc.rect(gridLeft, y, timeColW + dayColW * DIAS.length, rowH, 'F')
@@ -87,59 +90,71 @@ export function exportarHorarioPDF({
     doc.line(gridLeft, y, gridLeft + timeColW + dayColW * DIAS.length, y)
 
     doc.setFont('helvetica', 'bold')
-    doc.setFontSize(7.2)
+    doc.setFontSize(7.6)
     doc.setTextColor(31, 29, 26)
-    doc.text(slot.id, gridLeft + timeColW / 2, y + rowH * 0.42, { align: 'center' })
+    doc.text(row.label, gridLeft + timeColW / 2, y + rowH * 0.44, { align: 'center' })
     doc.setFont('helvetica', 'normal')
-    doc.setFontSize(6)
+    doc.setFontSize(6.2)
     doc.setTextColor(115, 110, 102)
-    doc.text(`${slot.inicio}–${slot.fim}`, gridLeft + timeColW / 2, y + rowH * 0.78, { align: 'center' })
+    doc.text(`${row.inicio}–${row.fim}`, gridLeft + timeColW / 2, y + rowH * 0.72, { align: 'center' })
 
     DIAS.forEach((dia, dIdx) => {
       const x = gridLeft + timeColW + dIdx * dayColW
       doc.setDrawColor(227, 224, 214)
       doc.line(x, y, x, y + rowH)
 
-      const key = `${dia}|${slot.id}`
-      const ocup = analise.ocupacaoPorCelula[key] || []
+      const seen = new Set()
+      const ocup = []
+      for (const slotId of row.slots) {
+        for (const entry of analise.ocupacaoPorCelula[`${dia}|${slotId}`] || []) {
+          const k = `${entry.codigo}|${entry.turma.id}`
+          if (seen.has(k)) continue
+          seen.add(k)
+          ocup.push(entry)
+        }
+      }
       if (ocup.length === 0) return
 
       const isConflict = ocup.length > 1
-      const itemW = (dayColW - 1.4) / ocup.length
+      const itemW = (dayColW - 1.8) / ocup.length
       ocup.forEach((entry, k) => {
         const pal = isConflict
           ? COLOR_MAP.conflito
           : COLOR_MAP[entry.categoria] || COLOR_MAP.periodo_atual
-        const bx = x + 0.7 + k * itemW
-        const by = y + 0.7
-        const bw = itemW - (ocup.length > 1 ? 0.5 : 0)
-        const bh = rowH - 1.4
+        const bx = x + 0.9 + k * itemW
+        const by = y + 1.0
+        const bw = itemW - (ocup.length > 1 ? 0.6 : 0)
+        const bh = rowH - 2.0
 
         doc.setFillColor(...pal.fill)
         doc.setDrawColor(...pal.border)
         doc.setLineWidth(0.35)
-        doc.roundedRect(bx, by, bw, bh, 1, 1, 'FD')
+        doc.roundedRect(bx, by, bw, bh, 1.2, 1.2, 'FD')
 
         doc.setTextColor(...pal.text)
         doc.setFont('helvetica', 'bold')
-        doc.setFontSize(ocup.length > 1 ? 6 : 7.2)
+        doc.setFontSize(ocup.length > 1 ? 6.8 : 8.4)
         const title = abreviarNome(entry.nome)
-        doc.text(title, bx + bw / 2, by + bh * 0.46, { align: 'center', maxWidth: bw - 1.5 })
+        doc.text(title, bx + bw / 2, by + bh * 0.44, { align: 'center', maxWidth: bw - 1.8 })
 
         doc.setFont('helvetica', 'normal')
-        doc.setFontSize(5.4)
-        const meta = [entry.encontro.sala, entry.turma.grupo !== 'Única' ? entry.turma.grupo.replace('Grupo ', 'G') : null]
+        doc.setFontSize(6.2)
+        const meta = [
+          entry.encontro.sala ? `Sala ${entry.encontro.sala}` : null,
+          entry.encontro.professor,
+          entry.turma.grupo !== 'Única' ? entry.turma.grupo.replace('Grupo ', 'G') : null,
+        ]
           .filter(Boolean)
           .join(' · ')
         if (meta) {
-          doc.text(meta, bx + bw / 2, by + bh * 0.8, { align: 'center', maxWidth: bw - 1.5 })
+          doc.text(meta, bx + bw / 2, by + bh * 0.74, { align: 'center', maxWidth: bw - 1.8 })
         }
       })
     })
   })
 
   // Borda externa da tabela
-  const gridTotalH = headerH + slots.length * rowH
+  const gridTotalH = headerH + rows.length * rowH
   doc.setDrawColor(190, 185, 174)
   doc.setLineWidth(0.35)
   doc.rect(gridLeft, gridTop, timeColW + dayColW * DIAS.length, gridTotalH, 'S')

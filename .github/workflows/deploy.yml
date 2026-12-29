@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Sync latest UFCIMG Divinópolis schedule (non-blocking)
+        run: node ../scripts/atualizar_horario_ufcimg.mjs || true
+
       - name: Build static site
         run: npm run build
 

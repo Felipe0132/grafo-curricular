@@ -5,14 +5,23 @@ import {
   TIME_SLOTS,
   analisarConflitos,
   avaliarCandidataNoHorario,
+  buildHorarioRows,
   calcularElegibilidade,
   escolherSelecaoInicial,
   formatarResumoTurma,
   getOfertasByCodigo,
   getTurma,
+  getTurmasPrincipais,
+  prepararSelecaoInicial,
 } from '../utils/horariosEngine.js'
 import { exportarHorarioPDF } from '../utils/exportHorarioPdf.js'
+import { gerarPromptAgenda } from '../utils/promptAgenda.js'
 import { abreviarNome, codigoCurto } from '../utils/formatters.js'
+import {
+  UFCIMG_HORARIOS_PAGE,
+  buscarUltimoHorarioUfcimg,
+  carregarPdfOficialUfcimg,
+} from '../utils/ufcimgHorarios.js'
 
 const CATEGORIA_LABEL = {
   periodo_atual: 'Seu período',
@@ -51,6 +60,8 @@ export default function HorariosView({ grafo }) {
   const [painelIrregularAberto, setPainelIrregularAberto] = useState(false)
 
   const [selecionadas, setSelecionadas] = useState({})
+  const [gruposPendentes, setGruposPendentes] = useState([])
+  const [hoveredGroupKey, setHoveredGroupKey] = useState(null)
   const [modoOverlay, setModoOverlay] = useState('todas') // 'todas' | 'livres' | 'ocultar'
   const [mostrarCats, setMostrarCats] = useState({
     optativa: true,
@@ -63,11 +74,48 @@ export default function HorariosView({ grafo }) {
   const [busca, setBusca] = useState('')
   const [filtroLista, setFiltroLista] = useState('todas') // 'todas' | 'livres' | 'selecionadas' | 'conflitos'
   const [mostrarBloqueadas, setMostrarBloqueadas] = useState(false)
-  const [painelListaAberto, setPainelListaAberto] = useState(true)
+  const [painelListaAberto, setPainelListaAberto] = useState(false)
+  const [menuFiltrosAberto, setMenuFiltrosAberto] = useState(false)
+  const filtrosRef = useRef(null)
 
   const [tooltip, setTooltip] = useState(null)
   const [exportando, setExportando] = useState(false)
+  const [promptCopiado, setPromptCopiado] = useState(false)
   const [avisoTemporario, setAvisoTemporario] = useState(null)
+  const [oficialInfo, setOficialInfo] = useState(null)
+  const [buscandoOficial, setBuscandoOficial] = useState(true)
+
+  useEffect(() => {
+    let ativo = true
+    buscarUltimoHorarioUfcimg()
+      .then((info) => {
+        if (ativo) setOficialInfo(info)
+      })
+      .finally(() => {
+        if (ativo) setBuscandoOficial(false)
+      })
+    return () => {
+      ativo = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!menuFiltrosAberto) return
+    const onOutside = (e) => {
+      if (filtrosRef.current && !filtrosRef.current.contains(e.target)) {
+        setMenuFiltrosAberto(false)
+      }
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuFiltrosAberto(false)
+    }
+    document.addEventListener('mousedown', onOutside)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onOutside)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuFiltrosAberto])
 
   const ofertasByCodigo = useMemo(
     () => getOfertasByCodigo(pdfData?.ofertas || []),
@@ -111,7 +159,11 @@ export default function HorariosView({ grafo }) {
       regular: isRegular,
       pendentesAnteriores: pendentes,
     })
-    setSelecionadas(escolherSelecaoInicial(elig.elegiveisPeriodoAtual))
+    const prep = prepararSelecaoInicial(elig.elegiveisPeriodoAtual)
+    setSelecionadas(prep.selecionadas)
+    setGruposPendentes(prep.gruposPendentes)
+    setHoveredGroupKey(null)
+    setTooltip(null)
   }, [grafo])
 
   const processarArrayBuffer = useCallback(async (arrayBuffer, fileName) => {
@@ -152,16 +204,14 @@ export default function HorariosView({ grafo }) {
     setCarregando(true)
     setErroPdf(null)
     try {
-      const resp = await fetch('./horarios-exemplo-2026_2.pdf')
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
-      const buf = await resp.arrayBuffer()
-      await processarArrayBuffer(buf, 'Eng.-Computacao-2026_2-V13.pdf')
+      const { buffer, fileName } = await carregarPdfOficialUfcimg(oficialInfo)
+      await processarArrayBuffer(buffer, fileName)
     } catch (err) {
-      console.error('Erro ao carregar PDF de exemplo:', err)
-      setErroPdf('Não foi possível carregar o PDF de exemplo.')
+      console.error('Erro ao carregar horário oficial:', err)
+      setErroPdf(err?.message || 'Não foi possível carregar o horário oficial da UFCIMG.')
       setCarregando(false)
     }
-  }, [processarArrayBuffer])
+  }, [oficialInfo, processarArrayBuffer])
 
   const handleMudarPeriodo = (novoPeriodo) => {
     setPeriodoAtual(novoPeriodo)
@@ -205,6 +255,7 @@ export default function HorariosView({ grafo }) {
           }
           return limpo
         })
+        setGruposPendentes((gpPrev) => gpPrev.filter((c) => eligNext.itemsPorCodigo[c]?.elegivel))
       }
       return next
     })
@@ -245,10 +296,72 @@ export default function HorariosView({ grafo }) {
     return () => clearTimeout(id)
   }, [avisoTemporario])
 
+  const gruposPendentesSet = useMemo(() => new Set(gruposPendentes), [gruposPendentes])
+  const aguardandoGrupos = gruposPendentes.length > 0
+
+  const escolherGrupo = useCallback((codigo, turmaId) => {
+    const oferta = ofertasByCodigo[codigo]
+    if (!oferta) return
+    const av = avaliacoesCandidatas[codigo]
+    setSelecionadas((prev) => ({ ...prev, [codigo]: turmaId }))
+    setGruposPendentes((prev) => prev.filter((c) => c !== codigo))
+    setHoveredGroupKey(null)
+    setTooltip(null)
+
+    const statusTurma = av?.turmasStatus?.find((ts) => ts.turma.id === turmaId)
+    if (statusTurma && !statusTurma.livre) {
+      const nomes = statusTurma.conflitaCom.map((c) => c.sigla).join(', ')
+      mostrarAviso(`Conflito de horário: ${oferta.sigla} bate com ${nomes}.`)
+    }
+  }, [ofertasByCodigo, avaliacoesCandidatas, mostrarAviso])
+
+  const reabrirEscolhaGrupo = useCallback((codigo) => {
+    setSelecionadas((prev) => {
+      const next = { ...prev }
+      delete next[codigo]
+      return next
+    })
+    setGruposPendentes((prev) => (prev.includes(codigo) ? prev : [...prev, codigo]))
+    setTooltip(null)
+  }, [])
+
+  const resolverGruposAutomaticamente = useCallback(() => {
+    if (!gruposPendentes.length) return
+    const atuais = elegibilidade
+      ? gruposPendentes.map((c) => elegibilidade.itemsPorCodigo[c]).filter(Boolean)
+      : []
+    const sugestao = escolherSelecaoInicial(atuais)
+    setSelecionadas((prev) => {
+      const next = { ...prev }
+      for (const c of gruposPendentes) {
+        const av = avaliacoesCandidatas[c]
+        if (av?.melhorTurma) next[c] = av.melhorTurma.id
+        else if (sugestao[c]) next[c] = sugestao[c]
+      }
+      return next
+    })
+    setGruposPendentes([])
+    setHoveredGroupKey(null)
+    setTooltip(null)
+  }, [gruposPendentes, elegibilidade, avaliacoesCandidatas])
+
   const toggleSelecionarMateria = (codigo, turmaIdOpcional = null) => {
     if (!elegibilidade || !analise) return
     const oferta = ofertasByCodigo[codigo]
     if (!oferta) return
+    const principais = getTurmasPrincipais(oferta)
+    const item = elegibilidade.itemsPorCodigo[codigo]
+
+    if (gruposPendentesSet.has(codigo)) {
+      if (turmaIdOpcional) {
+        escolherGrupo(codigo, turmaIdOpcional)
+      } else {
+        const av = avaliacoesCandidatas[codigo]
+        const escolhida = av?.melhorTurma || principais[0] || oferta.turmas[0]
+        if (escolhida) escolherGrupo(codigo, escolhida.id)
+      }
+      return
+    }
 
     if (selecionadas[codigo] && !turmaIdOpcional) {
       setSelecionadas((prev) => {
@@ -256,6 +369,15 @@ export default function HorariosView({ grafo }) {
         delete next[codigo]
         return next
       })
+      // Para matérias multi-grupo do período atual, voltar a exibir ambos os grupos em amarelo (sem gerar conflito)
+      if (item?.categoria === 'periodo_atual' && principais.length > 1) {
+        setGruposPendentes((prev) => (prev.includes(codigo) ? prev : [...prev, codigo]))
+      }
+      return
+    }
+
+    if (!turmaIdOpcional && principais.length > 1) {
+      setGruposPendentes((prev) => (prev.includes(codigo) ? prev : [...prev, codigo]))
       return
     }
 
@@ -278,11 +400,17 @@ export default function HorariosView({ grafo }) {
 
   const trocarTurma = (codigo, novaTurmaId) => {
     setSelecionadas((prev) => ({ ...prev, [codigo]: novaTurmaId }))
+    setGruposPendentes((prev) => prev.filter((c) => c !== codigo))
   }
 
   const ciclarTurma = (codigo) => {
     const oferta = ofertasByCodigo[codigo]
     if (!oferta || oferta.turmas.length <= 1) return
+    const principais = getTurmasPrincipais(oferta)
+    if (principais.length > 1) {
+      reabrirEscolhaGrupo(codigo)
+      return
+    }
     const atualId = selecionadas[codigo]
     const idx = oferta.turmas.findIndex((t) => t.id === atualId)
     const next = oferta.turmas[(idx + 1) % oferta.turmas.length]
@@ -312,13 +440,41 @@ export default function HorariosView({ grafo }) {
     [exibirNoite],
   )
 
-  // Overlay de elegíveis não selecionadas por célula
+  // Grupos pendentes exibidos em amarelo para o usuário escolher qual grupo deseja no cronograma
+  const gruposPendentesPorCelula = useMemo(() => {
+    const map = {}
+    if (!elegibilidade || !aguardandoGrupos) return map
+
+    for (const codigo of gruposPendentes) {
+      const item = elegibilidade.itemsPorCodigo[codigo]
+      if (!item) continue
+      const principais = getTurmasPrincipais(item)
+      for (const turma of principais) {
+        for (const enc of turma.encontros) {
+          for (const slot of enc.slots) {
+            const key = `${enc.dia}|${slot}`
+            if (!map[key]) map[key] = []
+            map[key].push({
+              item,
+              turma,
+              encontro: enc,
+              groupKey: `${codigo}|${turma.id}`,
+            })
+          }
+        }
+      }
+    }
+    return map
+  }, [elegibilidade, aguardandoGrupos, gruposPendentes])
+
+  // Overlay de elegíveis não selecionadas por célula (visível mesmo com grupos amarelos não escolhidos)
   const overlayPorCelula = useMemo(() => {
     const map = {}
     if (!elegibilidade || !analise || modoOverlay === 'ocultar') return map
 
     for (const item of elegibilidade.todasElegiveis) {
       if (selecionadas[item.codigo]) continue
+      if (gruposPendentesSet.has(item.codigo)) continue
       if (!mostrarCats[item.categoria]) continue
 
       const av = avaliacoesCandidatas[item.codigo]
@@ -348,7 +504,7 @@ export default function HorariosView({ grafo }) {
     }
 
     return map
-  }, [elegibilidade, analise, modoOverlay, selecionadas, mostrarCats, avaliacoesCandidatas])
+  }, [elegibilidade, analise, modoOverlay, selecionadas, gruposPendentesSet, mostrarCats, avaliacoesCandidatas])
 
   // Filtros do Select Box lateral
   const filtrarItem = useCallback((item) => {
@@ -406,6 +562,63 @@ export default function HorariosView({ grafo }) {
     })
   }
 
+  // Abrir automaticamente o painel lateral se surgir algum conflito de horário
+  useEffect(() => {
+    if (analise && analise.paresConflito.length > 0) {
+      setPainelListaAberto(true)
+    }
+  }, [analise?.paresConflito.length])
+
+  const alertasCorequisitoAtivos = useMemo(
+    () => (analise?.alertasCorequisito || []).filter((al) => !gruposPendentesSet.has(al.faltaCodigo)),
+    [analise, gruposPendentesSet],
+  )
+
+  const horarioRows = useMemo(
+    () =>
+      buildHorarioRows({
+        ocupacaoPorCelula: analise?.ocupacaoPorCelula || {},
+        gruposPendentesPorCelula,
+        overlayPorCelula,
+        exibirNoite,
+      }),
+    [analise, gruposPendentesPorCelula, overlayPorCelula, exibirNoite],
+  )
+
+  // Referência limpa para evitar warning de import não usado
+  void TIME_SLOTS
+  void slotsVisiveis
+
+  const handleCopiarPrompt = async () => {
+    if (!analise || analise.totalDisciplinas === 0) return
+    const texto = gerarPromptAgenda({
+      periodoAtual,
+      regular,
+      selecionadas,
+      ofertasByCodigo,
+      analise,
+      nomeArquivo,
+    })
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(texto)
+      } else {
+        throw new Error('Clipboard API indisponível')
+      }
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = texto
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      document.body.removeChild(ta)
+    }
+    setPromptCopiado(true)
+    setTimeout(() => setPromptCopiado(false), 2400)
+  }
+
   const handleExportPdf = async () => {
     if (!analise || exportando) return
     setExportando(true)
@@ -446,15 +659,81 @@ export default function HorariosView({ grafo }) {
 
         <div className="horarios-empty">
           <div className="horarios-empty-header">
-            <span className="section-eyebrow">Planejador de Semestre · aSc TimeTables</span>
-            <h2>Importe o PDF de horários e monte sua grade sem conflitos</h2>
+            <span className="section-eyebrow">Planejador de Semestre · UFCIMG Divinópolis</span>
+            <h2>Carregue o último horário oficial ou envie o seu PDF</h2>
             <p className="hint">
-              Envie o PDF divulgado pela coordenação. A leitura é feita 100% no seu navegador e cruza automaticamente pré-requisitos, co-requisitos e optativas com a matriz <strong>COM2023</strong>.
+              A leitura é feita 100% no navegador e cruza pré-requisitos, co-requisitos e optativas com a matriz <strong>COM2023</strong>.
             </p>
           </div>
 
+          <section className="official-schedule-card" aria-label="Último horário oficial publicado pela UFCIMG Divinópolis">
+            <div className="official-card-main">
+              <div className="official-badges">
+                <span className={`official-pill ${oficialInfo?.origemSecao === 'proximo' ? 'is-next' : 'is-current'}`}>
+                  {oficialInfo?.origemSecao === 'proximo'
+                    ? 'Próximo semestre'
+                    : 'Semestre atual'}
+                </span>
+                <span className="official-source">Último encontrado no sistema · UFCIMG Divinópolis</span>
+                {oficialInfo?.aoVivo && <span className="official-live">● Atualizado agora</span>}
+              </div>
+
+              <h3>
+                {oficialInfo?.selecionado?.titulo ||
+                  (buscandoOficial ? 'Verificando página oficial…' : 'Horário de Aulas 2026.2')}
+              </h3>
+
+              <p className="official-desc">
+                {oficialInfo?.origemSecao === 'proximo' ? (
+                  <>
+                    Este foi o último horário encontrado automaticamente no sistema oficial (seção <em>Próximo</em>). Você pode usar direto ou enviar seu próprio PDF abaixo.
+                  </>
+                ) : (
+                  <>
+                    Este foi o último horário encontrado automaticamente na página oficial da UFCIMG Divinópolis (<em>Próximo</em> vazio, então pré-selecionamos <em>Atual</em>). Você pode usar direto ou enviar seu próprio PDF abaixo.
+                  </>
+                )}
+              </p>
+
+              <div className="official-meta tabular">
+                {oficialInfo?.ultimaModificacao && (
+                  <span>Última modificação: {oficialInfo.ultimaModificacao}</span>
+                )}
+                <a
+                  href={oficialInfo?.paginaUrl || UFCIMG_HORARIOS_PAGE}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ver página oficial ↗
+                </a>
+                {oficialInfo?.selecionado?.url && (
+                  <a
+                    href={oficialInfo.selecionado.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    PDF original ↗
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="official-card-cta">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleCarregarExemplo}
+                disabled={carregando}
+              >
+                {carregando
+                  ? 'Carregando…'
+                  : `Usar ${oficialInfo?.selecionado?.titulo || 'Horário oficial'}`}
+              </button>
+            </div>
+          </section>
+
           <div
-            className={`upload-dropzone ${arrastando ? 'dragging' : ''}`}
+            className={`upload-dropzone is-secondary ${arrastando ? 'dragging' : ''}`}
             onDragOver={(e) => {
               e.preventDefault()
               setArrastando(true)
@@ -475,31 +754,28 @@ export default function HorariosView({ grafo }) {
               </div>
             ) : (
               <>
-                <div className="upload-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <path d="M12 18v-6" />
-                    <path d="m9 15 3-3 3 3" />
-                  </svg>
-                </div>
-                <strong>Arraste o PDF de horários aqui ou clique para selecionar</strong>
-                <span className="hint">Padrão CEFET-MG / aSc TimeTables (EC01–EC10, EC-OPT e FLEX)</span>
-                <div className="upload-actions" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    Selecionar PDF
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    onClick={handleCarregarExemplo}
-                  >
-                    Carregar exemplo (2026/2)
-                  </button>
+                <div className="upload-secondary-row">
+                  <div className="upload-icon is-compact" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <path d="M12 18v-6" />
+                      <path d="m9 15 3-3 3 3" />
+                    </svg>
+                  </div>
+                  <div className="upload-secondary-text">
+                    <strong>Ou envie seu próprio PDF</strong>
+                    <span className="hint">Arraste aqui ou clique se você tiver uma versão mais nova (padrão aSc TimeTables).</span>
+                  </div>
+                  <div className="upload-actions" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      Selecionar meu PDF
+                    </button>
+                  </div>
                 </div>
               </>
             )}
@@ -556,15 +832,74 @@ export default function HorariosView({ grafo }) {
           <div className="picker-empty">Nenhuma matéria neste filtro.</div>
         ) : (
           <div className="picker-list">
-            {filtrados.map((item) => {
+            {filtrados.flatMap((item) => {
               const isSel = Boolean(selecionadas[item.codigo])
+              const isPendingGroup = gruposPendentesSet.has(item.codigo)
               const av = avaliacoesCandidatas[item.codigo]
+              const principais = getTurmasPrincipais(item)
+
+              // Quando a matéria tem mais de um grupo ainda não escolhido, mostrar TODOS os grupos em amarelo desmarcados
+              if (isPendingGroup) {
+                return principais.map((t) => {
+                  const groupKey = `${item.codigo}|${t.id}`
+                  const isHovered = hoveredGroupKey === groupKey
+                  const ts = av?.turmasStatus?.find((x) => x.turma.id === t.id)
+                  const groupLabel = t.grupo === 'Única' ? t.origem : t.grupo
+                  const profSala = t.encontros
+                    .map((e) => [e.sala, e.professor].filter(Boolean).join(' · '))
+                    .filter(Boolean)
+                    .filter((v, i, arr) => arr.indexOf(v) === i)
+                    .join(' / ')
+
+                  return (
+                    <div
+                      key={groupKey}
+                      className={`picker-item is-pending-group ${isHovered ? 'is-hovered-group' : ''}`}
+                      onMouseEnter={() => setHoveredGroupKey(groupKey)}
+                      onMouseLeave={() => setHoveredGroupKey(null)}
+                    >
+                      <label className="picker-item-main">
+                        <input
+                          type="checkbox"
+                          checked={false}
+                          onChange={() => escolherGrupo(item.codigo, t.id)}
+                          aria-label={`Marcar ${item.nome} - ${groupLabel}`}
+                        />
+                        <div className="picker-item-info">
+                          <div className="picker-item-title">
+                            <span className="picker-item-title-left">
+                              <strong>{abreviarNome(item.nome)}</strong>
+                              <span className="picker-group-tag tabular">{groupLabel}</span>
+                            </span>
+                            <span className="picker-sigla tabular">{item.sigla}</span>
+                          </div>
+                          <div className="picker-item-meta tabular">
+                            <span>{formatarResumoTurma(t)}</span>
+                            {profSala ? <span> · {profSala}</span> : null}
+                            {item.carga_horaria ? <span> · {item.carga_horaria}h</span> : null}
+                          </div>
+                          {ts && !ts.livre ? (
+                            <div className="picker-status conflict">
+                              Conflita com {ts.conflitaCom.map((c) => c.sigla).join(', ')}
+                            </div>
+                          ) : (
+                            <div className="picker-status pending-group">
+                              Horário livre — marque para escolher
+                            </div>
+                          )}
+                        </div>
+                      </label>
+                    </div>
+                  )
+                })
+              }
+
               const isConfSel = isSel && analise.codigosEmConflito.has(item.codigo)
               const turmaAtual = isSel ? getTurma(item, selecionadas[item.codigo]) : av?.melhorTurma || item.turmas[0]
               const statusLivre = !isSel && av?.status === 'livre'
               const statusConflito = isConfSel || (!isSel && av?.status === 'conflito')
 
-              return (
+              return [
                 <div
                   key={item.codigo}
                   className={`picker-item ${isSel ? 'is-selected' : ''} ${statusLivre ? 'is-free' : ''} ${statusConflito ? 'is-conflict' : ''}`}
@@ -625,8 +960,8 @@ export default function HorariosView({ grafo }) {
                       </select>
                     </div>
                   )}
-                </div>
-              )
+                </div>,
+              ]
             })}
           </div>
         )}
@@ -647,18 +982,9 @@ export default function HorariosView({ grafo }) {
         }}
       />
 
-      {/* Barra de controle compacta */}
+      {/* Barra única e calma de controle */}
       <div className="horarios-toolbar">
         <div className="toolbar-group">
-          <button
-            type="button"
-            className="btn btn-sm btn-outline"
-            onClick={() => fileInputRef.current?.click()}
-            title={`Arquivo atual: ${nomeArquivo}`}
-          >
-            Trocar PDF
-          </button>
-
           <label className="toolbar-field">
             <span>Período</span>
             <select
@@ -670,7 +996,7 @@ export default function HorariosView({ grafo }) {
                 const noPdf = pdfData.periodosNoPdf.includes(p)
                 return (
                   <option key={p} value={p}>
-                    {p}º período{noPdf ? '' : ' *'}
+                    {p}º{noPdf ? '' : ' *'}
                   </option>
                 )
               })}
@@ -700,41 +1026,125 @@ export default function HorariosView({ grafo }) {
               className={`toggle-chip ${painelIrregularAberto ? 'active' : ''}`}
               onClick={() => setPainelIrregularAberto((v) => !v)}
             >
-              {painelIrregularAberto ? 'Ocultar pendentes' : 'Editar pendentes'}
+              {painelIrregularAberto ? 'Ocultar pendentes' : 'Pendentes'}
             </button>
           )}
+
+          <button
+            type="button"
+            className="btn-ghost-quiet"
+            onClick={() => fileInputRef.current?.click()}
+            title={`Arquivo atual: ${nomeArquivo}`}
+          >
+            Trocar PDF
+          </button>
         </div>
 
         <div className="toolbar-group toolbar-right">
           <div className="horarios-stats tabular">
             <span><strong>{analise.totalDisciplinas}</strong> mat.</span>
             <span className="sep">·</span>
-            <span><strong>{analise.totalAulasSemana}</strong> aulas/sem</span>
-            <span className="sep">·</span>
             <span><strong>{analise.totalHorasSemestre}h</strong></span>
           </div>
 
           <span className={`status-pill ${analise.conflitos.length === 0 ? 'ok' : 'conflict'}`}>
             {analise.conflitos.length === 0
-              ? '✓ Sem conflitos'
+              ? 'Sem conflitos'
               : `⚠ ${analise.paresConflito.length} conflito${analise.paresConflito.length > 1 ? 's' : ''}`}
           </span>
+
+          <div className="filter-popover-wrap" ref={filtrosRef}>
+            <button
+              type="button"
+              className={`btn btn-sm btn-outline ${menuFiltrosAberto ? 'is-open' : ''}`}
+              onClick={() => setMenuFiltrosAberto((v) => !v)}
+              aria-expanded={menuFiltrosAberto}
+              aria-haspopup="dialog"
+            >
+              Filtros ▾
+            </button>
+
+            {menuFiltrosAberto && (
+              <div className="horarios-filter-popover" role="dialog" aria-label="Filtros do cronograma">
+                <div className="fp-section">
+                  <div className="fp-label">Sugestões sobre o horário</div>
+                  <div className="segmented-sm fp-seg">
+                    <button type="button" className={modoOverlay === 'todas' ? 'active' : ''} onClick={() => setModoOverlay('todas')}>
+                      Todas
+                    </button>
+                    <button type="button" className={modoOverlay === 'livres' ? 'active' : ''} onClick={() => setModoOverlay('livres')}>
+                      Só livres ({counts.livres})
+                    </button>
+                    <button type="button" className={modoOverlay === 'ocultar' ? 'active' : ''} onClick={() => setModoOverlay('ocultar')}>
+                      Ocultar
+                    </button>
+                  </div>
+                </div>
+
+                {modoOverlay !== 'ocultar' && (
+                  <div className="fp-section">
+                    <div className="fp-label">Mostrar categorias</div>
+                    <div className="fp-checks">
+                      {[
+                        ['optativa', 'Optativas'],
+                        ['adiantamento', 'Adiantamento'],
+                        ['dependencia', 'Pendências'],
+                      ].map(([cat, label]) => (
+                        <label key={cat} className="fp-check">
+                          <input
+                            type="checkbox"
+                            checked={mostrarCats[cat]}
+                            onChange={() => setMostrarCats((prev) => ({ ...prev, [cat]: !prev[cat] }))}
+                          />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {temAulaNoite && !temSelecionadaNoite && (
+                  <div className="fp-section">
+                    <label className="fp-check">
+                      <input
+                        type="checkbox"
+                        checked={mostrarNoite}
+                        onChange={() => setMostrarNoite((v) => !v)}
+                      />
+                      <span>Mostrar turno da noite</span>
+                    </label>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            onClick={handleCopiarPrompt}
+            disabled={analise.totalDisciplinas === 0}
+            title="Copiar prompt com seu horário para colar em uma IA de agendas (ex.: Google Calendar)"
+          >
+            {promptCopiado ? '✓ Copiado!' : 'Copiar prompt'}
+          </button>
 
           <button
             type="button"
             className="btn btn-sm btn-outline"
             onClick={handleExportPdf}
             disabled={exportando || analise.totalDisciplinas === 0}
+            title="Exportar cronograma atual em PDF"
           >
-            {exportando ? 'Gerando…' : 'Exportar PDF'}
+            {exportando ? '…' : 'PDF'}
           </button>
 
           <button
             type="button"
-            className={`toggle-chip ${painelListaAberto ? 'active' : ''}`}
+            className={`btn btn-sm ${painelListaAberto ? 'btn-primary' : 'btn-outline'}`}
             onClick={() => setPainelListaAberto((v) => !v)}
           >
-            {painelListaAberto ? 'Ocultar lista' : 'Escolher matérias'}
+            Matérias ({elegibilidade.todasElegiveis.length})
           </button>
         </div>
       </div>
@@ -801,75 +1211,6 @@ export default function HorariosView({ grafo }) {
         </section>
       )}
 
-      {/* Faixa de legenda e controle do overlay */}
-      <div className="horarios-legend">
-        <div className="horarios-legend-items">
-          <span className="legend-item">
-            <span className="swatch cat-atual" /> Seu período
-          </span>
-          <span className="legend-item">
-            <span className="swatch cat-free" /> Livre (clique p/ adicionar)
-          </span>
-          <span className="legend-item">
-            <span className="swatch cat-conflict" /> Conflito / ocupada
-          </span>
-          <span className="legend-item">
-            <span className="swatch cat-opt" /> Optativa
-          </span>
-          <span className="legend-item">
-            <span className="swatch cat-adiant" /> Adiantamento
-          </span>
-          {!regular && (
-            <span className="legend-item">
-              <span className="swatch cat-dep" /> Pendência
-            </span>
-          )}
-        </div>
-
-        <div className="horarios-legend-controls">
-          <div className="segmented-sm" role="group" aria-label="Exibição de sugestões no cronograma">
-            <button type="button" className={modoOverlay === 'todas' ? 'active' : ''} onClick={() => setModoOverlay('todas')}>
-              Overlay: Todas
-            </button>
-            <button type="button" className={modoOverlay === 'livres' ? 'active' : ''} onClick={() => setModoOverlay('livres')}>
-              Só livres ({counts.livres})
-            </button>
-            <button type="button" className={modoOverlay === 'ocultar' ? 'active' : ''} onClick={() => setModoOverlay('ocultar')}>
-              Ocultar
-            </button>
-          </div>
-
-          {modoOverlay !== 'ocultar' && (
-            <div className="cat-toggles">
-              {[
-                ['optativa', 'Optativas'],
-                ['adiantamento', 'Adiant.'],
-                ['dependencia', 'Pend.'],
-              ].map(([cat, label]) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`toggle-chip ${mostrarCats[cat] ? 'active' : ''}`}
-                  onClick={() => setMostrarCats((prev) => ({ ...prev, [cat]: !prev[cat] }))}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {temAulaNoite && !temSelecionadaNoite && (
-            <button
-              type="button"
-              className={`toggle-chip ${mostrarNoite ? 'active' : ''}`}
-              onClick={() => setMostrarNoite((v) => !v)}
-            >
-              {mostrarNoite ? 'Ocultar noite' : 'Mostrar noite'}
-            </button>
-          )}
-        </div>
-      </div>
-
       {/* Toast rápido de conflito */}
       {avisoTemporario && (
         <div className="horarios-toast" role="status" aria-live="polite">
@@ -877,7 +1218,26 @@ export default function HorariosView({ grafo }) {
         </div>
       )}
 
-      {/* Workspace principal: Cronograma + Select Box */}
+      {/* Banner compacto (1 linha) quando há matérias com mais de um grupo */}
+      {aguardandoGrupos && (
+        <div className="group-choice-banner compact" role="region" aria-label="Escolha de grupos pendentes">
+          <span className="group-choice-inline">
+            <strong>Grupos em amarelo ({gruposPendentes
+              .map((cod) => abreviarNome(elegibilidade.itemsPorCodigo[cod]?.nome || cod))
+              .join(', ')})</strong>
+            <span className="gcb-sub"> — clique em um dos dois no cronograma para incluir (se não escolher, será ignorado sem gerar conflito).</span>
+          </span>
+          <button
+            type="button"
+            className="btn-ghost-quiet gcb-auto"
+            onClick={resolverGruposAutomaticamente}
+          >
+            Escolher automaticamente
+          </button>
+        </div>
+      )}
+
+      {/* Workspace principal: Cronograma + Select Box sob demanda */}
       <div className={`horarios-workspace ${painelListaAberto ? 'has-sidebar' : ''}`}>
         <section className="schedule-pane">
           <div className="schedule-scroll">
@@ -891,26 +1251,44 @@ export default function HorariosView({ grafo }) {
                 </tr>
               </thead>
               <tbody>
-                {slotsVisiveis.map((slot) => (
+                {horarioRows.map((row) => (
                   <tr
-                    key={slot.id}
-                    className={`schedule-row turno-${slot.turno} ${slot.breakAfter ? `break-${slot.breakAfter}` : ''}`}
+                    key={row.id}
+                    className={`schedule-row turno-${row.turno} ${row.breakAfter ? `break-${row.breakAfter}` : ''}`}
                   >
                     <th scope="row" className="time-cell tabular">
-                      <span className="slot-code">{slot.id}</span>
-                      <span className="slot-hours">{slot.inicio}–{slot.fim}</span>
+                      <span className="slot-code">{row.label}</span>
+                      <span className="slot-hours">{row.inicio}–{row.fim}</span>
                     </th>
 
                     {DIAS.map((dia) => {
-                      const key = `${dia}|${slot.id}`
-                      const ocupados = analise.ocupacaoPorCelula[key] || []
-                      const overlays = overlayPorCelula[key] || []
+                      const key = `${dia}|${row.id}`
+                      const dedup = (sourceMap, getKey) => {
+                        const seen = new Set()
+                        const out = []
+                        for (const slotId of row.slots) {
+                          for (const item of sourceMap[`${dia}|${slotId}`] || []) {
+                            const k = getKey(item)
+                            if (seen.has(k)) continue
+                            seen.add(k)
+                            out.push(item)
+                          }
+                        }
+                        return out
+                      }
+
+                      const ocupados = dedup(analise.ocupacaoPorCelula, (e) => `${e.codigo}|${e.turma.id}`)
+                      const groupChoices = dedup(gruposPendentesPorCelula, (g) => g.groupKey)
+                      const overlays = dedup(overlayPorCelula, (o) => `${o.item.codigo}|${o.turma.id}`)
+
                       const hasConflict = ocupados.length > 1
+                      const hasGroupChoice = groupChoices.length > 0
                       const hasOverlayConflict = overlays.some((o) => o.slotConflito)
                       const hasOverlayFree = overlays.some((o) => !o.slotConflito)
 
                       let cellTint = ''
                       if (hasConflict) cellTint = 'cell-conflict'
+                      else if (hasGroupChoice) cellTint = 'cell-has-group-choice'
                       else if (ocupados.length > 0 && hasOverlayConflict) cellTint = 'cell-has-conflict-overlay'
                       else if (ocupados.length === 0 && hasOverlayFree) cellTint = 'cell-has-free-overlay'
 
@@ -933,51 +1311,99 @@ export default function HorariosView({ grafo }) {
                                     turma: entry.turma.label,
                                     sala: entry.encontro.sala,
                                     professor: entry.encontro.professor,
-                                    horario: `${dia} · ${slot.inicio}–${slot.fim}`,
+                                    horario: `${dia} · ${row.inicio}–${row.fim}`,
                                     extra: hasConflict
                                       ? `Divide este horário com ${ocupados.filter((o) => o.codigo !== entry.codigo).map((o) => o.sigla).join(', ')}.`
-                                      : 'Clique em × para desmarcar esta matéria.',
+                                      : 'Passe o mouse e clique em × para desmarcar.',
                                   })}
                                   onMouseMove={handleTooltipMove}
                                   onMouseLeave={() => setTooltip(null)}
                                 >
                                   <div className="sched-card-top">
                                     <span className="sched-card-name">{abreviarNome(entry.nome)}</span>
-                                    <button
-                                      type="button"
-                                      className="sched-remove"
-                                      onClick={() => toggleSelecionarMateria(entry.codigo)}
-                                      aria-label={`Remover ${entry.nome}`}
-                                      title="Desmarcar matéria"
-                                    >
-                                      ×
-                                    </button>
+                                    <div className="sched-card-actions">
+                                      {hasMultipleTurmas && (
+                                        <button
+                                          type="button"
+                                          className="sched-turma-btn"
+                                          onClick={(e) => {
+                                            e.stopPropagation()
+                                            ciclarTurma(entry.codigo)
+                                          }}
+                                          title={`Trocar grupo/turma (${entry.turma.label})`}
+                                        >
+                                          {entry.turma.grupo === 'Única'
+                                            ? entry.turma.origem
+                                            : entry.turma.grupo.replace('Grupo ', 'G')}
+                                        </button>
+                                      )}
+                                      <button
+                                        type="button"
+                                        className="sched-remove"
+                                        onClick={() => toggleSelecionarMateria(entry.codigo)}
+                                        aria-label={`Remover ${entry.nome}`}
+                                        title="Desmarcar matéria"
+                                      >
+                                        ×
+                                      </button>
+                                    </div>
                                   </div>
                                   <div className="sched-card-meta tabular">
                                     <span>{[entry.encontro.sala, entry.encontro.professor].filter(Boolean).join(' · ') || entry.sigla}</span>
-                                    {hasMultipleTurmas && (
-                                      <button
-                                        type="button"
-                                        className="sched-turma-btn"
-                                        onClick={(e) => {
-                                          e.stopPropagation()
-                                          ciclarTurma(entry.codigo)
-                                        }}
-                                        title={`Trocar turma (${entry.turma.label})`}
-                                      >
-                                        {entry.turma.grupo === 'Única'
-                                          ? entry.turma.origem
-                                          : entry.turma.grupo.replace('Grupo ', 'G')} ⇄
-                                      </button>
-                                    )}
                                   </div>
                                 </div>
                               )
                             })}
 
+                            {groupChoices.map((gc) => {
+                              const isHovered = hoveredGroupKey === gc.groupKey
+                              const isSameCourseHovered = hoveredGroupKey && hoveredGroupKey.startsWith(`${gc.item.codigo}|`) && !isHovered
+                              const conflictsWithSelected = ocupados.length > 0
+                              return (
+                                <button
+                                  key={gc.groupKey}
+                                  type="button"
+                                  className={`sched-group-choice ${isHovered ? 'is-hovered-group' : ''} ${isSameCourseHovered ? 'is-dimmed-group' : ''} ${conflictsWithSelected ? 'has-overlap' : ''}`}
+                                  onClick={() => escolherGrupo(gc.item.codigo, gc.turma.id)}
+                                  onMouseEnter={(e) => {
+                                    setHoveredGroupKey(gc.groupKey)
+                                    handleTooltipEnter(e, {
+                                      titulo: gc.item.nome,
+                                      sigla: gc.item.sigla,
+                                      codigo: codigoCurto(gc.item.codigo),
+                                      badge: `ESCOLHER ${gc.turma.grupo.toUpperCase()}`,
+                                      badgeTone: 'group-choice',
+                                      turma: gc.turma.label,
+                                      sala: gc.encontro.sala,
+                                      professor: gc.encontro.professor,
+                                      horario: formatarResumoTurma(gc.turma),
+                                      extra: conflictsWithSelected
+                                        ? `Atenção: este grupo sobrepõe ${ocupados.map((o) => o.sigla).join(', ')}. Ao escolher, o outro grupo será ignorado.`
+                                        : 'Clique para escolher este grupo. O outro grupo da mesma matéria será ignorado.',
+                                    })
+                                  }}
+                                  onMouseMove={handleTooltipMove}
+                                  onMouseLeave={() => {
+                                    setHoveredGroupKey(null)
+                                    setTooltip(null)
+                                  }}
+                                >
+                                  <div className="sgc-top">
+                                    <span className="sgc-name">{abreviarNome(gc.item.nome)}</span>
+                                    <span className="sgc-badge tabular">
+                                      {gc.turma.grupo === 'Única' ? gc.turma.origem : gc.turma.grupo}
+                                    </span>
+                                  </div>
+                                  <div className="sgc-meta tabular">
+                                    <span>{[gc.encontro.sala, gc.encontro.professor].filter(Boolean).join(' · ') || gc.item.sigla}</span>
+                                  </div>
+                                </button>
+                              )
+                            })}
+
                             {overlays.length > 0 && (
                               <div className="overlay-pills">
-                                {overlays.slice(0, 3).map((ov) => (
+                                {overlays.slice(0, 2).map((ov) => (
                                   <button
                                     key={`${ov.item.codigo}-${ov.turma.id}`}
                                     type="button"
@@ -992,7 +1418,7 @@ export default function HorariosView({ grafo }) {
                                       turma: ov.turma.label,
                                       sala: ov.encontro.sala,
                                       professor: ov.encontro.professor,
-                                      horario: `${dia} · ${slot.inicio}–${slot.fim}`,
+                                      horario: `${dia} · ${row.inicio}–${row.fim}`,
                                       extra: ov.slotConflito
                                         ? `Já há aula de ${ov.conflitaCom.join(', ')} neste horário. Clique para adicionar mesmo assim e comparar.`
                                         : 'Clique para adicionar esta matéria ao seu cronograma.',
@@ -1004,8 +1430,15 @@ export default function HorariosView({ grafo }) {
                                     <span className="pill-name">{abreviarNome(ov.item.nome)}</span>
                                   </button>
                                 ))}
-                                {overlays.length > 3 && (
-                                  <span className="overlay-more tabular">+{overlays.length - 3}</span>
+                                {overlays.length > 2 && (
+                                  <button
+                                    type="button"
+                                    className="overlay-more tabular"
+                                    onClick={() => setPainelListaAberto(true)}
+                                    title="Abrir lista de matérias para ver todas"
+                                  >
+                                    +{overlays.length - 2}
+                                  </button>
                                 )}
                               </div>
                             )}
@@ -1019,14 +1452,21 @@ export default function HorariosView({ grafo }) {
             </table>
           </div>
 
-          {pdfData.avisos.length > 0 && (
-            <div className="schedule-footnote">
-              <strong>{nomeArquivo}</strong>
-              {pdfData.criadoEm ? ` · gerado em ${pdfData.criadoEm}` : ''}
-              {' · '}
-              {pdfData.avisos[0]}
+          <div className="schedule-footnote">
+            <div className="footnote-legend">
+              <span className="fn-item"><span className="swatch cat-atual" /> Grade</span>
+              {aguardandoGrupos && (
+                <span className="fn-item"><span className="swatch cat-group-choice" /> Escolher grupo</span>
+              )}
+              <span className="fn-item"><span className="swatch cat-free" /> Livre</span>
+              <span className="fn-item"><span className="swatch cat-conflict" /> Conflito</span>
             </div>
-          )}
+            <span className="footnote-file">
+              {nomeArquivo}
+              {pdfData.criadoEm ? ` · ${pdfData.criadoEm}` : ''}
+              {pdfData.avisos.length > 0 ? ` · ${pdfData.avisos[0]}` : ''}
+            </span>
+          </div>
         </section>
 
         {painelListaAberto && (
@@ -1056,10 +1496,10 @@ export default function HorariosView({ grafo }) {
               </div>
             )}
 
-            {analise.alertasCorequisito.length > 0 && (
+            {alertasCorequisitoAtivos.length > 0 && (
               <div className="verify-box warn">
                 <strong>Atenção a co-requisitos:</strong>
-                {analise.alertasCorequisito.map((al, i) => (
+                {alertasCorequisitoAtivos.map((al, i) => (
                   <div key={`${al.codigo}-${al.faltaCodigo}-${i}`} className="verify-coreq-row">
                     <span>
                       {al.sigla} exige <strong>{al.faltaSigla}</strong> ({abreviarNome(al.faltaNome)}) em conjunto.
@@ -1152,7 +1592,11 @@ export default function HorariosView({ grafo }) {
                             <span className="picker-sigla tabular">{b.sigla}</span>
                           </div>
                           <div className="picker-blocked-reason">
-                            Falta: {b.motivosBloqueio.map((m) => `${abreviarNome(m.nome)} (${m.tipo === 'corequisito' ? 'co-req' : 'pré-req'})`).join(', ')}
+                            {b.motivosBloqueio.map((m) => {
+                              if (m.tipo === 'atividade') return m.nome
+                              const tag = m.tipo === 'corequisito' ? m.detalhe || 'co-req' : 'pré-req'
+                              return `Falta ${abreviarNome(m.nome)} (${tag})`
+                            }).join(' · ')}
                           </div>
                         </div>
                       ))}

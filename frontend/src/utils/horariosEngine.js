@@ -43,6 +43,29 @@ export function getTurma(oferta, turmaId) {
   return oferta.turmas[0]
 }
 
+export function getTurmasPrincipais(oferta) {
+  if (!oferta || !oferta.turmas?.length) return []
+  const principais = oferta.turmas.filter((t) => !t.isFlex)
+  return principais.length > 0 ? principais : oferta.turmas
+}
+
+export function prepararSelecaoInicial(elegiveisDoPeriodo) {
+  const selecionadas = {}
+  const gruposPendentes = []
+
+  for (const oferta of elegiveisDoPeriodo || []) {
+    const principais = getTurmasPrincipais(oferta)
+    if (principais.length === 0) continue
+    if (principais.length === 1) {
+      selecionadas[oferta.codigo] = principais[0].id
+    } else {
+      gruposPendentes.push(oferta.codigo)
+    }
+  }
+
+  return { selecionadas, gruposPendentes }
+}
+
 export function calcularElegibilidade({
   grafo,
   ofertas,
@@ -130,8 +153,12 @@ export function calcularElegibilidade({
   const bloqueadas = []
   const jaAprovadas = []
 
-  // Primeiro passo: checar pré-requisitos estritos
+  // Primeiro passo: checar pré-requisitos estritos e atividades finais de curso
   const preOkMap = new Map()
+  const elegiveisSet = new Set()
+  const motivosBaseMap = new Map()
+  const motivosCoreqMap = new Map()
+
   for (const oferta of ofertas) {
     if (oferta.natureza === 'obrigatoria' && aprovadasSet.has(oferta.codigo)) {
       jaAprovadas.push({ ...oferta, categoria: 'aprovada', motivosBloqueio: [], corequisitos: [] })
@@ -139,42 +166,70 @@ export function calcularElegibilidade({
     }
 
     const prereqs = preRequisitosDe(oferta)
+    const coreqs = coRequisitosDe(oferta)
     const faltamPre = prereqs.filter((r) => !aprovadasSet.has(r.codigo))
-    preOkMap.set(oferta.codigo, { prereqs, faltamPre, coreqs: coRequisitosDe(oferta) })
+    const motivosBase = [...faltamPre]
+
+    const node = nodesByCode[oferta.codigo]
+    if (node && node.tipo_componente === 'ATIVIDADE' && periodoAtual < node.periodo) {
+      motivosBase.push({
+        codigo: node.codigo,
+        nome: 'Integralização / etapa final do curso',
+        tipo: 'atividade',
+      })
+    }
+
+    preOkMap.set(oferta.codigo, { prereqs, coreqs })
+    motivosBaseMap.set(oferta.codigo, motivosBase)
+
+    if (motivosBase.length === 0) {
+      elegiveisSet.add(oferta.codigo)
+    }
   }
 
-  // Segundo passo: classificar elegíveis e verificar co-requisitos (aprovado OU ofertado e com pré ok)
+  // Segundo passo: ponto fixo para TODOS os co-requisitos (mútuos, direcionados e transitivos)
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const codigo of [...elegiveisSet]) {
+      const info = preOkMap.get(codigo)
+      if (!info) continue
+      const faltamCo = []
+      for (const cr of info.coreqs) {
+        if (aprovadasSet.has(cr.codigo) || elegiveisSet.has(cr.codigo)) continue
+        faltamCo.push({
+          codigo: cr.codigo,
+          nome: cr.nome,
+          tipo: 'corequisito',
+          detalhe: ofertasByCodigo[cr.codigo] ? 'co-req bloqueado' : 'co-req não ofertado',
+        })
+      }
+      if (faltamCo.length > 0) {
+        elegiveisSet.delete(codigo)
+        motivosCoreqMap.set(codigo, faltamCo)
+        changed = true
+      }
+    }
+  }
+
+  // Terceiro passo: classificar elegíveis e bloqueadas
   const itemsPorCodigo = {}
 
   for (const oferta of ofertas) {
     if (oferta.natureza === 'obrigatoria' && aprovadasSet.has(oferta.codigo)) continue
     const info = preOkMap.get(oferta.codigo)
-    const motivosBloqueio = [...info.faltamPre]
-
-    for (const cr of info.coreqs) {
-      if (aprovadasSet.has(cr.codigo)) continue
-      if (cr.mutuo) continue // Par Teoria <-> Lab do mesmo período é cursado em conjunto
-      const crOferta = ofertasByCodigo[cr.codigo]
-      const crInfo = preOkMap.get(cr.codigo)
-      if (!crOferta || (crInfo && crInfo.faltamPre.length > 0)) {
-        motivosBloqueio.push({
-          codigo: cr.codigo,
-          nome: cr.nome,
-          tipo: 'corequisito',
-        })
-      }
-    }
-
     const corequisitosSimultaneos = info.coreqs.filter((cr) => !aprovadasSet.has(cr.codigo))
 
-    if (motivosBloqueio.length > 0) {
+    if (!elegiveisSet.has(oferta.codigo)) {
+      const motivosBase = motivosBaseMap.get(oferta.codigo) || []
+      const motivosCo = motivosCoreqMap.get(oferta.codigo) || []
       const item = {
         ...oferta,
         categoria: 'bloqueada',
         elegivel: false,
         prereqs: info.prereqs,
         corequisitos: corequisitosSimultaneos,
-        motivosBloqueio,
+        motivosBloqueio: [...motivosBase, ...motivosCo],
       }
       bloqueadas.push(item)
       itemsPorCodigo[oferta.codigo] = item
@@ -411,4 +466,114 @@ export function formatarResumoTurma(turma) {
       return `${e.dia.slice(0, 3)} ${s}`
     })
     .join(' · ')
+}
+
+const SLOT_BY_ID = Object.fromEntries(TIME_SLOTS.map((s) => [s.id, s]))
+
+const BLOCOS_BASE = [
+  { slots: ['1M', '2M'], turno: 'M', breakAfter: '15m' },
+  { slots: ['3M', '4M'], turno: 'M', breakAfter: '15m' },
+  { slots: ['5M', '6M'], turno: 'M', breakAfter: 'almoco' },
+  { slots: ['1T', '2T'], turno: 'T', breakAfter: '20m' },
+  { slots: ['3T', '4T'], turno: 'T' },
+  { slots: ['5T'], turno: 'T', breakAfter: '40m', optionalEmpty: true },
+  { slots: ['1N', '2N'], turno: 'N', breakAfter: '15m', isNoite: true },
+  { slots: ['3N', '4N'], turno: 'N', isNoite: true },
+]
+
+function keysInCell(cellMap, dia, slotId) {
+  const list = cellMap?.[`${dia}|${slotId}`] || []
+  const set = new Set()
+  for (const x of list) {
+    const cod = x.codigo || x.item?.codigo
+    const tid = x.turma?.id || ''
+    if (cod) set.add(`${cod}|${tid}`)
+  }
+  return set
+}
+
+function setsEqual(a, b) {
+  if (a.size !== b.size) return false
+  for (const v of a) if (!b.has(v)) return false
+  return true
+}
+
+export function buildHorarioRows({
+  ocupacaoPorCelula = {},
+  gruposPendentesPorCelula = {},
+  overlayPorCelula = {},
+  exibirNoite = false,
+}) {
+  const rows = []
+
+  const hasAnyInSlot = (slotId) =>
+    DIAS.some(
+      (dia) =>
+        (ocupacaoPorCelula[`${dia}|${slotId}`]?.length || 0) > 0 ||
+        (gruposPendentesPorCelula[`${dia}|${slotId}`]?.length || 0) > 0 ||
+        (overlayPorCelula[`${dia}|${slotId}`]?.length || 0) > 0,
+    )
+
+  for (const bloco of BLOCOS_BASE) {
+    if (bloco.isNoite && !exibirNoite) continue
+    if (bloco.optionalEmpty && !exibirNoite && !bloco.slots.some(hasAnyInSlot)) continue
+
+    if (bloco.slots.length === 1) {
+      const s = SLOT_BY_ID[bloco.slots[0]]
+      rows.push({
+        id: s.id,
+        label: s.id,
+        inicio: s.inicio,
+        fim: s.fim,
+        slots: [s.id],
+        turno: bloco.turno,
+        breakAfter: bloco.breakAfter,
+      })
+      continue
+    }
+
+    const [s1Id, s2Id] = bloco.slots
+    const s1 = SLOT_BY_ID[s1Id]
+    const s2 = SLOT_BY_ID[s2Id]
+
+    // Divide automaticamente o par apenas se alguma aula, grupo ou overlay ocupar só um dos 2 slots
+    const needsSplit = DIAS.some((dia) => {
+      if (!setsEqual(keysInCell(ocupacaoPorCelula, dia, s1Id), keysInCell(ocupacaoPorCelula, dia, s2Id))) return true
+      if (!setsEqual(keysInCell(gruposPendentesPorCelula, dia, s1Id), keysInCell(gruposPendentesPorCelula, dia, s2Id))) return true
+      if (!setsEqual(keysInCell(overlayPorCelula, dia, s1Id), keysInCell(overlayPorCelula, dia, s2Id))) return true
+      return false
+    })
+
+    if (needsSplit) {
+      rows.push({
+        id: s1.id,
+        label: s1.id,
+        inicio: s1.inicio,
+        fim: s1.fim,
+        slots: [s1.id],
+        turno: bloco.turno,
+      })
+      rows.push({
+        id: s2.id,
+        label: s2.id,
+        inicio: s2.inicio,
+        fim: s2.fim,
+        slots: [s2.id],
+        turno: bloco.turno,
+        breakAfter: bloco.breakAfter,
+      })
+    } else {
+      rows.push({
+        id: `${s1.id}-${s2.id}`,
+        label: `${s1.id}–${s2.id}`,
+        inicio: s1.inicio,
+        fim: s2.fim,
+        slots: [s1.id, s2.id],
+        turno: bloco.turno,
+        breakAfter: bloco.breakAfter,
+      })
+    }
+  }
+
+  return rows
 }

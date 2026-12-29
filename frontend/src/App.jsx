@@ -723,7 +723,10 @@ export default function App() {
   }, [exportandoPdf, grafo, nodesPorPeriodo])
 
   return (
-    <div className={`app-shell ${abaAtiva === 'grafo' ? 'is-grafo' : ''}`}>
+    <div
+      className={`app-shell ${moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' ? 'is-grafo' : ''}`}
+      data-modulo={moduloAtivo}
+    >
       <header className="topbar">
         <div className="topbar-left">
           <div className="brand">
@@ -733,104 +736,43 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="tabs" aria-label="Navegação principal">
+          <nav className="module-switcher" aria-label="Alternar entre Grade e Horário">
             <button
-              className={`tab-btn ${abaAtiva === 'grafo' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('grafo')}
+              type="button"
+              className={`module-btn ${moduloAtivo === 'correlacoes' ? 'active' : ''}`}
+              aria-pressed={moduloAtivo === 'correlacoes'}
+              onClick={() => setModuloAtivo('correlacoes')}
             >
-              Grade &amp; Grafo (1º–10º)
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="5" cy="12" r="2.5" />
+                <circle cx="19" cy="6" r="2.5" />
+                <circle cx="19" cy="18" r="2.5" />
+                <line x1="7.3" y1="10.9" x2="16.7" y2="7.1" />
+                <line x1="7.3" y1="13.1" x2="16.7" y2="16.9" />
+              </svg>
+              <span>Grade</span>
             </button>
             <button
-              className={`tab-btn ${abaAtiva === 'analises' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('analises')}
+              type="button"
+              className={`module-btn ${moduloAtivo === 'horarios' ? 'active' : ''}`}
+              aria-pressed={moduloAtivo === 'horarios'}
+              onClick={() => setModuloAtivo('horarios')}
             >
-              Análises
-            </button>
-            <button
-              className={`tab-btn ${abaAtiva === 'optativas' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('optativas')}
-            >
-              Optativas ({grafo.resumo.total_optativas})
-            </button>
-            <button
-              className={`tab-btn ${abaAtiva === 'horarios' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('horarios')}
-            >
-              Horários
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="9" y1="9" x2="9" y2="21" />
+                <line x1="15" y1="9" x2="15" y2="21" />
+              </svg>
+              <span>Horário</span>
             </button>
           </nav>
         </div>
 
         <div className="topbar-right">
-          <div className="mini-kpis">
-            <span className="mini-kpi">
-              <strong>{grafo.resumo.total_obrigatorias}</strong> obrig.
-            </span>
-            <span className="mini-kpi">
-              cadeia máx <strong>{grafo.resumo.maior_cadeia_periodos}</strong>
-            </span>
-          </div>
-
-          {abaAtiva === 'grafo' && (
-            <>
-              <div className="pdf-menu-wrap" ref={pdfMenuRef}>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-chrome"
-                  onClick={() => setMenuPdfAberto((v) => !v)}
-                  disabled={exportandoPdf}
-                  title="Escolher posição das matérias e baixar PDF (1 página paisagem)"
-                  aria-label="Salvar grade em PDF"
-                  aria-expanded={menuPdfAberto}
-                  aria-haspopup="menu"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span className="btn-pdf-label">{exportandoPdf ? 'Gerando…' : 'Salvar PDF ▾'}</span>
-                </button>
-
-                {menuPdfAberto && (
-                  <div className="pdf-dropdown" role="menu">
-                    <div className="pdf-dropdown-title">Posição das matérias no PDF</div>
-                    <button
-                      type="button"
-                      className="pdf-option"
-                      role="menuitem"
-                      onClick={() => handleExportarPdf('horizontal')}
-                    >
-                      <strong>Horizontal</strong>
-                      <span>Períodos em linhas (1º no topo → 10º embaixo)</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="pdf-option"
-                      role="menuitem"
-                      onClick={() => handleExportarPdf('vertical')}
-                    >
-                      <strong>Vertical</strong>
-                      <span>Períodos em colunas (1º à esquerda → 10º à direita)</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <button
-                className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-primary'}`}
-                onClick={() => {
-                  setAbaAtiva('grafo')
-                  setModoSimulacao((v) => !v)
-                  setSelectedCode(null)
-                  setHoveredCode(null)
-                  if (modoSimulacao) setReprovadas([])
-                }}
-              >
-                {modoSimulacao ? '✕ Sair da Simulação' : 'Simular Reprovação'}
-              </button>
-            </>
-          )}
+          <span className="module-context-badge">
+            {moduloAtivo === 'correlacoes' ? 'Grade Curricular · COM2023' : 'Planejador de Horário'}
+          </span>
 
           <button
             type="button"
@@ -863,7 +805,108 @@ export default function App() {
         </div>
       </header>
 
-      {abaAtiva === 'grafo' && (
+      {moduloAtivo === 'correlacoes' && (
+        <div className={`module-subbar ${abaAtiva === 'grafo' ? 'has-actions' : 'no-actions'}`}>
+          <nav className="subbar-tabs" aria-label="Seções de Grade">
+            <button
+              type="button"
+              className={`subbar-tab ${abaAtiva === 'grafo' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('grafo')}
+            >
+              Grade &amp; Grafo (1º–10º)
+            </button>
+            <button
+              type="button"
+              className={`subbar-tab ${abaAtiva === 'analises' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('analises')}
+            >
+              Análises
+            </button>
+            <button
+              type="button"
+              className={`subbar-tab ${abaAtiva === 'optativas' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('optativas')}
+            >
+              Optativas ({grafo.resumo.total_optativas})
+            </button>
+          </nav>
+
+          <div className="subbar-right">
+            <div className="mini-kpis">
+              <span className="mini-kpi">
+                <strong>{grafo.resumo.total_obrigatorias}</strong> obrig.
+              </span>
+              <span className="mini-kpi">
+                cadeia máx <strong>{grafo.resumo.maior_cadeia_periodos}</strong>
+              </span>
+            </div>
+
+            {abaAtiva === 'grafo' && (
+              <div className="subbar-actions">
+                <div className="pdf-menu-wrap" ref={pdfMenuRef}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline subbar-pdf-btn"
+                    onClick={() => setMenuPdfAberto((v) => !v)}
+                    disabled={exportandoPdf}
+                    title="Escolher posição das matérias e baixar PDF (1 página paisagem)"
+                    aria-label="Salvar grade em PDF"
+                    aria-expanded={menuPdfAberto}
+                    aria-haspopup="menu"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span className="btn-pdf-label">{exportandoPdf ? 'Gerando…' : 'Salvar PDF ▾'}</span>
+                  </button>
+
+                  {menuPdfAberto && (
+                    <div className="pdf-dropdown" role="menu">
+                      <div className="pdf-dropdown-title">Posição das matérias no PDF</div>
+                      <button
+                        type="button"
+                        className="pdf-option"
+                        role="menuitem"
+                        onClick={() => handleExportarPdf('horizontal')}
+                      >
+                        <strong>Horizontal</strong>
+                        <span>Períodos em linhas (1º no topo → 10º embaixo)</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="pdf-option"
+                        role="menuitem"
+                        onClick={() => handleExportarPdf('vertical')}
+                      >
+                        <strong>Vertical</strong>
+                        <span>Períodos em colunas (1º à esquerda → 10º à direita)</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-primary'}`}
+                  onClick={() => {
+                    setAbaAtiva('grafo')
+                    setModoSimulacao((v) => !v)
+                    setSelectedCode(null)
+                    setHoveredCode(null)
+                    if (modoSimulacao) setReprovadas([])
+                  }}
+                >
+                  {modoSimulacao ? '✕ Sair da Simulação' : 'Simular Reprovação'}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' && (
         <main className="grafo-shell">
           <div className="legend-strip">
             <div className="legend-spacer" aria-hidden="true" />
@@ -1881,9 +1924,9 @@ export default function App() {
               </section>
 
               <section className="modal-section">
-                <h3>4. Planejador de Horários (PDF)</h3>
+                <h3>4. Planejador de Horário (PDF)</h3>
                 <p>
-                  Na aba <strong>Horários</strong>, importe o PDF no padrão <em>aSc TimeTables</em> (ou carregue o exemplo 2026/2). Informe seu período e se está regular ou irregular (marcando eventuais matérias perdidas). O sistema calcula automaticamente o que você pode cursar e projeta sobre o cronograma as optativas e adiantamentos elegíveis: <strong>verde</strong> indica horário livre e <strong>vermelho</strong> sinaliza conflito com alguma aula já marcada.
+                  No módulo <strong>Horário</strong>, carregue o último horário oficial da UFCIMG Divinópolis ou envie o seu PDF no padrão <em>aSc TimeTables</em>. Informe seu período e se está regular ou irregular (marcando eventuais matérias perdidas). O sistema calcula automaticamente o que você pode cursar e projeta sobre o cronograma as optativas e adiantamentos elegíveis: <strong>verde</strong> indica horário livre e <strong>vermelho</strong> sinaliza conflito com alguma aula já marcada.
                 </p>
               </section>
 
@@ -1919,6 +1962,75 @@ export default function App() {
           </a>
         </span>
       </footer>
+
+      <nav className="mobile-bottom-nav" aria-label="Menu principal">
+        <button
+          type="button"
+          className={`mobile-nav-btn ${moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' ? 'active' : ''}`}
+          aria-current={moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' ? 'page' : undefined}
+          onClick={() => {
+            setModuloAtivo('correlacoes')
+            setAbaAtiva('grafo')
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="5" cy="12" r="2.5" />
+            <circle cx="19" cy="6" r="2.5" />
+            <circle cx="19" cy="18" r="2.5" />
+            <line x1="7.3" y1="10.9" x2="16.7" y2="7.1" />
+            <line x1="7.3" y1="13.1" x2="16.7" y2="16.9" />
+          </svg>
+          <span>Grafo</span>
+        </button>
+
+        <button
+          type="button"
+          className={`mobile-nav-btn ${moduloAtivo === 'correlacoes' && abaAtiva === 'analises' ? 'active' : ''}`}
+          aria-current={moduloAtivo === 'correlacoes' && abaAtiva === 'analises' ? 'page' : undefined}
+          onClick={() => {
+            setModuloAtivo('correlacoes')
+            setAbaAtiva('analises')
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Análises</span>
+        </button>
+
+        <button
+          type="button"
+          className={`mobile-nav-btn ${moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' ? 'active' : ''}`}
+          aria-current={moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' ? 'page' : undefined}
+          onClick={() => {
+            setModuloAtivo('correlacoes')
+            setAbaAtiva('optativas')
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Optativas</span>
+        </button>
+
+        <button
+          type="button"
+          className={`mobile-nav-btn ${moduloAtivo === 'horarios' ? 'active' : ''}`}
+          aria-current={moduloAtivo === 'horarios' ? 'page' : undefined}
+          onClick={() => setModuloAtivo('horarios')}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="9" y1="9" x2="9" y2="21" />
+            <line x1="15" y1="9" x2="15" y2="21" />
+          </svg>
+          <span>Horário</span>
+        </button>
+      </nav>
     </div>
   )
 }
