@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-
-const apiUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+import grafoCompleto from './data/grafo_COM2023.json'
+import { simularReprovacao } from './utils/simular.js'
 
 const RISCO_LABEL = {
   critico: 'Crítico',
@@ -262,12 +262,9 @@ function badgeGap(gap) {
 }
 
 export default function App() {
-  const [grafo, setGrafo] = useState(null)
-  const [analises, setAnalises] = useState(null)
-  const [optativas, setOptativas] = useState([])
-  const [carregando, setCarregando] = useState(true)
-  const [erro, setErro] = useState(null)
-  const [apiStatus, setApiStatus] = useState('verificando')
+  const grafo = grafoCompleto
+  const analises = grafoCompleto.analises
+  const optativas = grafoCompleto.optativas
 
   const [abaAtiva, setAbaAtiva] = useState('grafo')
   const [abaAnalise, setAbaAnalise] = useState('mais')
@@ -287,8 +284,6 @@ export default function App() {
 
   const [modoSimulacao, setModoSimulacao] = useState(false)
   const [reprovadas, setReprovadas] = useState([])
-  const [simulacao, setSimulacao] = useState(null)
-  const [carregandoSimulacao, setCarregandoSimulacao] = useState(false)
 
   const [buscaOpt, setBuscaOpt] = useState('')
   const [filtroOpt, setFiltroOpt] = useState('todas')
@@ -297,41 +292,6 @@ export default function App() {
   const canvasRef = useRef(null)
   const cardRefs = useRef({})
   const [layoutMedido, setLayoutMedido] = useState({ width: 0, height: 0, rects: {} })
-
-  const carregarDados = useCallback(async () => {
-    setCarregando(true)
-    setErro(null)
-    try {
-      const [resHealth, resGrafo, resAnalises, resOpt] = await Promise.all([
-        fetch(`${apiUrl}/api/health`, { cache: 'no-store' }),
-        fetch(`${apiUrl}/api/grafo`, { cache: 'no-store' }),
-        fetch(`${apiUrl}/api/analises`, { cache: 'no-store' }),
-        fetch(`${apiUrl}/api/optativas`, { cache: 'no-store' }),
-      ])
-      if (!resHealth.ok || !resGrafo.ok || !resAnalises.ok || !resOpt.ok) {
-        throw new Error('Falha ao consultar a API FastAPI.')
-      }
-      const [healthData, grafoData, analisesData, optData] = await Promise.all([
-        resHealth.json(),
-        resGrafo.json(),
-        resAnalises.json(),
-        resOpt.json(),
-      ])
-      setApiStatus(healthData.status === 'ok' ? 'online' : 'offline')
-      setGrafo(grafoData)
-      setAnalises(analisesData)
-      setOptativas(optData.optativas ?? [])
-    } catch (e) {
-      setApiStatus('offline')
-      setErro(e.message || 'Não foi possível conectar ao servidor.')
-    } finally {
-      setCarregando(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    carregarDados()
-  }, [carregarDados])
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema
@@ -363,33 +323,11 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [modoSimulacao, modalAjudaAberto])
 
-  // Consulta simulação no backend
-  useEffect(() => {
-    if (!modoSimulacao || reprovadas.length === 0) {
-      setSimulacao(null)
-      return
-    }
-    const controller = new AbortController()
-    setCarregandoSimulacao(true)
-
-    fetch(`${apiUrl}/api/simular-reprovacao?codigos=${encodeURIComponent(reprovadas.join(','))}`, {
-      signal: controller.signal,
-      cache: 'no-store',
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Falha na simulação')
-        return res.json()
-      })
-      .then((data) => setSimulacao(data))
-      .catch((err) => {
-        if (!controller.signal.aborted) console.error(err)
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setCarregandoSimulacao(false)
-      })
-
-    return () => controller.abort()
-  }, [modoSimulacao, reprovadas])
+  // Simulação executada localmente no navegador sobre o grafo estático
+  const simulacao = useMemo(
+    () => (modoSimulacao && reprovadas.length > 0 ? simularReprovacao(grafoCompleto, reprovadas) : null),
+    [modoSimulacao, reprovadas],
+  )
 
   const nodesByCode = useMemo(() => {
     const map = {}
@@ -828,35 +766,6 @@ export default function App() {
 
   const selectedNode = selectedCode ? nodesByCode[selectedCode] : null
   const inspecionado = !modoSimulacao ? selectedNode : null
-  const topGargalos = grafo?.resumo?.top_gargalos?.slice(0, 5) ?? []
-
-  if (carregando) {
-    return (
-      <div className="app-shell">
-        <div className="loading-state">
-          <div className="spinner" />
-          <p>Carregando grafo curricular e análises da matriz COM2023…</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (erro || !grafo || !analises) {
-    return (
-      <div className="app-shell">
-        <div className="error-state">
-          <h1>Não foi possível carregar o backend</h1>
-          <p>{erro}</p>
-          <p className="hint">
-            Certifique-se de que o FastAPI está rodando em <code>http://127.0.0.1:8000</code>.
-          </p>
-          <button className="btn btn-primary" onClick={carregarDados}>
-            Tentar novamente
-          </button>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div className="app-shell">
@@ -942,10 +851,6 @@ export default function App() {
           >
             ?
           </button>
-
-          <span className={`status-indicator status-${apiStatus}`} title={`API ${apiStatus}`}>
-            <span className="status-dot" />
-          </span>
         </div>
       </header>
 
@@ -1022,8 +927,6 @@ export default function App() {
                       </div>
                     )}
                   </div>
-
-                  {carregandoSimulacao && <span className="sim-hint">Calculando…</span>}
 
                   {simulacao && reprovadas.length > 0 && (
                     <div className="sim-strip-stats">

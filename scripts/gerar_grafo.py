@@ -5,9 +5,9 @@ from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+ROOT_DIR = Path(__file__).resolve().parents[1]
 DATASET_PATH = ROOT_DIR / "dataset" / "materias_COM2023.json"
-OUTPUT_DIR = ROOT_DIR / "backend" / "banco"
+OUTPUT_DIR = ROOT_DIR / "frontend" / "src" / "data"
 OUTPUT_PATH = OUTPUT_DIR / "grafo_COM2023.json"
 
 

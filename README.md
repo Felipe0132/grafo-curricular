@@ -2,14 +2,14 @@
 
 Visualização interativa em grafo (DAG) das disciplinas, pré-requisitos e co-requisitos da matriz **`COM2023`** (`2023.1`) de **Engenharia de Computação da UFCIMG (CEFET-MG), Campus Divinópolis**.
 
-O projeto substitui a navegação individual por abas e pop-ups do SIGAA por uma visão única do 1º ao 10º período, com cálculo de impacto de reprovação, penalidade por oferta par/ímpar, tabela de análises críticas e catálogo pesquisável das optativas.
+O projeto é **100% estático** (React + Vite com os dados pré-calculados em JSON) para abrir instantaneamente em plataformas gratuitas como Render Static Site, GitHub Pages, Vercel ou Netlify — sem precisar de servidor backend ligado.
 
 > **Nota sobre o desenvolvimento:** este é o meu primeiro projeto escrito **100% por IA**, conduzido e direcionado por mim passo a passo. A ideia foi testar na prática como ferramentas de IA funcionam em um projeto real e, ao mesmo tempo, entregar algo rápido e simples para tirar dúvidas comuns sobre pré-requisitos, co-requisitos e travamentos da grade.
 
 ## O que o projeto entrega
 
-- **Grade & Grafo (1º–10º):** 62 disciplinas obrigatórias organizadas em raias por período com ordenação baricêntrica (estilo Sugiyama) para aproximar matérias da mesma trilha e manter pares Teoria ↔ Laboratório juntos. Todas as ligações são desenhadas em curvas Bézier SVG com tooltips flutuantes ao passar o mouse em qualquer matéria ou seta.
-- **Simulação de reprovação:** selecione uma ou mais matérias (inclusive *apenas* um laboratório) para ver quantas disciplinas ficam travadas direta e indiretamente, quais períodos são atingidos e qual o atraso estimado.
+- **Grade & Grafo (1º–10º):** 62 disciplinas obrigatórias organizadas em raias por período com ordenação baricêntrica (estilo Sugiyama) para aproximar matérias da mesma trilha e manter pares Teoria ↔ Laboratório juntos. Todas as ligações são desenhadas em curvas Bézier SVG (com halo nos cruzamentos e entrada horizontal a 0°) e tooltips translúcidos ao passar o mouse em qualquer matéria ou seta.
+- **Simulação de reprovação:** selecione uma ou mais matérias (inclusive *apenas* um laboratório) para ver quantas disciplinas ficam travadas direta e indiretamente, quais períodos são atingidos e qual o atraso estimado — calculado diretamente no navegador.
 - **Análises:** painel com 4 pontos gerais da matriz, tabela comparativa com as **Top 10 mais perigosas de reprovar**, as **Top 10 menos perigosas que ainda travam alguma matéria** e o índice das **32 matérias terminais** (sem dependentes obrigatórias).
 - **Optativas (78):** busca por nome, código ou requisito, filtros (*Todas*, *Com requisitos*, *Sem requisitos*), ordenação por código, período mínimo ou carga horária e chips clicáveis que levam direto à obrigatória correspondente no grafo.
 - **Tema claro/escuro e guia rápido (`?`):** alternância salva em `localStorage` com paleta adaptada baseada em *ColorBrewer* / *Paul Tol Muted* e modal explicando os pesos e métricas.
@@ -173,7 +173,7 @@ Com a página da estrutura curricular aberta e autenticada no navegador, executa
 
 ## Construção do grafo, métricas e pesos
 
-O script `backend/coleta/grafo.py` lê `dataset/materias_COM2023.json`, gera `backend/banco/grafo_COM2023.json` e valida a ausência de ciclos por ordenação topológica.
+O script `scripts/gerar_grafo.py` (apenas biblioteca padrão do Python) lê `dataset/materias_COM2023.json`, gera `frontend/src/data/grafo_COM2023.json` e valida a ausência de ciclos por ordenação topológica.
 
 - **Nós e arestas (obrigatórias):** `62` nós e `89` arestas — `74` pré-requisitos (`41` com `gap = 1`, `10` com `gap = 2`, `23` com `gap ≥ 3`), `12` pares de co-requisito mútuo (`Teoria ↔ Lab`) e `3` co-requisitos unidirecionais. Os `3` códigos externos presentes apenas em ramos `OU` antigos (`SEM.002`, `G05PCOM1.01`, `G05LPCO1.01`) são ignorados na montagem do grafo obrigatório.
 - **Regra Teoria ↔ Laboratório:** co-requisitos mútuos não entram na travessia do DAG para evitar ciclos de 2 nós, mas cada laboratório mantém suas próprias arestas de pré-requisito para os períodos seguintes. Assim, se o estudante passa na teoria e reprova só no laboratório, a simulação continua bloqueando os dependentes que exigem aquele laboratório.
@@ -188,7 +188,7 @@ O script `backend/coleta/grafo.py` lê `dataset/materias_COM2023.json`, gera `ba
 | Co-requisito mútuo (`Teoria ↔ Lab`) | `0` | `2.0` | Alta | Par simultâneo no mesmo período (fora da recursão do DAG) |
 | Co-requisito direcionado | variável | `1.5` | Moderada | Exigido junto ou antes da dependente |
 
-O **`score_criticidade` (0–100)** em `backend/coleta/grafo.py` é a média normalizada entre:
+O **`score_criticidade` (0–100)** é a média normalizada entre:
 - `50%` de `cruciality` (`blocking_factor + delay_factor`);
 - `50%` de `risco_periodicidade` (soma de `peso × (1 + 0,35 × blocking_factor_do_filho)` nas arestas de saída, com acréscimo de `0,5` quando há par co-requisito mútuo).
 
@@ -208,48 +208,23 @@ A maior cadeia de pré-requisitos da matriz tem **`7` períodos**. Entre as `78`
 ```text
 .
 ├── dataset/
-│   └── materias_COM2023.json        # Dados brutos normalizados extraídos do SIGAA (140 matérias)
-├── backend/
-│   ├── coleta/
-│   │   ├── __init__.py
-│   │   └── grafo.py                 # Constrói o DAG, métricas, simulações e análises críticas
-│   ├── banco/
-│   │   └── grafo_COM2023.json       # Saída consolidada usada pela API
-│   ├── main.py                      # API FastAPI
-│   └── requirements.txt             # fastapi>=0.115,<1, uvicorn>=0.34,<1
+│   └── materias_COM2023.json            # Dados normalizados extraídos do SIGAA (140 matérias)
+├── scripts/
+│   └── gerar_grafo.py                   # Gera o JSON do grafo, métricas e análises (Python stdlib)
 └── frontend/
-    ├── package.json                 # React 19 + Vite 7
-    ├── vite.config.js               # Proxy de /api para http://127.0.0.1:8000
+    ├── package.json                     # React 19 + Vite 7
+    ├── vite.config.js                   # Configurado com base './' para deploy estático
     └── src/
+        ├── data/
+        │   └── grafo_COM2023.json       # Dados embutidos no build estático
+        ├── utils/
+        │   └── simular.js               # Simulação de reprovação em cascata no navegador
         ├── main.jsx
-        ├── App.jsx                  # Grade & Grafo, Análises, Optativas, simulação e modal (?)
-        └── style.css                # Tema claro/escuro (ColorBrewer / Paul Tol Muted)
+        ├── App.jsx                      # Grade & Grafo, Análises, Optativas e modal (?)
+        └── style.css                    # Tema claro/escuro (ColorBrewer / Paul Tol Muted)
 ```
-
-## Endpoints da API
-
-| Método | Rota | Descrição |
-| --- | --- | --- |
-| `GET` | `/api/health` | Verifica se o servidor está ativo |
-| `GET` | `/api/grafo` | Retorna metadados, resumo, períodos, nós e arestas das 62 obrigatórias |
-| `GET` | `/api/materias/{codigo}` | Detalhes completos de uma obrigatória (`404` se não existir) |
-| `GET` | `/api/simular-reprovacao?codigos=...` | Simula o bloqueio em cascata para códigos separados por vírgula |
-| `GET` | `/api/analises` | Retorna insights gerais, Top 10 mais/menos perigosas com trava e 32 terminais |
-| `GET` | `/api/optativas?busca=...` | Lista as 78 optativas com filtro opcional por nome, código ou requisito |
 
 ## Como rodar localmente
-
-Requisitos usados no desenvolvimento: Python `3.12.3` (`fastapi 0.166.0`, `uvicorn 0.56.0`) e Node `24.15.0`.
-
-**1. Backend (FastAPI)**
-
-```bash
-# A partir da raiz do projeto
-.venv/bin/python -m backend.coleta.grafo   # Opcional: regenera backend/banco/grafo_COM2023.json
-.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
-
-**2. Frontend (React + Vite)**
 
 ```bash
 cd frontend
@@ -257,4 +232,20 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Abra `http://127.0.0.1:5173` no navegador. O proxy em `frontend/vite.config.js` encaminha `/api` automaticamente para `http://127.0.0.1:8000`.
+Abra `http://127.0.0.1:5173` no navegador.
+
+Se você atualizar `dataset/materias_COM2023.json` e quiser recalcular o grafo e as análises:
+
+```bash
+python3 scripts/gerar_grafo.py
+```
+
+## Deploy estático (Render Static Site, sem hibernação)
+
+No painel do **Render** → **New +** → **Static Site**, conecte este repositório com:
+
+- **Root Directory:** `frontend`
+- **Build Command:** `npm install && npm run build`
+- **Publish Directory:** `dist`
+
+A mesma pasta `frontend/dist` (com `base: './'`) também funciona diretamente no **GitHub Pages**, **Vercel**, **Netlify** ou **Cloudflare Pages**.
