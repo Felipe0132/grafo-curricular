@@ -1842,6 +1842,21 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <footer className="app-footer">
+        <span className="footer-meta">COM2023 · Engenharia de Computação · UFCIMG Divinópolis</span>
+        <span className="footer-credit">
+          Feito por <strong>Felipe Silva</strong> ·{' '}
+          <a
+            href="https://github.com/Felipe0132/grafo-curricular"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Repositório no GitHub de Felipe Silva"
+          >
+            @Felipe0132
+          </a>
+        </span>
+      </footer>
     </div>
   )
 }
