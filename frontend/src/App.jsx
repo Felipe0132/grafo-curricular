@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import grafoCompleto from './data/grafo_COM2023.json'
 import { simularReprovacao } from './utils/simular.js'
+import { exportarGrafoPDF } from './utils/exportPdf.js'
 
 const RISCO_LABEL = {
   critico: 'Crítico',
@@ -276,6 +277,7 @@ export default function App() {
     }
   })
   const [modalAjudaAberto, setModalAjudaAberto] = useState(false)
+  const [exportandoPdf, setExportandoPdf] = useState(false)
   const [selectedCode, setSelectedCode] = useState(null)
   const [hoveredCode, setHoveredCode] = useState(null)
   const [hoveredEdgeId, setHoveredEdgeId] = useState(null)
@@ -768,8 +770,21 @@ export default function App() {
   const selectedNode = selectedCode ? nodesByCode[selectedCode] : null
   const inspecionado = !modoSimulacao ? selectedNode : null
 
+  const handleExportarPdf = useCallback(async () => {
+    if (exportandoPdf) return
+    setExportandoPdf(true)
+    try {
+      await exportarGrafoPDF({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto })
+    } catch (err) {
+      console.error('Erro ao gerar PDF:', err)
+      window.alert('Não foi possível gerar o PDF agora. Tente novamente.')
+    } finally {
+      setExportandoPdf(false)
+    }
+  }, [exportandoPdf, grafo, nodesPorPeriodo])
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${abaAtiva === 'grafo' ? 'is-grafo' : ''}`}>
       <header className="topbar">
         <div className="topbar-left">
           <div className="brand">
@@ -812,7 +827,23 @@ export default function App() {
           </div>
 
           <button
-            className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-outline'}`}
+            type="button"
+            className="btn btn-sm btn-chrome"
+            onClick={handleExportarPdf}
+            disabled={exportandoPdf}
+            title="Baixar imagem da grade em PDF (1 página paisagem)"
+            aria-label="Salvar grade em PDF"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span className="btn-pdf-label">{exportandoPdf ? 'Gerando…' : 'Salvar PDF'}</span>
+          </button>
+
+          <button
+            className={`btn btn-sm ${modoSimulacao ? 'btn-danger' : 'btn-primary'}`}
             onClick={() => {
               setAbaAtiva('grafo')
               setModoSimulacao((v) => !v)
@@ -946,25 +977,6 @@ export default function App() {
                   )}
                 </div>
               )}
-
-              <div className="mobile-period-jump" aria-label="Ir para período">
-                {grafo.periodos.map((per) => (
-                  <button
-                    key={per.periodo}
-                    type="button"
-                    className="period-jump-btn"
-                    onClick={() =>
-                      periodRefs.current[per.periodo]?.scrollIntoView({
-                        behavior: 'smooth',
-                        inline: 'center',
-                        block: 'nearest',
-                      })
-                    }
-                  >
-                    {per.periodo}º
-                  </button>
-                ))}
-              </div>
 
               <div className="grade-scroll">
                 <div className="grade-canvas" ref={canvasRef}>
@@ -1148,6 +1160,26 @@ export default function App() {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              <div className="mobile-period-jump" aria-label="Ir para período">
+                <span className="jump-label">Períodos</span>
+                {grafo.periodos.map((per) => (
+                  <button
+                    key={per.periodo}
+                    type="button"
+                    className="period-jump-btn"
+                    onClick={() =>
+                      periodRefs.current[per.periodo]?.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      })
+                    }
+                  >
+                    {per.periodo}º
+                  </button>
+                ))}
               </div>
             </section>
 
