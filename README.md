@@ -2,6 +2,8 @@
 
 Visualização interativa em grafo (DAG) das disciplinas, pré-requisitos e co-requisitos da matriz **`COM2023`** (`2023.1`) de **Engenharia de Computação da UFCIMG (CEFET-MG), Campus Divinópolis**.
 
+**Acesse online:** [https://felipe0132.github.io/grafo-curricular/](https://felipe0132.github.io/grafo-curricular/)
+
 O projeto é **100% estático** (React + Vite com os dados pré-calculados em JSON) para abrir instantaneamente em plataformas gratuitas como Render Static Site, GitHub Pages, Vercel ou Netlify — sem precisar de servidor backend ligado.
 
 > **Nota sobre o desenvolvimento:** este é o meu primeiro projeto escrito **100% por IA**, conduzido e direcionado por mim passo a passo. A ideia foi testar na prática como ferramentas de IA funcionam em um projeto real e, ao mesmo tempo, entregar algo rápido e simples para tirar dúvidas comuns sobre pré-requisitos, co-requisitos e travamentos da grade.
@@ -207,6 +209,7 @@ A maior cadeia de pré-requisitos da matriz tem **`7` períodos**. Entre as `78`
 
 ```text
 .
+├── .github/workflows/deploy.yml         # Deploy automático no GitHub Pages
 ├── dataset/
 │   └── materias_COM2023.json            # Dados normalizados extraídos do SIGAA (140 matérias)
 ├── scripts/
@@ -240,12 +243,12 @@ Se você atualizar `dataset/materias_COM2023.json` e quiser recalcular o grafo e
 python3 scripts/gerar_grafo.py
 ```
 
-## Deploy estático (Render Static Site, sem hibernação)
+## Deploy estático (GitHub Pages)
 
-No painel do **Render** → **New +** → **Static Site**, conecte este repositório com:
+A aplicação está publicada no **GitHub Pages** em:
 
-- **Root Directory:** `frontend`
-- **Build Command:** `npm install && npm run build`
-- **Publish Directory:** `dist`
+[https://felipe0132.github.io/grafo-curricular/](https://felipe0132.github.io/grafo-curricular/)
 
-A mesma pasta `frontend/dist` (com `base: './'`) também funciona diretamente no **GitHub Pages**, **Vercel**, **Netlify** ou **Cloudflare Pages**.
+O deploy acontece automaticamente a cada `push` na branch `main` (e também pode ser disparado manualmente em **Actions → Deploy GitHub Pages → Run workflow**) por meio de `.github/workflows/deploy.yml`, que faz o build de `frontend/` e publica `frontend/dist`.
+
+Como `frontend/vite.config.js` usa `base: './'`, a mesma pasta `frontend/dist` também funciona diretamente em **Render Static Site**, **Vercel**, **Netlify** ou **Cloudflare Pages**.
