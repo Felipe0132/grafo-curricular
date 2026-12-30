@@ -1,5 +1,8 @@
 import * as pdfjsLib from 'pdfjs-dist'
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { SALA_REGEX, parseLinhaDisciplina } from './pdfRules.js'
+
+export { SALA_REGEX, parseLinhaDisciplina }
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
 
@@ -10,7 +13,7 @@ const SLOT_LABELS = new Set([
   '--',
 ])
 
-const DIAS_VALIDOS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta']
+const DIAS_VALIDOS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
 
 const STOP_WORDS = new Set([
   'de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o', 'as', 'os',
@@ -40,12 +43,15 @@ function normalizarTexto(str) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/_/g, ' ')
     .replace(/\blab\.?\b/g, 'laboratorio')
     .replace(/\bfuncao\b/g, 'funcoes')
     .replace(/\bautonamos\b/g, 'automatos')
     .replace(/\btecnologia\b/g, 'tecnologias')
     .replace(/\bprog\.?\b/g, 'programacao')
     .replace(/\bcomp\.?\b/g, 'computadores')
+    .replace(/\bpatra\b/g, 'para')
+    .replace(/\bdesenvolvimeto\b/g, 'desenvolvimento')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 }
@@ -112,15 +118,35 @@ function gerarAcronimoComVariantes(nome) {
   return [...variants]
 }
 
-function matchSiglaToPageDisciplinas(siglaRaw, disciplinasDaPagina) {
+export function matchSiglaToPageDisciplinas(siglaRaw, disciplinasDaPagina, cursoConfig = null) {
   if (!disciplinasDaPagina || disciplinasDaPagina.length === 0) return null
 
-  const cleanSigla = siglaRaw
+  const rawLower = String(siglaRaw || '')
     .replace(/^OPT\s*-\s*/i, '')
-    .replace(/\s+/g, '')
+    .replace(/[.\s]+/g, '')
     .toLowerCase()
+  const cleanSigla = rawLower.replace(/^e-/, '').replace(/_/g, '')
   const cleanSiglaNoNum = cleanSigla.replace(/2$/, 'ii').replace(/1$/, 'i')
   const cleanSiglaArabic = cleanSigla.replace(/ii$/, '2').replace(/i$/, '1')
+
+  // 0. Alias explícito de sigla definido pelo curso (ex.: TEP_II, MECFRFA, MINCLUSIVA, ML, HM)
+  const aliasesSigla = cursoConfig?.pdf?.aliasesSigla || {}
+  const alvoAlias = aliasesSigla[rawLower] || aliasesSigla[cleanSigla] || aliasesSigla[rawLower.replace(/^e-/, '')]
+  if (alvoAlias) {
+    const normAlvo = normalizarTexto(alvoAlias)
+    const foundExact = disciplinasDaPagina.find((d) => normalizarTexto(d.nomePdf).includes(normAlvo))
+    if (foundExact) return foundExact
+    let bestAlias = null
+    let bestAliasScore = 0
+    for (const d of disciplinasDaPagina) {
+      const s = similaridadeTokens(normAlvo, d.nomePdf)
+      if (s > bestAliasScore) {
+        bestAliasScore = s
+        bestAlias = d
+      }
+    }
+    if (bestAlias && bestAliasScore >= 0.55) return bestAlias
+  }
 
   // Casos diretos de sigla do aSc TimeTables
   if (cleanSigla === 'lpco2' || cleanSigla === 'lpcoii') {
@@ -195,6 +221,40 @@ function matchSiglaToPageDisciplinas(siglaRaw, disciplinasDaPagina) {
     }
   }
 
+  // 4b. Matching por prefixos de palavras concatenadas (ex.: MECFRFA -> Mec+Fr+Fa, TELAMEC -> Tel+A+Mec)
+  if (cleanSigla.length >= 4) {
+    const podeFormarPorPrefixos = (sig, tokens, ti = 0, si = 0) => {
+      if (si === sig.length) return true
+      if (ti === tokens.length) return false
+      const tok = tokens[ti]
+      // Opção de pular um token curto/opcional
+      if (podeFormarPorPrefixos(sig, tokens, ti + 1, si)) return true
+      const maxLen = Math.min(tok.length, sig.length - si)
+      for (let len = maxLen; len >= 1; len--) {
+        if (tok.startsWith(sig.slice(si, si + len))) {
+          if (podeFormarPorPrefixos(sig, tokens, ti + 1, si + len)) return true
+        }
+      }
+      return false
+    }
+
+    let bestPref = null
+    let bestPrefScore = -1
+    for (const d of disciplinasDaPagina) {
+      const tokens = tokenizar(d.nomePdf).filter((w) => !STOP_WORDS.has(w))
+      if (tokens.length === 0) continue
+      const ok = podeFormarPorPrefixos(cleanSigla, tokens) || podeFormarPorPrefixos(cleanSiglaNoNum, tokens)
+      if (ok) {
+        const s = 40 - Math.abs(tokens.length - 3) - d.nomePdf.length * 0.01
+        if (s > bestPrefScore) {
+          bestPrefScore = s
+          bestPref = d
+        }
+      }
+    }
+    if (bestPref) return bestPref
+  }
+
   // 5. Subsequência das letras iniciais nas palavras
   for (const d of disciplinasDaPagina) {
     const norm = normalizarTexto(d.nomePdf).replace(/\s+/g, '')
@@ -227,22 +287,24 @@ function similaridadeTokens(aStr, bStr) {
   return (2 * inter) / (aTokens.length + bTokens.length)
 }
 
-function matchDisciplinaToCurriculum(discPdf, grafo) {
-  const nodes = grafo.nodes || []
-  const optativas = grafo.optativas || []
+function matchDisciplinaToCurriculum(discPdf, grafo, cursoConfig = null) {
+  const nodes = grafo?.nodes || []
+  const optativas = grafo?.optativas || []
   const byCode = {}
   for (const n of nodes) byCode[n.codigo] = { ...n, natureza: 'obrigatoria' }
   for (const o of optativas) byCode[o.codigo] = { ...o, natureza: 'optativa', periodo: null }
 
   const normPdf = normalizarTexto(discPdf?.nomePdf || '')
   const prefixo = (discPdf?.prefixo || '').toUpperCase()
-  const periodoMatch = prefixo.match(/^EC(\d{2})$/)
+  const perRegex = cursoConfig?.pdf?.prefixoPeriodoRegex || /^EC(\d{2})$/
+  const periodoMatch = prefixo.match(perRegex)
   const periodoHint = periodoMatch ? parseInt(periodoMatch[1], 10) : null
-  const isOptHint = prefixo.includes('OPT')
+  const isOptHint = prefixo.includes('OPT') || prefixo.includes('TE')
 
-  // 1. Alias explícito
-  if (EXPLICIT_ALIASES[normPdf] && byCode[EXPLICIT_ALIASES[normPdf]]) {
-    return byCode[EXPLICIT_ALIASES[normPdf]]
+  // 1. Alias explícito (cursoConfig tem prioridade sobre fallback)
+  const aliasesNome = { ...EXPLICIT_ALIASES, ...(cursoConfig?.pdf?.aliasesNome || {}) }
+  if (aliasesNome[normPdf] && byCode[aliasesNome[normPdf]]) {
+    return byCode[aliasesNome[normPdf]]
   }
 
   // 2. Match exato normalizado (obrigatórias e optativas)
@@ -304,21 +366,6 @@ function extrairGrupo(str) {
   const m = str.match(/(?:Grupo\s*(\d+)|\bG(\d+)\b)/i)
   if (!m) return null
   return `Grupo ${m[1] || m[2]}`
-}
-
-function parseLinhaDisciplina(linhaTexto) {
-  const limpo = linhaTexto.replace(/\s+/g, ' ').trim()
-  if (!limpo) return null
-  if (/^(Disciplinas|Quantidade|Aulas\/semana)/i.test(limpo)) return null
-
-  const match = limpo.match(/^(EC-OPT|EC\d{2}|EM\d{2}|FLEX|[A-Z]{2,6}\d*)\s*-\s*(.+?)(?:\s+(\*?\d+))?$/)
-  if (!match) return null
-
-  return {
-    prefixo: match[1].trim(),
-    nomePdf: match[2].trim(),
-    quantidade: match[3] ? parseInt(match[3].replace('*', ''), 10) : null,
-  }
 }
 
 function buildPageDisciplinas(items, gridRightX, tableTopY) {
@@ -394,6 +441,8 @@ function buildDayRows(items) {
 
   if (ordered.length < 5) return null
 
+  const totalRows = ordered.length // 5 (Seg–Sex) ou 6 (Seg–Sáb, padrão 2027.1)
+
   // Estimar altura uniforme da linha a partir das distâncias entre dias consecutivos
   const diffs = []
   for (let i = 1; i < ordered.length; i++) {
@@ -411,8 +460,8 @@ function buildDayRows(items) {
 
   // Ajustar limite exato do fundo da tabela usando o rodapé "Horário criado:"
   const footerItem = items.find((it) => /Horário criado:/i.test(it.str))
-  const exactBottom = footerItem ? footerItem.yTop - footerItem.h - 2 : firstRowTop + avgH * 5
-  const rowH = Math.max(avgH, (exactBottom - firstRowTop) / 5)
+  const exactBottom = footerItem ? footerItem.yTop - footerItem.h - 2 : firstRowTop + avgH * totalRows
+  const rowH = Math.max(avgH * 0.9, (exactBottom - firstRowTop) / totalRows)
 
   return ordered.map((d, idx) => ({
     dia: d.dia,
@@ -433,6 +482,12 @@ function extractGridCards(items, cols, rows) {
     return it.x >= gridLeftX - 1 && cx <= gridRightX && it.yTop >= gridTopY && it.yTop <= gridBottomY
   })
 
+  // Calcula limiar dinâmico de fonte para suportar tanto PDF 5 dias (~9.8pt) quanto PDF 6 dias com Sábado (~8.2pt)
+  const maxGridH = gridItems.reduce((m, it) => Math.max(m, it.h || 0), 0)
+  const bigThreshold = Math.max(6.2, Math.min(8.6, maxGridH * 0.82))
+  const mergeDyMax = Math.max(12, maxGridH * 1.65)
+  const salaOffsetY = Math.max(8, maxGridH * 1.15)
+
   const cards = []
 
   for (const row of rows) {
@@ -441,8 +496,8 @@ function extractGridCards(items, cols, rows) {
       return cy >= row.yStart - 2 && cy <= row.yEnd + 2
     })
 
-    // Âncoras de sigla têm fonte maior (~9.8pt)
-    const rawBig = rowItems.filter((it) => it.h >= 8.8)
+    // Âncoras de sigla têm fonte maior do que sala/grupo/professor
+    const rawBig = rowItems.filter((it) => it.h >= bigThreshold)
     const usedBig = new Set()
     const mergedBig = []
 
@@ -455,7 +510,7 @@ function extractGridCards(items, cols, rows) {
       usedBig.add(i)
       const parts = [base]
 
-      // Mesclar continuações verticais próximas e horizontalmente alinhadas (ex.: "OPT -" + "TSD", "LPC" + "O2", "TCCI" + "I")
+      // Mesclar continuações verticais próximas e horizontalmente alinhadas (ex.: "OPT -" + "TSD", "LPC" + "O2", "MINCLUSIV" + "A")
       for (let j = i + 1; j < rawBig.length; j++) {
         if (usedBig.has(j)) continue
         const cand = rawBig[j]
@@ -463,7 +518,7 @@ function extractGridCards(items, cols, rows) {
         const baseCx = base.x + base.w / 2
         const candCx = cand.x + cand.w / 2
         const dy = cand.yTop - last.yTop
-        if (dy > 0 && dy <= 14.5 && Math.abs(candCx - baseCx) < 18) {
+        if (dy > 0 && dy <= mergeDyMax && Math.abs(candCx - baseCx) < 18) {
           parts.push(cand)
           usedBig.add(j)
         }
@@ -496,7 +551,7 @@ function extractGridCards(items, cols, rows) {
     }
 
     // Itens menores (sala, grupo, professor)
-    const smallItems = rowItems.filter((it) => it.h < 8.8)
+    const smallItems = rowItems.filter((it) => it.h < bigThreshold)
 
     // Para cada âncora, encontrar sua faixa horizontal aproximada e limites verticais entre âncoras empilhadas
     const cardObjs = mergedBig.map((anchor) => {
@@ -583,7 +638,7 @@ function extractGridCards(items, cols, rows) {
       target.allXMax = Math.max(target.allXMax, sm.x + sm.w)
 
       const isGrupo = /^(?:Grupo\s*\d+|G\d+)$/i.test(sm.str)
-      const isSala = /^\d{3}[A-Z]?$/.test(sm.str) && smCx <= target.anchor.cx + 4 && sm.yTop <= target.anchor.topY + 8
+      const isSala = SALA_REGEX.test(sm.str) && smCx <= target.anchor.cx + 8 && sm.yTop <= target.anchor.topY + salaOffsetY
 
       if (isGrupo) {
         target.grupo = extrairGrupo(sm.str)
@@ -626,7 +681,7 @@ function extractGridCards(items, cols, rows) {
   return cards
 }
 
-export async function parseHorarioPdf(arrayBuffer, grafo) {
+export async function parseHorarioPdf(arrayBuffer, grafo, cursoConfig = null) {
   const data = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer)
   const doc = await pdfjsLib.getDocument({ data }).promise
 
@@ -635,7 +690,10 @@ export async function parseHorarioPdf(arrayBuffer, grafo) {
   const avisos = []
   const ofertasMap = new Map()
   const periodosSet = new Set()
+  let paginasIgnoradasOutrosCursos = 0
   let criadoEm = null
+
+  const matchTituloCurso = cursoConfig?.pdf?.matchTitulo || null
 
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p)
@@ -667,6 +725,16 @@ export async function parseHorarioPdf(arrayBuffer, grafo) {
       }
     }
 
+    // Filtra automaticamente páginas de outros cursos quando o PDF contém todo o campus (ex.: 2027.1)
+    let infoTitulo = null
+    if (matchTituloCurso) {
+      infoTitulo = matchTituloCurso(titulo)
+      if (!infoTitulo.pertence) {
+        paginasIgnoradasOutrosCursos++
+        continue
+      }
+    }
+
     const pageKey = `${titulo}::${items.filter((it) => it.x > 45 && it.x < 605 && it.yTop > 120 && it.yTop < 570).map((it) => it.str).sort().join('|')}`
     if (paginasVistas.has(pageKey)) {
       avisos.push(`Página ${p} ("${titulo}") ignorada por ser duplicata de uma página anterior.`)
@@ -684,13 +752,26 @@ export async function parseHorarioPdf(arrayBuffer, grafo) {
 
     const origemMatch = titulo.match(/Horário:\s*(.+)$/i)
     const origemRaw = origemMatch ? origemMatch[1].trim() : `Pág ${p}`
-    const ecMatch = origemRaw.match(/Eng\.\s*Computação\s*(\d+)/i)
-    const origem = ecMatch ? `EC${String(ecMatch[1]).padStart(2, '0')}` : origemRaw
-    if (ecMatch) periodosSet.add(parseInt(ecMatch[1], 10))
+    let origem = infoTitulo?.origem || origemRaw
+    let paginaPeriodo = infoTitulo?.periodo ?? null
+    if (!infoTitulo) {
+      const ecMatch = origemRaw.match(/Eng\.\s*Computação\s*(\d+)/i)
+      if (ecMatch) {
+        paginaPeriodo = parseInt(ecMatch[1], 10)
+        origem = `EC${String(paginaPeriodo).padStart(2, '0')}`
+      }
+    }
 
     const gridRightX = cols[cols.length - 1].end
     const disciplinasDaPagina = buildPageDisciplinas(items, gridRightX, rows[0].yStart - 6)
     const cards = extractGridCards(items, cols, rows)
+
+    // Ignora silenciosamente páginas vazias (ex.: períodos pares em semestre ímpar)
+    if (cards.length === 0) {
+      continue
+    }
+
+    if (paginaPeriodo !== null) periodosSet.add(paginaPeriodo)
 
     paginasProcessadas.push({
       pagina: p,
@@ -701,25 +782,26 @@ export async function parseHorarioPdf(arrayBuffer, grafo) {
     })
 
     for (const card of cards) {
-      const discPdf = matchSiglaToPageDisciplinas(card.sigla, disciplinasDaPagina)
-      const discMatriz = discPdf ? matchDisciplinaToCurriculum(discPdf, grafo) : null
+      const discPdf = matchSiglaToPageDisciplinas(card.sigla, disciplinasDaPagina, cursoConfig)
+      const discMatriz = discPdf ? matchDisciplinaToCurriculum(discPdf, grafo, cursoConfig) : null
 
       const codigo = discMatriz
         ? discMatriz.codigo
         : `PDF:${origem}:${card.sigla.replace(/\s+/g, '')}`
 
       if (!discMatriz) {
-        avisos.push(`Sigla "${card.sigla}" (${origem}) não vinculada automaticamente à matriz COM2023.`)
+        avisos.push(`Sigla "${card.sigla}" (${origem}) não vinculada automaticamente à matriz ${cursoConfig?.sigla || 'COM2023'}.`)
       }
 
       if (!ofertasMap.has(codigo)) {
+        const ehOpt = Boolean(infoTitulo?.ehOptativa) || /OPT|TE\b/i.test(origem)
         ofertasMap.set(codigo, {
           codigo,
           sigla: card.sigla.replace(/^OPT\s*-\s*/i, '').trim(),
           nome: discMatriz?.nome || discPdf?.nomePdf || card.sigla,
           nomePdf: discPdf?.nomePdf || card.sigla,
-          natureza: discMatriz?.natureza || (origem.includes('OPT') ? 'optativa' : 'obrigatoria'),
-          periodo: discMatriz?.periodo ?? (ecMatch ? parseInt(ecMatch[1], 10) : null),
+          natureza: discMatriz?.natureza || (ehOpt ? 'optativa' : 'obrigatoria'),
+          periodo: discMatriz?.periodo ?? paginaPeriodo,
           carga_horaria: discMatriz?.carga_horaria ?? (discPdf?.quantidade ? discPdf.quantidade * 15 : null),
           quantidadeAulas: discPdf?.quantidade ?? null,
           vinculadaMatriz: Boolean(discMatriz),
@@ -732,16 +814,17 @@ export async function parseHorarioPdf(arrayBuffer, grafo) {
       oferta.origens.add(origem)
 
       const grupoLabel = card.grupo || 'Única'
-      const turmaKey = origem === 'FLEX' ? `FLEX · ${grupoLabel}` : `${origem} · ${grupoLabel}`
+      const isFlex = Boolean(infoTitulo?.ehFlex) || origem === 'FLEX'
+      const turmaKey = isFlex ? `FLEX · ${grupoLabel}` : `${origem} · ${grupoLabel}`
       const turmaId = `${origem}:${grupoLabel}`
 
       if (!oferta.turmasMap.has(turmaId)) {
         oferta.turmasMap.set(turmaId, {
           id: turmaId,
-          label: oferta.origens.size > 1 || origem === 'FLEX' ? turmaKey : grupoLabel,
+          label: oferta.origens.size > 1 || isFlex ? turmaKey : grupoLabel,
           grupo: grupoLabel,
           origem,
-          isFlex: origem === 'FLEX',
+          isFlex,
           encontros: [],
         })
       }
@@ -806,10 +889,35 @@ export async function parseHorarioPdf(arrayBuffer, grafo) {
 
   const periodosNoPdf = [...periodosSet].sort((a, b) => a - b)
 
+  let temSabado = false
+  let temNoite = false
+  for (const o of ofertas) {
+    for (const t of o.turmas || []) {
+      for (const e of t.encontros || []) {
+        if (e.dia === 'Sábado') temSabado = true
+        if ((e.slots || []).some((s) => s.endsWith('N'))) temNoite = true
+      }
+    }
+  }
+
+  let paridadeDetectada = null
+  if (periodosNoPdf.length > 0) {
+    const impares = periodosNoPdf.filter((p) => p % 2 === 1).length
+    const pares = periodosNoPdf.length - impares
+    if (impares > 0 && pares === 0) paridadeDetectada = 'impar'
+    else if (pares > 0 && impares === 0) paridadeDetectada = 'par'
+  }
+
+  const nomeCurso = cursoConfig?.nomeCurto || 'Eng. Computação'
+
   return {
-    titulo: periodosNoPdf.length > 0 ? `Eng. Computação · ${periodosNoPdf.map((p) => `${p}º`).join(', ')}` : 'Horários importados',
+    titulo: periodosNoPdf.length > 0 ? `${nomeCurso} · ${periodosNoPdf.map((p) => `${p}º`).join(', ')}` : 'Horários importados',
     criadoEm,
     periodosNoPdf,
+    temSabado,
+    temNoite,
+    paridadeDetectada,
+    paginasIgnoradasOutrosCursos,
     ofertas,
     paginasProcessadas,
     avisos: [...new Set(avisos)],

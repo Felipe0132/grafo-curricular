@@ -9,6 +9,7 @@ const DIA_COMPLETO = {
   Quarta: 'Quarta-feira',
   Quinta: 'Quinta-feira',
   Sexta: 'Sexta-feira',
+  Sábado: 'Sábado',
 }
 
 function unirSlotsConsecutivos(slots) {
@@ -43,9 +44,13 @@ export function gerarPromptAgenda({
   ofertasByCodigo,
   analise,
   nomeArquivo,
+  curso = null,
+  dias = DIAS,
 }) {
+  const nomeCurso = curso?.nome || 'Engenharia de Computação'
+  const sigla = curso?.sigla || 'COM2023'
   const codigos = Object.keys(selecionadas || {}).filter((c) => ofertasByCodigo[c])
-  const eventosPorDia = Object.fromEntries(DIAS.map((d) => [d, []]))
+  const eventosPorDia = Object.fromEntries(dias.map((d) => [d, []]))
 
   for (const codigo of codigos) {
     const oferta = ofertasByCodigo[codigo]
@@ -95,12 +100,12 @@ export function gerarPromptAgenda({
     '- Descrição: inclua código da disciplina, sigla e nome do professor.',
     '- Lembrete: 15 minutos antes de cada aula.',
     '',
-    `Resumo da grade: Engenharia de Computação (COM2023) · ${periodoAtual}º período (${regular ? 'Regular' : 'Irregular'}) · ${analise?.totalDisciplinas ?? codigos.length} disciplina(s) · ${analise?.totalHorasSemestre ?? 0}h semestrais${nomeArquivo ? ` · Fonte: ${nomeArquivo}` : ''}.`,
+    `Resumo da grade: ${nomeCurso} (${sigla}) · ${periodoAtual}º período (${regular ? 'Regular' : 'Irregular'}) · ${analise?.totalDisciplinas ?? codigos.length} disciplina(s) · ${analise?.totalHorasSemestre ?? 0}h semestrais${nomeArquivo ? ` · Fonte: ${nomeArquivo}` : ''}.`,
     '',
     'Horários por dia da semana:',
   ]
 
-  for (const dia of DIAS) {
+  for (const dia of dias) {
     const lista = eventosPorDia[dia].sort((a, b) => a.sortIdx - b.sortIdx)
     linhas.push('')
     linhas.push(`### ${DIA_COMPLETO[dia] || dia}`)

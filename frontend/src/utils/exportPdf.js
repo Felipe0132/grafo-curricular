@@ -121,7 +121,10 @@ function roundedOrthogonal(rawPoints, maxR = 9) {
   return d
 }
 
-function buildSharedChrome(grafo, subtitulo) {
+function buildSharedChrome(grafo, subtitulo, curso = null) {
+  const nomeCurso = curso?.nomeCurto || curso?.nome || 'Eng. de Computação'
+  const nomeCursoLongo = curso?.nome || 'Engenharia de Computação'
+  const sigla = curso?.sigla || grafo?.metadados?.codigo_matriz || 'COM2023'
   const padX = 28
   const markerDefs = [
     ['gap1', COLORS.gap1],
@@ -159,20 +162,20 @@ function buildSharedChrome(grafo, subtitulo) {
     padX,
     markerDefs,
     header: `
-      <text x="${padX}" y="30" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="${COLORS.ink}">Fluxograma de Ligações — Eng. de Computação (COM2023 · ${esc(subtitulo)})</text>
+      <text x="${padX}" y="30" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="${COLORS.ink}">Fluxograma de Ligações — ${esc(nomeCurso)} (${esc(sigla)} · ${esc(subtitulo)})</text>
       ${legend}
       <line x1="${padX}" y1="${HEADER_H}" x2="${SVG_W - padX}" y2="${HEADER_H}" stroke="${COLORS.hairline}" stroke-width="1" />
     `,
     footer: `
       <line x1="${padX}" y1="${FOOTER_TOP}" x2="${SVG_W - padX}" y2="${FOOTER_TOP}" stroke="${COLORS.hairline}" stroke-width="1" />
-      <text x="${padX}" y="${SVG_H - 12}" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" fill="${COLORS.muted}">UFCIMG Divinópolis · Engenharia de Computação · COM2023 · ${grafo.resumo?.total_obrigatorias ?? 62} obrigatórias · ${grafo.edges.length} ligações</text>
+      <text x="${padX}" y="${SVG_H - 12}" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" fill="${COLORS.muted}">UFCIMG Divinópolis · ${esc(nomeCursoLongo)} · ${esc(sigla)} · ${grafo.resumo?.total_obrigatorias ?? grafo.nodes?.length ?? 0} obrigatórias · ${grafo.edges.length} ligações</text>
       <text x="${SVG_W - padX}" y="${SVG_H - 12}" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" fill="${COLORS.muted}">Felipe Silva (@Felipe0132) · felipe0132.github.io/grafo-curricular</text>
     `,
   }
 }
 
-function buildSvgHorizontal({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
-  const { markerDefs, header, footer } = buildSharedChrome(grafo, 'Horizontal')
+function buildSvgHorizontal({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, curso }) {
+  const { markerDefs, header, footer } = buildSharedChrome(grafo, 'Horizontal', curso)
   const padX = 28
   const gridLeft = 68
   const gridRight = SVG_W - padX
@@ -415,8 +418,8 @@ function buildSvgHorizontal({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto 
   `.trim()
 }
 
-function buildSvgVertical({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto }) {
-  const { markerDefs, header, footer } = buildSharedChrome(grafo, 'Vertical')
+function buildSvgVertical({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, curso }) {
+  const { markerDefs, header, footer } = buildSharedChrome(grafo, 'Vertical', curso)
   const padX = 28
   const colGap = 44
   const numCols = 10
@@ -659,11 +662,12 @@ export async function exportarGrafoPDF({
   abreviarNome,
   codigoCurto,
   orientacao = 'horizontal',
+  curso = null,
 }) {
   const isVertical = orientacao === 'vertical'
   const svgStr = isVertical
-    ? buildSvgVertical({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto })
-    : buildSvgHorizontal({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto })
+    ? buildSvgVertical({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, curso })
+    : buildSvgHorizontal({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, curso })
 
   const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' })
   const url = URL.createObjectURL(blob)
@@ -690,7 +694,8 @@ export async function exportarGrafoPDF({
     const pngDataUrl = canvas.toDataURL('image/png')
     const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
     pdf.addImage(pngDataUrl, 'PNG', 0, 0, 297, 210, undefined, 'FAST')
-    pdf.save(isVertical ? 'fluxograma-vertical-COM2023.pdf' : 'fluxograma-horizontal-COM2023.pdf')
+    const sigla = curso?.sigla || grafo?.metadados?.codigo_matriz || 'COM2023'
+    pdf.save(isVertical ? `fluxograma-vertical-${sigla}.pdf` : `fluxograma-horizontal-${sigla}.pdf`)
   } finally {
     URL.revokeObjectURL(url)
   }

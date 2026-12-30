@@ -1,5 +1,6 @@
-export function codigoCurto(codigo) {
-  return (codigo || '').replace(/^G05/, '').split('.')[0]
+export function codigoCurto(codigo, curso = null) {
+  const rx = curso?.codigoPrefixRegex || /^G\d{2}/
+  return (codigo || '').replace(rx, '').split('.')[0]
 }
 
 const NOME_MAP = {

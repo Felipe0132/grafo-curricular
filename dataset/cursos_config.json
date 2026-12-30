@@ -1,0 +1,46 @@
+{
+  "cursos": [
+    {
+      "id": "computacao",
+      "codigo_matriz": "COM2023",
+      "nome": "Engenharia de Computação",
+      "nome_curto": "Eng. Computação",
+      "input": "dataset/materias_COM2023.json",
+      "output": "frontend/src/data/grafo_COM2023.json",
+      "total_periodos": 10,
+      "turno_padrao": "diurno",
+      "ch_optativa_minima": 240,
+      "ch_obrigatoria_padrao": 3105,
+      "ch_max_semestre_padrao": 360,
+      "oferta_par_impar": true
+    },
+    {
+      "id": "mecatronica",
+      "codigo_matriz": "MCT2023",
+      "nome": "Engenharia Mecatrônica",
+      "nome_curto": "Eng. Mecatrônica",
+      "input": "dataset/materias_MCT2023.json",
+      "output": "frontend/src/data/grafo_MCT2023.json",
+      "total_periodos": 10,
+      "turno_padrao": "diurno",
+      "ch_optativa_minima": 240,
+      "ch_obrigatoria_padrao": 3465,
+      "ch_max_semestre_padrao": 360,
+      "oferta_par_impar": true
+    },
+    {
+      "id": "moda",
+      "codigo_matriz": "DM2023",
+      "nome": "Design de Moda",
+      "nome_curto": "Design de Moda",
+      "input": "dataset/materias_DM2023.json",
+      "output": "frontend/src/data/grafo_DM2023.json",
+      "total_periodos": 8,
+      "turno_padrao": "noturno",
+      "ch_optativa_minima": 180,
+      "ch_obrigatoria_padrao": 2265,
+      "ch_max_semestre_padrao": 300,
+      "oferta_par_impar": true
+    }
+  ]
+}

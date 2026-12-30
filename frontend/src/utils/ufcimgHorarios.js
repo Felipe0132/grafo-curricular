@@ -116,12 +116,50 @@ export function formatarDataModificacao(isoStr) {
   })
 }
 
-export async function buscarUltimoHorarioUfcimg() {
-  let info = { ...FALLBACK_INFO }
+export async function buscarUltimoHorarioUfcimg(curso = null) {
+  const cfg = curso?.horariosOficiais
+  if (cfg && !cfg.manifestUrl && !cfg.wpApiUrl) {
+    if (cfg.localPdfUrl) {
+      return {
+        origemSecao: 'proximo',
+        selecionado: {
+          titulo: cfg.fallbackTitulo || 'Horário Geral 2027.1',
+          url: cfg.localPdfUrl,
+        },
+        proximo: {
+          titulo: cfg.fallbackTitulo || 'Horário Geral 2027.1',
+          url: cfg.localPdfUrl,
+        },
+        atual: null,
+        ultimaModificacao: cfg.fallbackModificacao || null,
+        paginaUrl: cfg.paginaUrl,
+        localPdfUrl: cfg.localPdfUrl,
+        isLocalOnly: true,
+        aoVivo: false,
+      }
+    }
+    return {
+      origemSecao: null,
+      selecionado: null,
+      proximo: null,
+      atual: null,
+      ultimaModificacao: null,
+      paginaUrl: cfg.paginaUrl,
+      localPdfUrl: null,
+      aoVivo: false,
+    }
+  }
+
+  let info = {
+    ...FALLBACK_INFO,
+    ...(cfg?.paginaUrl ? { paginaUrl: cfg.paginaUrl } : {}),
+    ...(cfg?.localPdfUrl !== undefined ? { localPdfUrl: cfg.localPdfUrl } : {}),
+  }
 
   // 1. Manifesto local (garante funcionamento instantâneo mesmo sem CORS)
   try {
-    const localResp = await fetch('./ultimo-horario-ufcimg.json', { cache: 'no-store' })
+    const manifestUrl = cfg?.manifestUrl || './ultimo-horario-ufcimg.json'
+    const localResp = await fetch(manifestUrl, { cache: 'no-store' })
     if (localResp.ok) {
       const localJson = await localResp.json()
       if (localJson?.selecionado?.url) {
@@ -133,11 +171,12 @@ export async function buscarUltimoHorarioUfcimg() {
   }
 
   // 2. Tentativa ao vivo via WordPress REST API (timeout curto)
-  if (typeof AbortController !== 'undefined') {
+  const wpApiUrl = cfg?.wpApiUrl || UFCIMG_WP_API
+  if (wpApiUrl && typeof AbortController !== 'undefined') {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 4000)
     try {
-      const resp = await fetch(UFCIMG_WP_API, { signal: controller.signal })
+      const resp = await fetch(wpApiUrl, { signal: controller.signal })
       if (resp.ok) {
         const post = await resp.json()
         const rendered = post?.content?.rendered || ''
