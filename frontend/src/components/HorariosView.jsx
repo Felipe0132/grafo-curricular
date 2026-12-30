@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { parseHorarioPdf } from '../utils/parseHorarioPdf.js'
 import {
-  DIAS,
+  DIAS_COM_SABADO,
+  DIAS_SEMANA,
   TIME_SLOTS,
   analisarConflitos,
   avaliarCandidataNoHorario,
@@ -16,7 +17,8 @@ import {
 } from '../utils/horariosEngine.js'
 import { exportarHorarioPDF } from '../utils/exportHorarioPdf.js'
 import { gerarPromptAgenda } from '../utils/promptAgenda.js'
-import { abreviarNome, codigoCurto } from '../utils/formatters.js'
+import { abreviarNome, codigoCurto as codigoCurtoBase } from '../utils/formatters.js'
+import GradeIdealModal from './GradeIdealModal.jsx'
 import {
   UFCIMG_HORARIOS_PAGE,
   buscarUltimoHorarioUfcimg,
@@ -45,8 +47,15 @@ function agruparBlocosDoDia(encontrosLista) {
   return slotsByKey
 }
 
-export default function HorariosView({ grafo }) {
+export default function HorariosView({
+  curso = null,
+  grafo,
+  progresso = null,
+  onAbrirProgresso = null,
+  onGradeAtualChange = null,
+}) {
   const fileInputRef = useRef(null)
+  const codigoCurto = useCallback((c) => codigoCurtoBase(c, curso), [curso])
 
   const [pdfData, setPdfData] = useState(null)
   const [nomeArquivo, setNomeArquivo] = useState('')
@@ -54,10 +63,15 @@ export default function HorariosView({ grafo }) {
   const [erroPdf, setErroPdf] = useState(null)
   const [arrastando, setArrastando] = useState(false)
 
-  const [periodoAtual, setPeriodoAtual] = useState(2)
-  const [regular, setRegular] = useState(true)
-  const [pendentesAnteriores, setPendentesAnteriores] = useState([])
+  const [periodoLocal, setPeriodoLocal] = useState(2)
+  const [regularLocal, setRegularLocal] = useState(true)
+  const [pendentesLocal, setPendentesLocal] = useState([])
   const [painelIrregularAberto, setPainelIrregularAberto] = useState(false)
+  const [modalIdealAberto, setModalIdealAberto] = useState(false)
+
+  const periodoAtual = progresso ? progresso.periodoAtual : periodoLocal
+  const regular = progresso ? progresso.modoRegular : regularLocal
+  const pendentesAnteriores = progresso ? progresso.pendentesObrigatorias : pendentesLocal
 
   const [selecionadas, setSelecionadas] = useState({})
   const [gruposPendentes, setGruposPendentes] = useState([])
@@ -69,7 +83,7 @@ export default function HorariosView({ grafo }) {
     dependencia: true,
     periodo_atual: true,
   })
-  const [mostrarNoite, setMostrarNoite] = useState(false)
+  const [mostrarNoite, setMostrarNoite] = useState(curso?.turnoPadrao === 'noturno')
 
   const [busca, setBusca] = useState('')
   const [filtroLista, setFiltroLista] = useState('todas') // 'todas' | 'livres' | 'selecionadas' | 'conflitos' | 'travadas'
@@ -77,7 +91,9 @@ export default function HorariosView({ grafo }) {
   const [mostrarBloqueadas, setMostrarBloqueadas] = useState(false)
   const [painelListaAberto, setPainelListaAberto] = useState(true)
   const [menuFiltrosAberto, setMenuFiltrosAberto] = useState(false)
+  const [menuExportAberto, setMenuExportAberto] = useState(false)
   const filtrosRef = useRef(null)
+  const exportRef = useRef(null)
 
   const [tooltip, setTooltip] = useState(null)
   const [exportando, setExportando] = useState(false)
@@ -86,9 +102,22 @@ export default function HorariosView({ grafo }) {
   const [oficialInfo, setOficialInfo] = useState(null)
   const [buscandoOficial, setBuscandoOficial] = useState(true)
 
+  const periodosLista = useMemo(() => {
+    if (grafo?.periodos?.length) {
+      return grafo.periodos.map((p) => p.periodo).sort((a, b) => a - b)
+    }
+    const maxP = curso?.totalPeriodos || 10
+    return Array.from({ length: maxP }, (_, i) => i + 1)
+  }, [grafo, curso])
+
+  const diasVisiveis = useMemo(
+    () => (pdfData?.temSabado ? DIAS_COM_SABADO : DIAS_SEMANA),
+    [pdfData?.temSabado],
+  )
+
   useEffect(() => {
     let ativo = true
-    buscarUltimoHorarioUfcimg()
+    buscarUltimoHorarioUfcimg(curso)
       .then((info) => {
         if (ativo) setOficialInfo(info)
       })
@@ -98,17 +127,23 @@ export default function HorariosView({ grafo }) {
     return () => {
       ativo = false
     }
-  }, [])
+  }, [curso?.id])
 
   useEffect(() => {
-    if (!menuFiltrosAberto) return
+    if (!menuFiltrosAberto && !menuExportAberto) return
     const onOutside = (e) => {
-      if (filtrosRef.current && !filtrosRef.current.contains(e.target)) {
+      if (menuFiltrosAberto && filtrosRef.current && !filtrosRef.current.contains(e.target)) {
         setMenuFiltrosAberto(false)
+      }
+      if (menuExportAberto && exportRef.current && !exportRef.current.contains(e.target)) {
+        setMenuExportAberto(false)
       }
     }
     const onKey = (e) => {
-      if (e.key === 'Escape') setMenuFiltrosAberto(false)
+      if (e.key === 'Escape') {
+        setMenuFiltrosAberto(false)
+        setMenuExportAberto(false)
+      }
     }
     document.addEventListener('mousedown', onOutside)
     window.addEventListener('keydown', onKey)
@@ -116,7 +151,7 @@ export default function HorariosView({ grafo }) {
       document.removeEventListener('mousedown', onOutside)
       window.removeEventListener('keydown', onKey)
     }
-  }, [menuFiltrosAberto])
+  }, [menuFiltrosAberto, menuExportAberto])
 
   const ofertasByCodigo = useMemo(
     () => getOfertasByCodigo(pdfData?.ofertas || []),
@@ -131,8 +166,48 @@ export default function HorariosView({ grafo }) {
       periodoAtual,
       regular,
       pendentesAnteriores,
+      aprovadasCustomSet: progresso?.aprovadasSet || null,
+      optConcluidasSet: progresso?.optConcluidasSet || null,
     })
-  }, [grafo, pdfData, periodoAtual, regular, pendentesAnteriores])
+  }, [grafo, pdfData, periodoAtual, regular, pendentesAnteriores, progresso?.aprovadasSet, progresso?.optConcluidasSet])
+
+  // Remove automaticamente da grade qualquer disciplina que deixou de ser elegível após editar Meu Progresso
+  useEffect(() => {
+    if (!elegibilidade) return
+    setSelecionadas((prev) => {
+      let changed = false
+      const next = {}
+      for (const [cod, tid] of Object.entries(prev)) {
+        if (elegibilidade.itemsPorCodigo[cod]?.elegivel) {
+          next[cod] = tid
+        } else {
+          changed = true
+        }
+      }
+      return changed ? next : prev
+    })
+    setGruposPendentes((prev) => {
+      const next = prev.filter((cod) => elegibilidade.itemsPorCodigo[cod]?.elegivel)
+      return next.length === prev.length ? prev : next
+    })
+  }, [elegibilidade])
+
+  // Notifica App.jsx sobre a grade montada no semestre para integrar com Previsão de Formatura
+  useEffect(() => {
+    if (!onGradeAtualChange) return
+    const cods = Object.keys(selecionadas || {}).filter((c) => ofertasByCodigo[c])
+    const obrigatoriasCodigos = []
+    let horasOptativas = 0
+    for (const c of cods) {
+      const of = ofertasByCodigo[c]
+      if (of.natureza === 'optativa') {
+        horasOptativas += of.carga_horaria || 60
+      } else {
+        obrigatoriasCodigos.push(c)
+      }
+    }
+    onGradeAtualChange({ obrigatoriasCodigos, horasOptativas })
+  }, [selecionadas, ofertasByCodigo, onGradeAtualChange])
 
   // Matérias obrigatórias de períodos anteriores (para o usuário marcar o que perdeu quando está irregular)
   const materiasAnterioresPorPeriodo = useMemo(() => {
@@ -152,13 +227,15 @@ export default function HorariosView({ grafo }) {
   }, [grafo, periodoAtual])
 
   // Aplicar seleção inicial quando troca o PDF ou o período
-  const aplicarSelecaoPadrao = useCallback((dadosPdf, periodo, isRegular, pendentes) => {
+  const aplicarSelecaoPadrao = useCallback((dadosPdf, periodo, isRegular, pendentes, aprovCustom = null, optCustom = null) => {
     const elig = calcularElegibilidade({
       grafo,
       ofertas: dadosPdf.ofertas,
       periodoAtual: periodo,
       regular: isRegular,
       pendentesAnteriores: pendentes,
+      aprovadasCustomSet: aprovCustom,
+      optConcluidasSet: optCustom,
     })
     const prep = prepararSelecaoInicial(elig.elegiveisPeriodoAtual)
     setSelecionadas(prep.selecionadas)
@@ -171,26 +248,61 @@ export default function HorariosView({ grafo }) {
     setCarregando(true)
     setErroPdf(null)
     try {
-      const parsed = await parseHorarioPdf(arrayBuffer, grafo)
+      const parsed = await parseHorarioPdf(arrayBuffer, grafo, curso)
       if (!parsed.ofertas || parsed.ofertas.length === 0) {
-        setErroPdf('Nenhuma disciplina encontrada nesse PDF. Verifique se ele segue o padrão aSc TimeTables.')
+        setErroPdf(`Nenhuma disciplina de ${curso?.nomeCurto || 'Eng. Computação'} encontrada nesse PDF. Verifique se ele segue o padrão aSc TimeTables.`)
         return
       }
-      const periodoSugerido = parsed.periodosNoPdf.length > 0 ? parsed.periodosNoPdf[0] : 2
+      // Preserva o período configurado em Meu Progresso (não sobrescreve com o primeiro período do PDF!)
+      const periodoEfetivo = progresso
+        ? progresso.periodoAtual
+        : (parsed.periodosNoPdf.length > 0 ? parsed.periodosNoPdf[0] : periodoAtual)
+
       setPdfData(parsed)
       setNomeArquivo(fileName)
-      setPeriodoAtual(periodoSugerido)
-      setRegular(true)
-      setPendentesAnteriores([])
+      if (parsed.temNoite && curso?.turnoPadrao === 'noturno') {
+        setMostrarNoite(true)
+      }
+      if (!progresso) {
+        setPeriodoLocal(periodoEfetivo)
+        setRegularLocal(true)
+        setPendentesLocal([])
+      }
       setPainelIrregularAberto(false)
-      aplicarSelecaoPadrao(parsed, periodoSugerido, true, [])
+      aplicarSelecaoPadrao(
+        parsed,
+        periodoEfetivo,
+        progresso ? progresso.modoRegular : true,
+        progresso ? progresso.pendentesObrigatorias : [],
+        progresso ? progresso.aprovadasSet : null,
+        progresso ? progresso.optConcluidasSet : null,
+      )
+      if (parsed.periodosNoPdf.length > 0 && !parsed.periodosNoPdf.includes(periodoEfetivo)) {
+        mostrarAviso(`Seu período (${periodoEfetivo}º) não está neste PDF (contém: ${parsed.periodosNoPdf.map((p) => `${p}º`).join(', ')}). Exibindo matérias elegíveis.`)
+      }
     } catch (err) {
       console.error('Erro ao ler PDF de horários:', err)
       setErroPdf('Não foi possível ler o arquivo PDF. Tente exportar novamente ou usar outro arquivo.')
     } finally {
       setCarregando(false)
     }
-  }, [grafo, aplicarSelecaoPadrao])
+  }, [grafo, curso, periodoAtual, progresso, aplicarSelecaoPadrao])
+
+  const handleCarregarAlt2027 = useCallback(async () => {
+    const altUrl = curso?.horariosOficiais?.altLocalPdfUrl
+    if (!altUrl) return
+    setCarregando(true)
+    setErroPdf(null)
+    try {
+      const resp = await fetch(altUrl)
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+      await processarArrayBuffer(await resp.arrayBuffer(), 'horarios-geral-2027_1.pdf')
+    } catch (err) {
+      console.error('Erro ao carregar PDF geral 2027.1:', err)
+      setErroPdf('Não foi possível carregar o Horário Geral 2027.1.')
+      setCarregando(false)
+    }
+  }, [curso, processarArrayBuffer])
 
   const handleFileSelected = useCallback((file) => {
     if (!file) return
@@ -215,9 +327,13 @@ export default function HorariosView({ grafo }) {
   }, [oficialInfo, processarArrayBuffer])
 
   const handleMudarPeriodo = (novoPeriodo) => {
-    setPeriodoAtual(novoPeriodo)
-    setPendentesAnteriores([])
-    setRegular(true)
+    if (progresso) {
+      progresso.setPeriodoAtual(novoPeriodo)
+    } else {
+      setPeriodoLocal(novoPeriodo)
+      setPendentesLocal([])
+      setRegularLocal(true)
+    }
     setPainelIrregularAberto(false)
     if (pdfData) {
       aplicarSelecaoPadrao(pdfData, novoPeriodo, true, [])
@@ -225,9 +341,13 @@ export default function HorariosView({ grafo }) {
   }
 
   const handleMudarRegularidade = (isReg) => {
-    setRegular(isReg)
+    if (progresso) {
+      progresso.setModoRegular(isReg)
+    } else {
+      setRegularLocal(isReg)
+      if (isReg) setPendentesLocal([])
+    }
     if (isReg) {
-      setPendentesAnteriores([])
       setPainelIrregularAberto(false)
       if (pdfData) aplicarSelecaoPadrao(pdfData, periodoAtual, true, [])
     } else {
@@ -236,30 +356,35 @@ export default function HorariosView({ grafo }) {
   }
 
   const togglePendente = (codigo) => {
-    setPendentesAnteriores((prev) => {
-      const next = prev.includes(codigo) ? prev.filter((c) => c !== codigo) : [...prev, codigo]
-      // Remover da seleção atual qualquer matéria que venha a ficar bloqueada
-      if (pdfData) {
-        const eligNext = calcularElegibilidade({
-          grafo,
-          ofertas: pdfData.ofertas,
-          periodoAtual,
-          regular: false,
-          pendentesAnteriores: next,
-        })
-        setSelecionadas((selPrev) => {
-          const limpo = {}
-          for (const [c, tId] of Object.entries(selPrev)) {
-            if (eligNext.itemsPorCodigo[c]?.elegivel) {
-              limpo[c] = tId
-            }
+    const next = pendentesAnteriores.includes(codigo)
+      ? pendentesAnteriores.filter((c) => c !== codigo)
+      : [...pendentesAnteriores, codigo]
+
+    if (progresso) {
+      progresso.togglePendente(codigo)
+    } else {
+      setPendentesLocal(next)
+    }
+
+    if (pdfData) {
+      const eligNext = calcularElegibilidade({
+        grafo,
+        ofertas: pdfData.ofertas,
+        periodoAtual,
+        regular: false,
+        pendentesAnteriores: next,
+      })
+      setSelecionadas((selPrev) => {
+        const limpo = {}
+        for (const [c, tId] of Object.entries(selPrev)) {
+          if (eligNext.itemsPorCodigo[c]?.elegivel) {
+            limpo[c] = tId
           }
-          return limpo
-        })
-        setGruposPendentes((gpPrev) => gpPrev.filter((c) => eligNext.itemsPorCodigo[c]?.elegivel))
-      }
-      return next
-    })
+        }
+        return limpo
+      })
+      setGruposPendentes((gpPrev) => gpPrev.filter((c) => eligNext.itemsPorCodigo[c]?.elegivel))
+    }
   }
 
   const analise = useMemo(() => {
@@ -635,8 +760,9 @@ export default function HorariosView({ grafo }) {
         gruposPendentesPorCelula,
         overlayPorCelula,
         exibirNoite,
+        dias: diasVisiveis,
       }),
-    [analise, gruposPendentesPorCelula, overlayPorCelula, exibirNoite],
+    [analise, gruposPendentesPorCelula, overlayPorCelula, exibirNoite, diasVisiveis],
   )
 
   // Referência limpa para evitar warning de import não usado
@@ -652,6 +778,8 @@ export default function HorariosView({ grafo }) {
       ofertasByCodigo,
       analise,
       nomeArquivo,
+      curso,
+      dias: diasVisiveis,
     })
     try {
       if (navigator.clipboard?.writeText) {
@@ -684,6 +812,8 @@ export default function HorariosView({ grafo }) {
         ofertasByCodigo,
         itemsPorCodigo: elegibilidade.itemsPorCodigo,
         analise,
+        curso,
+        dias: diasVisiveis,
       })
     } catch (err) {
       console.error('Erro ao exportar horário:', err)
@@ -716,7 +846,7 @@ export default function HorariosView({ grafo }) {
             <span className="section-eyebrow">Planejador de Semestre · UFCIMG Divinópolis</span>
             <h2>Carregue o último horário oficial ou envie o seu PDF</h2>
             <p className="hint">
-              A leitura é feita 100% no navegador e cruza pré-requisitos, co-requisitos e optativas com a matriz <strong>COM2023</strong>.
+              A leitura é feita 100% no navegador e cruza pré-requisitos, co-requisitos e optativas com a matriz <strong>{curso?.sigla || 'COM2023'}</strong>.
             </p>
           </div>
 
@@ -738,7 +868,11 @@ export default function HorariosView({ grafo }) {
               </h3>
 
               <p className="official-desc">
-                {oficialInfo?.origemSecao === 'proximo' ? (
+                {oficialInfo?.isLocalOnly ? (
+                  <>
+                    Arquivo geral do campus (<strong>2027.1</strong>) já incluído no projeto: filtramos automaticamente apenas as turmas e optativas de <strong>{curso?.nomeCurto || curso?.nome}</strong>. Você também pode enviar qualquer outro PDF abaixo.
+                  </>
+                ) : oficialInfo?.origemSecao === 'proximo' ? (
                   <>
                     Este foi o último horário encontrado automaticamente no sistema oficial (seção <em>Próximo</em>). Você pode usar direto ou enviar seu próprio PDF abaixo.
                   </>
@@ -760,7 +894,7 @@ export default function HorariosView({ grafo }) {
                 >
                   Ver página oficial ↗
                 </a>
-                {oficialInfo?.selecionado?.url && (
+                {oficialInfo?.selecionado?.url && !oficialInfo?.isLocalOnly && (
                   <a
                     href={oficialInfo.selecionado.url}
                     target="_blank"
@@ -783,6 +917,16 @@ export default function HorariosView({ grafo }) {
                   ? 'Carregando…'
                   : `Usar ${oficialInfo?.selecionado?.titulo || 'Horário oficial'}`}
               </button>
+              {curso?.horariosOficiais?.altLocalPdfUrl && (
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={handleCarregarAlt2027}
+                  disabled={carregando}
+                >
+                  Usar 2027.1 (Geral)
+                </button>
+              )}
             </div>
           </section>
 
@@ -1098,7 +1242,7 @@ export default function HorariosView({ grafo }) {
         }}
       />
 
-      {/* Barra única e calma de controle */}
+      {/* Barra única e enxuta de controle */}
       <div className="horarios-toolbar">
         <div className="toolbar-group">
           <label className="toolbar-field">
@@ -1108,7 +1252,7 @@ export default function HorariosView({ grafo }) {
               onChange={(e) => handleMudarPeriodo(Number(e.target.value))}
               aria-label="Selecione seu período atual"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((p) => {
+              {periodosLista.map((p) => {
                 const noPdf = pdfData.periodosNoPdf.includes(p)
                 return (
                   <option key={p} value={p}>
@@ -1119,31 +1263,39 @@ export default function HorariosView({ grafo }) {
             </select>
           </label>
 
-          <div className="segmented-sm" role="group" aria-label="Situação acadêmica">
+          {onAbrirProgresso ? (
             <button
               type="button"
-              className={regular ? 'active' : ''}
-              onClick={() => handleMudarRegularidade(true)}
+              className="btn btn-sm btn-outline toolbar-progresso-btn"
+              onClick={onAbrirProgresso}
+              title="Importar histórico PDF, editar aprovadas, pendências e metas de horas"
             >
-              Regular
+              Meu Progresso
+              {progresso && (
+                <span className="toolbar-badge tabular">
+                  {progresso.pendentesSet.size > 0
+                    ? `${progresso.pendentesSet.size} pend.`
+                    : `${progresso.percentualIntegralizacao}%`}
+                </span>
+              )}
             </button>
-            <button
-              type="button"
-              className={!regular ? 'active' : ''}
-              onClick={() => handleMudarRegularidade(false)}
-            >
-              Irregular{!regular && pendentesAnteriores.length > 0 ? ` (${pendentesAnteriores.length})` : ''}
-            </button>
-          </div>
-
-          {!regular && (
-            <button
-              type="button"
-              className={`toggle-chip ${painelIrregularAberto ? 'active' : ''}`}
-              onClick={() => setPainelIrregularAberto((v) => !v)}
-            >
-              {painelIrregularAberto ? 'Ocultar pendentes' : 'Pendentes'}
-            </button>
+          ) : (
+            <div className="segmented-sm" role="group" aria-label="Situação acadêmica">
+              <button
+                type="button"
+                className={regular ? 'active' : ''}
+                onClick={() => handleMudarRegularidade(true)}
+              >
+                Regular
+              </button>
+              <button
+                type="button"
+                className={!regular ? 'active' : ''}
+                onClick={() => handleMudarRegularidade(false)}
+              >
+                Irregular{!regular && pendentesAnteriores.length > 0 ? ` (${pendentesAnteriores.length})` : ''}
+              </button>
+            </div>
           )}
 
           <button
@@ -1169,11 +1321,23 @@ export default function HorariosView({ grafo }) {
               : `⚠ ${analise.paresConflito.length} conflito${analise.paresConflito.length > 1 ? 's' : ''}`}
           </span>
 
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            onClick={() => setModalIdealAberto(true)}
+            title="Sugerir automaticamente combinações sem conflito baseadas nas suas prioridades e horas faltantes"
+          >
+            Grade Ideal
+          </button>
+
           <div className="filter-popover-wrap" ref={filtrosRef}>
             <button
               type="button"
               className={`btn btn-sm btn-outline ${menuFiltrosAberto ? 'is-open' : ''}`}
-              onClick={() => setMenuFiltrosAberto((v) => !v)}
+              onClick={() => {
+                setMenuExportAberto(false)
+                setMenuFiltrosAberto((v) => !v)
+              }}
               aria-expanded={menuFiltrosAberto}
               aria-haspopup="dialog"
             >
@@ -1235,55 +1399,55 @@ export default function HorariosView({ grafo }) {
             )}
           </div>
 
-          <button
-            type="button"
-            className="btn btn-sm btn-outline"
-            onClick={handleCopiarPrompt}
-            disabled={analise.totalDisciplinas === 0}
-            title="Copiar prompt com seu horário para colar em uma IA de agendas (ex.: Google Calendar)"
-          >
-            {promptCopiado ? '✓ Copiado!' : 'Copiar prompt'}
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-sm btn-outline"
-            onClick={handleExportPdf}
-            disabled={exportando || analise.totalDisciplinas === 0}
-            title="Exportar cronograma atual em PDF"
-          >
-            {exportando ? '…' : 'PDF'}
-          </button>
-
-          {elegibilidade.bloqueadas.length > 0 && (
+          <div className="filter-popover-wrap" ref={exportRef}>
             <button
               type="button"
-              className={`btn btn-sm ${painelListaAberto && filtroLista === 'travadas' ? 'btn-primary' : 'btn-outline'}`}
+              className={`btn btn-sm btn-outline ${menuExportAberto ? 'is-open' : ''}`}
+              disabled={analise.totalDisciplinas === 0}
               onClick={() => {
-                if (painelListaAberto && filtroLista === 'travadas') {
-                  setPainelListaAberto(false)
-                } else {
-                  setPainelListaAberto(true)
-                  setFiltroLista('travadas')
-                  setFiltroMotivoTravada('todos')
-                }
+                setMenuFiltrosAberto(false)
+                setMenuExportAberto((v) => !v)
               }}
-              title="Ver matérias travadas por pré-requisito ou co-requisito"
+              aria-expanded={menuExportAberto}
+              aria-haspopup="menu"
             >
-              Travadas ({elegibilidade.bloqueadas.length})
+              Exportar ▾
             </button>
-          )}
+
+            {menuExportAberto && (
+              <div className="pdf-dropdown" role="menu">
+                <button
+                  type="button"
+                  className="pdf-option"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuExportAberto(false)
+                    handleExportPdf()
+                  }}
+                >
+                  <strong>{exportando ? 'Gerando PDF…' : 'Exportar PDF'}</strong>
+                  <span>Baixar cronograma em paisagem (A4)</span>
+                </button>
+                <button
+                  type="button"
+                  className="pdf-option"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuExportAberto(false)
+                    handleCopiarPrompt()
+                  }}
+                >
+                  <strong>{promptCopiado ? '✓ Prompt copiado!' : 'Copiar prompt de agenda'}</strong>
+                  <span>Para colar em IA (Google Calendar / Outlook)</span>
+                </button>
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
-            className={`btn btn-sm ${painelListaAberto && filtroLista !== 'travadas' ? 'btn-primary' : 'btn-outline'}`}
-            onClick={() => {
-              if (painelListaAberto && filtroLista === 'travadas') {
-                setFiltroLista('todas')
-              } else {
-                setPainelListaAberto((v) => !v)
-              }
-            }}
+            className={`btn btn-sm ${painelListaAberto ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setPainelListaAberto((v) => !v)}
           >
             Matérias ({elegibilidade.todasElegiveis.length})
           </button>
@@ -1305,7 +1469,10 @@ export default function HorariosView({ grafo }) {
                 <button
                   type="button"
                   className="btn btn-sm btn-outline"
-                  onClick={() => setPendentesAnteriores([])}
+                  onClick={() => {
+                    if (progresso) progresso.limparPendentes()
+                    else setPendentesLocal([])
+                  }}
                 >
                   Limpar pendências
                 </button>
@@ -1386,7 +1553,7 @@ export default function HorariosView({ grafo }) {
               <thead>
                 <tr>
                   <th className="time-col-head">Horário</th>
-                  {DIAS.map((dia) => (
+                  {diasVisiveis.map((dia) => (
                     <th key={dia}>{dia}</th>
                   ))}
                 </tr>
@@ -1402,7 +1569,7 @@ export default function HorariosView({ grafo }) {
                       <span className="slot-hours">{row.inicio}–{row.fim}</span>
                     </th>
 
-                    {DIAS.map((dia) => {
+                    {diasVisiveis.map((dia) => {
                       const key = `${dia}|${row.id}`
                       const dedup = (sourceMap, getKey) => {
                         const seen = new Set()
@@ -1791,6 +1958,28 @@ export default function HorariosView({ grafo }) {
           </aside>
         )}
       </div>
+
+      {progresso && (
+        <GradeIdealModal
+          aberto={modalIdealAberto}
+          onFechar={() => setModalIdealAberto(false)}
+          curso={curso}
+          grafo={grafo}
+          elegibilidade={elegibilidade}
+          progresso={progresso}
+          onAbrirProgresso={() => {
+            setModalIdealAberto(false)
+            onAbrirProgresso?.()
+          }}
+          onAplicar={(novaSelecao) => {
+            setSelecionadas(novaSelecao)
+            setGruposPendentes([])
+            setHoveredGroupKey(null)
+            setTooltip(null)
+            mostrarAviso('Grade ideal aplicada ao cronograma!')
+          }}
+        />
+      )}
 
       {/* Tooltip flutuante translúcido (desktop) */}
       {tooltip && (

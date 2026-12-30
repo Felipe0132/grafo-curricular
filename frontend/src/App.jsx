@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import grafoCompleto from './data/grafo_COM2023.json'
+import { CURSOS, CURSOS_BY_ID, carregarGrafoCurso, getCursoInicial, salvarCursoAtivo } from './data/cursos.js'
+import grafoCOM2023Inicial from './data/grafo_COM2023.json'
+import { useProgressoAluno } from './hooks/useProgressoAluno.js'
 import { simularReprovacao } from './utils/simular.js'
 import { exportarGrafoPDF } from './utils/exportPdf.js'
-import { abreviarNome, codigoCurto } from './utils/formatters.js'
+import { abreviarNome, codigoCurto as codigoCurtoBase } from './utils/formatters.js'
 import HorariosView from './components/HorariosView.jsx'
+import FormaturaView from './components/FormaturaView.jsx'
+import MeuProgressoDrawer from './components/MeuProgressoDrawer.jsx'
 
 const RISCO_LABEL = {
   critico: 'Crítico',
@@ -183,9 +187,41 @@ function badgeGap(gap) {
 }
 
 export default function App() {
-  const grafo = grafoCompleto
-  const analises = grafoCompleto.analises
-  const optativas = grafoCompleto.optativas
+  const [cursoId, setCursoId] = useState(() => getCursoInicial())
+  const curso = CURSOS_BY_ID[cursoId] || CURSOS_BY_ID.computacao
+  const [grafo, setGrafo] = useState(() => (getCursoInicial() === 'computacao' ? grafoCOM2023Inicial : null))
+  const [carregandoGrafo, setCarregandoGrafo] = useState(false)
+
+  useEffect(() => {
+    let ativo = true
+    salvarCursoAtivo(cursoId)
+    if (!CURSOS_BY_ID[cursoId]?.disponivel) {
+      setGrafo(null)
+      setCarregandoGrafo(false)
+      return
+    }
+    setCarregandoGrafo(true)
+    carregarGrafoCurso(cursoId)
+      .then((dados) => {
+        if (ativo) setGrafo(dados)
+      })
+      .finally(() => {
+        if (ativo) setCarregandoGrafo(false)
+      })
+    return () => {
+      ativo = false
+    }
+  }, [cursoId])
+
+  const codigoCurto = useCallback((cod) => codigoCurtoBase(cod, curso), [curso])
+
+  const analises = grafo?.analises || null
+  const optativas = grafo?.optativas || []
+  const totalPeriodos = grafo?.resumo?.total_periodos || curso.totalPeriodos || 10
+
+  const progresso = useProgressoAluno(curso, grafo)
+  const [modalProgressoAberto, setModalProgressoAberto] = useState(false)
+  const [gradeAtualSemestre, setGradeAtualSemestre] = useState({ obrigatoriasCodigos: [], horasOptativas: 0 })
 
   const [moduloAtivo, setModuloAtivo] = useState('horarios')
   const [abaAtiva, setAbaAtiva] = useState('grafo')
@@ -208,6 +244,17 @@ export default function App() {
 
   const [modoSimulacao, setModoSimulacao] = useState(false)
   const [reprovadas, setReprovadas] = useState([])
+
+  // Limpa seleções de grafo quando troca de curso
+  const handleTrocarCurso = useCallback((novoCursoId) => {
+    setCursoId(novoCursoId)
+    setSelectedCode(null)
+    setHoveredCode(null)
+    setHoveredEdgeId(null)
+    setReprovadas([])
+    setModoSimulacao(false)
+    setGradeAtualSemestre({ obrigatoriasCodigos: [], horasOptativas: 0 })
+  }, [])
 
   const [buscaOpt, setBuscaOpt] = useState('')
   const [filtroOpt, setFiltroOpt] = useState('todas')
@@ -247,6 +294,8 @@ export default function App() {
       if (e.key === 'Escape') {
         if (menuPdfAberto) {
           setMenuPdfAberto(false)
+        } else if (modalProgressoAberto) {
+          setModalProgressoAberto(false)
         } else if (modalAjudaAberto) {
           setModalAjudaAberto(false)
         } else if (modoSimulacao) {
@@ -260,12 +309,12 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [modoSimulacao, modalAjudaAberto, menuPdfAberto])
+  }, [modoSimulacao, modalAjudaAberto, modalProgressoAberto, menuPdfAberto])
 
   // Simulação executada localmente no navegador sobre o grafo estático
   const simulacao = useMemo(
-    () => (modoSimulacao && reprovadas.length > 0 ? simularReprovacao(grafoCompleto, reprovadas) : null),
-    [modoSimulacao, reprovadas],
+    () => (grafo && modoSimulacao && reprovadas.length > 0 ? simularReprovacao(grafo, reprovadas) : null),
+    [grafo, modoSimulacao, reprovadas],
   )
 
   const nodesByCode = useMemo(() => {
@@ -279,16 +328,8 @@ export default function App() {
     const map = {}
     if (!grafo) return map
 
-    // Semente do 1º período agrupando trilhas (Exatas/Física -> Prog/Hardware -> Humanas)
-    const SEED_P1 = [
-      'G05CFVR1.01',
-      'G05GAAL0.01',
-      'G05IPCO0.01',
-      'G05LIPC0.01',
-      'G05MDIS0.02',
-      'G05CSPEC0.02',
-      'G05FITE0.01',
-    ]
+    // Semente do 1º período: usa lista configurada do curso ou ordenação automática por criticidade + pares Teoria ↔ Lab
+    const SEED_P1 = Array.isArray(curso?.seedP1) ? curso.seedP1 : []
 
     const pos = {}
     const periodosOrdenados = [...grafo.periodos].sort((a, b) => a.periodo - b.periodo)
@@ -297,13 +338,40 @@ export default function App() {
       const lista = p.codigos.map((c) => nodesByCode[c]).filter(Boolean)
 
       if (p.periodo === 1) {
-        const seedIndex = (c) => {
-          const idx = SEED_P1.indexOf(c)
-          return idx === -1 ? 999 : idx
+        if (SEED_P1.length > 0) {
+          const seedIndex = (c) => {
+            const idx = SEED_P1.indexOf(c)
+            return idx === -1 ? 999 : idx
+          }
+          const ordenados = [...lista].sort(
+            (a, b) => seedIndex(a.codigo) - seedIndex(b.codigo) || a.codigo.localeCompare(b.codigo),
+          )
+          map[p.periodo] = ordenados
+          ordenados.forEach((n, i) => {
+            pos[n.codigo] = i
+          })
+          continue
         }
-        const ordenados = [...lista].sort(
-          (a, b) => seedIndex(a.codigo) - seedIndex(b.codigo) || a.codigo.localeCompare(b.codigo),
-        )
+
+        // Ordenação automática para novos cursos (agrupando pares Teoria ↔ Lab e ordenando por score de criticidade)
+        const codsP1 = new Set(lista.map((n) => n.codigo))
+        const usadosP1 = new Set()
+        const gruposP1 = []
+        for (const node of [...lista].sort((a, b) => (b.metricas?.score_criticidade || 0) - (a.metricas?.score_criticidade || 0))) {
+          if (usadosP1.has(node.codigo)) continue
+          const parc = node.corequisitos_mutuos
+            .map((m) => nodesByCode[m.codigo])
+            .find((m) => m && codsP1.has(m.codigo) && !usadosP1.has(m.codigo))
+          if (parc) {
+            usadosP1.add(node.codigo)
+            usadosP1.add(parc.codigo)
+            gruposP1.push(node.eh_laboratorio && !parc.eh_laboratorio ? [parc, node] : [node, parc])
+          } else {
+            usadosP1.add(node.codigo)
+            gruposP1.push([node])
+          }
+        }
+        const ordenados = gruposP1.flat()
         map[p.periodo] = ordenados
         ordenados.forEach((n, i) => {
           pos[n.codigo] = i
@@ -369,7 +437,7 @@ export default function App() {
     }
 
     return map
-  }, [grafo, nodesByCode])
+  }, [grafo, nodesByCode, curso?.seedP1])
 
   const medirPosicoes = useCallback(() => {
     const canvas = canvasRef.current
@@ -709,35 +777,44 @@ export default function App() {
   const inspecionado = !modoSimulacao ? selectedNode : null
 
   const handleExportarPdf = useCallback(async (orientacao = 'horizontal') => {
-    if (exportandoPdf) return
+    if (exportandoPdf || !grafo) return
     setMenuPdfAberto(false)
     setExportandoPdf(true)
     try {
-      await exportarGrafoPDF({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, orientacao })
+      await exportarGrafoPDF({ grafo, nodesPorPeriodo, abreviarNome, codigoCurto, orientacao, curso })
     } catch (err) {
       console.error('Erro ao gerar PDF:', err)
       window.alert('Não foi possível gerar o PDF agora. Tente novamente.')
     } finally {
       setExportandoPdf(false)
     }
-  }, [exportandoPdf, grafo, nodesPorPeriodo])
+  }, [exportandoPdf, grafo, nodesPorPeriodo, codigoCurto, curso])
 
   return (
     <div
-      className={`app-shell ${moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' ? 'is-grafo' : ''}`}
+      className={`app-shell ${grafo && moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' ? 'is-grafo' : ''}`}
       data-modulo={moduloAtivo}
     >
       <header className="topbar">
         <div className="topbar-left">
           <div className="brand">
-            <span className="brand-badge">COM2023</span>
-            <div>
-              <h1>Eng. de Computação</h1>
-            </div>
+            <span className="brand-badge">{curso.sigla}</span>
+            <select
+              className="course-select"
+              aria-label="Selecionar curso"
+              value={cursoId}
+              onChange={(e) => handleTrocarCurso(e.target.value)}
+            >
+              {CURSOS.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nomeCurto}{c.disponivel ? '' : ' (em breve)'}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
-        <nav className="module-switcher" aria-label="Alternar entre Horário de Aulas e Grade Curricular">
+        <nav className="module-switcher" aria-label="Alternar entre Horário de Aulas, Grade Curricular e Formatura">
           <button
             type="button"
             className={`module-btn ${moduloAtivo === 'horarios' ? 'active' : ''}`}
@@ -753,7 +830,7 @@ export default function App() {
               <line x1="9" y1="9" x2="9" y2="21" />
               <line x1="15" y1="9" x2="15" y2="21" />
             </svg>
-            <span>Horário de Aulas</span>
+            <span>Horário</span>
           </button>
           <button
             type="button"
@@ -768,7 +845,19 @@ export default function App() {
               <line x1="7.3" y1="10.9" x2="16.7" y2="7.1" />
               <line x1="7.3" y1="13.1" x2="16.7" y2="16.9" />
             </svg>
-            <span>Grade Curricular</span>
+            <span>Grade</span>
+          </button>
+          <button
+            type="button"
+            className={`module-btn ${moduloAtivo === 'formatura' ? 'active' : ''}`}
+            aria-pressed={moduloAtivo === 'formatura'}
+            onClick={() => setModuloAtivo('formatura')}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M22 10L12 5 2 10l10 5 10-5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <span>Formatura</span>
           </button>
         </nav>
 
@@ -806,7 +895,48 @@ export default function App() {
         </div>
       </header>
 
-      {moduloAtivo === 'correlacoes' && (
+      {carregandoGrafo && (
+        <main className="loading-state" aria-live="polite">
+          <div className="spinner" />
+          <p className="hint">Carregando matriz curricular de {curso.nome}…</p>
+        </main>
+      )}
+
+      {!grafo && !carregandoGrafo && (
+        <main className="curso-pendente-shell">
+          <div className="curso-pendente-card">
+            <span className="section-eyebrow">{curso.campus} · {curso.totalPeriodos} períodos · {curso.turnoPadrao === 'noturno' ? 'Noturno' : 'Diurno'}</span>
+            <h2>{curso.nome} — matriz curricular ainda não enviada</h2>
+            <p className="hint">
+              A arquitetura multi-curso e o filtro de PDF (padrão 2027.1, incluindo páginas <code>{curso.sigla}</code>) já estão prontos!
+              Para ativar o grafo, a previsão de formatura e o montador de grade ideal de <strong>{curso.nome}</strong>,
+              extraia a matriz do SIGAA usando o script do README e salve em <code>{curso.arquivoDatasetEsperado}</code>, depois rode:
+            </p>
+            <pre className="cmd-preview"><code>python3 scripts/gerar_grafo.py --all</code></pre>
+            <div className="curso-pendente-actions">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => handleTrocarCurso('computacao')}
+              >
+                Voltar para Eng. de Computação
+              </button>
+              {curso.horariosOficiais?.paginaUrl && (
+                <a
+                  className="btn btn-outline"
+                  href={curso.horariosOficiais.paginaUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Página de horários do curso ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </main>
+      )}
+
+      {grafo && moduloAtivo === 'correlacoes' && (
         <div className={`module-subbar ${abaAtiva === 'grafo' ? 'has-actions' : 'no-actions'}`}>
           <nav className="subbar-tabs" aria-label="Seções de Grade">
             <button
@@ -814,14 +944,7 @@ export default function App() {
               className={`subbar-tab ${abaAtiva === 'grafo' ? 'active' : ''}`}
               onClick={() => setAbaAtiva('grafo')}
             >
-              Grade &amp; Grafo (1º–10º)
-            </button>
-            <button
-              type="button"
-              className={`subbar-tab ${abaAtiva === 'analises' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('analises')}
-            >
-              Análises
+              Grade &amp; Grafo (1º–{totalPeriodos}º)
             </button>
             <button
               type="button"
@@ -829,6 +952,13 @@ export default function App() {
               onClick={() => setAbaAtiva('optativas')}
             >
               Optativas ({grafo.resumo.total_optativas})
+            </button>
+            <button
+              type="button"
+              className={`subbar-tab ${abaAtiva === 'analises' ? 'active' : ''}`}
+              onClick={() => setAbaAtiva('analises')}
+            >
+              Análises
             </button>
           </nav>
 
@@ -907,7 +1037,7 @@ export default function App() {
         </div>
       )}
 
-      {moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' && (
+      {grafo && moduloAtivo === 'correlacoes' && abaAtiva === 'grafo' && (
         <main className="grafo-shell">
           <div className="legend-strip">
             <div className="legend-spacer" aria-hidden="true" />
@@ -1513,7 +1643,7 @@ export default function App() {
         </main>
       )}
 
-      {moduloAtivo === 'correlacoes' && abaAtiva === 'analises' && (() => {
+      {grafo && analises && moduloAtivo === 'correlacoes' && abaAtiva === 'analises' && (() => {
         const listaAtiva =
           abaAnalise === 'mais'
             ? analises.top_10_mais_perigosas
@@ -1522,19 +1652,17 @@ export default function App() {
         return (
           <main className="analises-view">
             <header className="analises-intro">
-              <h2>Análise Crítica da Matriz COM2023</h2>
+              <h2>Análise Crítica da Matriz {curso.sigla}</h2>
               <p>
-                Ranking baseado em <em>Curricular Analytics</em> (bloqueio em cascata e caminho crítico)
-                combinado com a penalidade de oferta par/ímpar (intervalo entre períodos).
+                Ranking de criticidade considerando bloqueios em cascata e oferta par/ímpar. Passe o mouse sobre uma disciplina para ler o detalhe.
               </p>
             </header>
 
-            <section className="insight-strip" aria-label="Resumo executivo">
+            <section className="insight-strip is-compact" aria-label="Resumo executivo">
               {analises.analise_geral.map((item) => (
-                <article key={item.titulo} className="insight-cell">
+                <article key={item.titulo} className="insight-cell" title={item.texto}>
                   <span className="insight-stat">{item.destaque}</span>
                   <h3>{item.titulo}</h3>
-                  <p>{item.texto}</p>
                 </article>
               ))}
             </section>
@@ -1633,15 +1761,17 @@ export default function App() {
                             <td className="num col-rank">
                               {String(idx + 1).padStart(2, '0')}
                             </td>
-                            <td className="col-course">
+                            <td className="col-course" title={item.analise_critica}>
                               <div className="course-cell-head">
                                 <span className="course-cell-title">{item.nome}</span>
                                 <span className="course-cell-meta">
                                   {item.codigo} · {item.periodo}º · {item.carga_horaria}h
                                 </span>
                                 {item.eh_laboratorio && <span className="mini-tag lab">Lab</span>}
+                                {item.corequisitos_mutuos?.length > 0 && !item.eh_laboratorio && (
+                                  <span className="mini-tag is-pair">Par</span>
+                                )}
                               </div>
-                              <p className="course-cell-analysis">{item.analise_critica}</p>
                             </td>
                             <td className="num col-score">
                               <div className="score-bar-cell">
@@ -1706,7 +1836,7 @@ export default function App() {
         )
       })()}
 
-      {moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' && (
+      {grafo && moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' && (
         <main className="optativas-view">
           <section className="opt-toolbar">
             <input
@@ -1945,12 +2075,42 @@ export default function App() {
         </div>
       )}
 
-      <div className={moduloAtivo === 'horarios' ? 'module-pane-horarios' : 'module-pane-horarios is-hidden'}>
-        <HorariosView grafo={grafo} />
+      {grafo && moduloAtivo === 'formatura' && (
+        <FormaturaView
+          curso={curso}
+          grafo={grafo}
+          progresso={progresso}
+          gradeAtualSemestre={gradeAtualSemestre}
+          onAbrirProgresso={() => setModalProgressoAberto(true)}
+          onIrParaGrafo={irParaObrigatoria}
+        />
+      )}
+
+      {grafo && (
+        <MeuProgressoDrawer
+          aberto={modalProgressoAberto}
+          onFechar={() => setModalProgressoAberto(false)}
+          curso={curso}
+          grafo={grafo}
+          progresso={progresso}
+        />
+      )}
+
+      <div className={grafo && moduloAtivo === 'horarios' ? 'module-pane-horarios' : 'module-pane-horarios is-hidden'}>
+        {grafo && (
+          <HorariosView
+            key={curso.id}
+            curso={curso}
+            grafo={grafo}
+            progresso={progresso}
+            onAbrirProgresso={() => setModalProgressoAberto(true)}
+            onGradeAtualChange={setGradeAtualSemestre}
+          />
+        )}
       </div>
 
       <footer className="app-footer">
-        <span className="footer-meta">COM2023 · Engenharia de Computação · UFCIMG Divinópolis</span>
+        <span className="footer-meta">{curso.sigla} · {curso.nome} · {curso.campus}</span>
         <span className="footer-credit">
           <a
             className="footer-repo-link"
@@ -1965,7 +2125,7 @@ export default function App() {
             <span>Felipe0132/grafo-curricular</span>
           </a>
           <span className="footer-sep" aria-hidden="true">·</span>
-          <span>Feito por <strong>Felipe Silva</strong></span>
+          <span>Feito por <strong>Felipe Silva e Rafael Alves</strong></span>
         </span>
       </footer>
 
@@ -2009,6 +2169,22 @@ export default function App() {
 
         <button
           type="button"
+          className={`mobile-nav-btn ${moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' ? 'active' : ''}`}
+          aria-current={moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' ? 'page' : undefined}
+          onClick={() => {
+            setModuloAtivo('correlacoes')
+            setAbaAtiva('optativas')
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Optativas</span>
+        </button>
+
+        <button
+          type="button"
           className={`mobile-nav-btn ${moduloAtivo === 'correlacoes' && abaAtiva === 'analises' ? 'active' : ''}`}
           aria-current={moduloAtivo === 'correlacoes' && abaAtiva === 'analises' ? 'page' : undefined}
           onClick={() => {
@@ -2026,18 +2202,15 @@ export default function App() {
 
         <button
           type="button"
-          className={`mobile-nav-btn ${moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' ? 'active' : ''}`}
-          aria-current={moduloAtivo === 'correlacoes' && abaAtiva === 'optativas' ? 'page' : undefined}
-          onClick={() => {
-            setModuloAtivo('correlacoes')
-            setAbaAtiva('optativas')
-          }}
+          className={`mobile-nav-btn ${moduloAtivo === 'formatura' ? 'active' : ''}`}
+          aria-current={moduloAtivo === 'formatura' ? 'page' : undefined}
+          onClick={() => setModuloAtivo('formatura')}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <path d="M22 10L12 5 2 10l10 5 10-5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
           </svg>
-          <span>Optativas</span>
+          <span>Formatura</span>
         </button>
       </nav>
     </div>

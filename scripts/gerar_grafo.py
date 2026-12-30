@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 from collections import defaultdict, deque
 from pathlib import Path
@@ -7,6 +8,7 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATASET_PATH = ROOT_DIR / "dataset" / "materias_COM2023.json"
+CONFIG_PATH = ROOT_DIR / "dataset" / "cursos_config.json"
 OUTPUT_DIR = ROOT_DIR / "frontend" / "src" / "data"
 OUTPUT_PATH = OUTPUT_DIR / "grafo_COM2023.json"
 
@@ -93,9 +95,25 @@ def _eh_lab(materia: dict[str, Any]) -> bool:
     return nome.startswith("LABORATÓRIO DE ") or nome.startswith("FÍSICA EXPERIMENTAL")
 
 
+def _unescape_deep(obj: Any) -> Any:
+    if isinstance(obj, str):
+        s = obj.strip()
+        if (s.startswith("[") and s.endswith("]")) or (s.startswith("{") and s.endswith("}")):
+            try:
+                return _unescape_deep(json.loads(s))
+            except Exception:
+                return obj
+        return obj
+    if isinstance(obj, list):
+        return [_unescape_deep(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _unescape_deep(v) for k, v in obj.items()}
+    return obj
+
+
 def construir_grafo(dataset_path: Path = DATASET_PATH) -> dict[str, Any]:
     with dataset_path.open("r", encoding="utf-8") as f:
-        raw = json.load(f)
+        raw = _unescape_deep(json.load(f))
 
     metadados_originais = raw.get("metadados", {})
     materias: list[dict[str, Any]] = raw.get("materias", [])
@@ -413,6 +431,8 @@ def construir_grafo(dataset_path: Path = DATASET_PATH) -> dict[str, Any]:
         "total_obrigatorias": len(nodes),
         "total_optativas": len(optativas),
         "optativas_com_requisitos": sum(1 for o in optativas if o["tem_requisitos"]),
+        "carga_horaria_obrigatoria_total": sum(n["carga_horaria"] or 0 for n in nodes),
+        "total_periodos": max((n["periodo"] or 0 for n in nodes), default=0),
         "total_arestas": len(edges),
         "arestas_prerequisito": len(arestas_pre),
         "arestas_prerequisito_gap1": sum(1 for e in arestas_pre if e["gap_periodos"] <= 1),
@@ -566,37 +586,73 @@ def construir_analises(grafo: dict[str, Any]) -> dict[str, Any]:
         for n in sorted(sem_trava, key=lambda x: (x["periodo"] or 0, x["codigo"]))
     ]
 
+    # Gera textos dinâmicos com base nos dados reais de cada matriz curricular
+    top_periodos = sorted({n["periodo"] for n in top_10_mais[:5] if n.get("periodo") is not None})
+    if not top_periodos:
+        destaque_gargalos = "—"
+    elif len(top_periodos) == 1:
+        destaque_gargalos = f"{top_periodos[0]}º per."
+    else:
+        destaque_gargalos = f"{top_periodos[0]}º e {top_periodos[1]}º per."
+
+    resumo_top = []
+    for n in top_10_mais[:3]:
+        resumo_top.append(
+            f"{n['codigo']} (score {n['metricas']['score_criticidade']:.1f}, bloqueia {n['metricas']['blocking_factor']})"
+        )
+    texto_top = (
+        f"Os maiores gargalos da matriz são {', '.join(resumo_top)}, sustentando grande parte do fluxo de pré-requisitos."
+        if resumo_top
+        else "Nenhum gargalo crítico identificado nesta matriz."
+    )
+
+    total_pre = max(1, resumo["arestas_prerequisito"])
+    prop_gap1 = "Mais da metade" if resumo["arestas_prerequisito_gap1"] * 2 > total_pre else "Parte significativa"
+
+    com_folga = [n for n in com_trava if _max_gap_node(n) >= 3]
+    exemplo_folga = (
+        f" (ex.: {sorted(com_folga, key=lambda n: (-_max_gap_node(n), n['metricas']['score_criticidade']))[0]['nome']})"
+        if com_folga
+        else ""
+    )
+
+    pares_qtd = resumo["pares_corequisito_mutuos"]
+    lab_ex = next((n for n in top_10_mais if n["eh_laboratorio"] and n["corequisitos_mutuos"]), None)
+    texto_lab = (
+        f"Existem {pares_qtd} par(es) Teoria ↔ Lab obrigatórios. Mesmo sendo aprovado na teoria, "
+        f"reprovar somente no laboratório"
+        + (f" (como {lab_ex['codigo']})" if lab_ex else "")
+        + " bloqueia a mesma cadeia de dependentes."
+        if pares_qtd > 0
+        else "Esta matriz não possui pares Teoria ↔ Lab cadastrados como co-requisitos mútuos."
+    )
+
     analise_geral = [
         {
-            "titulo": "Gargalos no Ciclo Básico",
-            "destaque": "1º e 2º per.",
-            "texto": (
-                "Os maiores riscos se concentram no início do curso: IPCO/LIPC (score 100, bloqueiam 29 matérias) "
-                "e Cálculo I (score 72.4, bloqueia 19) sustentam quase todo o fluxo de Engenharia de Computação."
-            ),
+            "titulo": "Principais Gargalos",
+            "destaque": destaque_gargalos,
+            "texto": texto_top,
         },
         {
             "titulo": "Efeito Par/Ímpar",
             "destaque": f"{resumo['arestas_prerequisito_gap1']} arestas gap=1",
             "texto": (
-                "Mais da metade dos pré-requisitos exige a matéria no período imediatamente seguinte. "
-                "Como a oferta segue paridade par/ímpar, uma reprovação nessas arestas gera atraso mínimo de 1 ano."
+                f"{prop_gap1} dos pré-requisitos exige a matéria no período imediatamente seguinte "
+                f"({resumo['arestas_prerequisito_gap1']} de {resumo['arestas_prerequisito']}). "
+                "Quando a oferta segue paridade par/ímpar, uma reprovação nessas arestas gera atraso mínimo de 1 ano."
             ),
         },
         {
             "titulo": "Armadilha dos Laboratórios",
-            "destaque": f"{resumo['pares_corequisito_mutuos']} pares",
-            "texto": (
-                "Existem 12 pares Teoria ↔ Lab obrigatórios. Mesmo sendo aprovado na teoria, "
-                "reprovar somente no laboratório (como G05LIPC0.01) bloqueia a mesma cadeia de dependentes."
-            ),
+            "destaque": f"{pares_qtd} pares",
+            "texto": texto_lab,
         },
         {
             "titulo": "Folga de Recuperação",
             "destaque": f"{len(terminais_lista)} terminais",
             "texto": (
-                f"Há {resumo['arestas_prerequisito_gap3_mais']} ligações com folga de 3+ períodos (ex.: Matemática Discreta) "
-                f"e {len(terminais_lista)} disciplinas terminais que não travam nenhuma outra obrigatória."
+                f"Há {resumo['arestas_prerequisito_gap3_mais']} ligação(ões) com folga de 3+ períodos{exemplo_folga} "
+                f"e {len(terminais_lista)} disciplina(s) terminal(is) que não travam nenhuma outra obrigatória."
             ),
         },
     ]
@@ -776,13 +832,18 @@ def salvar_grafo(grafo: dict[str, Any], output_path: Path = OUTPUT_PATH) -> Path
     return output_path
 
 
-def main() -> None:
-    grafo = construir_grafo()
-    caminho = salvar_grafo(grafo)
+def _processar_curso(input_path: Path, output_path: Path, label: str | None = None) -> None:
+    if not input_path.exists():
+        print(f"[AVISO] Dataset não encontrado para {label or input_path.name}: {input_path} — pulando.")
+        return
+
+    grafo = construir_grafo(input_path)
+    caminho = salvar_grafo(grafo, output_path)
     resumo = grafo["resumo"]
     print(f"Grafo salvo em: {caminho}")
     print(
-        f"Obrigatórias: {resumo['total_obrigatorias']} | Optativas: {resumo['total_optativas']} "
+        f"Obrigatórias: {resumo['total_obrigatorias']} ({resumo['carga_horaria_obrigatoria_total']}h, {resumo['total_periodos']} per.) "
+        f"| Optativas: {resumo['total_optativas']} "
         f"| Arestas: {resumo['total_arestas']} (pré={resumo['arestas_prerequisito']}, "
         f"co_mút={resumo['pares_corequisito_mutuos']}, co_uni={resumo['arestas_corequisito_unidirecionais']})"
     )
@@ -799,15 +860,30 @@ def main() -> None:
             f"block={item['blocking_factor']:2d}  delay={item['delay_factor']}  "
             f"cruc={item['cruciality']:2d}  | {item['nome']}"
         )
+    print()
 
-    mdis = next((n for n in grafo["nodes"] if n["codigo"] == "G05MDIS0.02"), None)
-    if mdis:
-        m = mdis["metricas"]
-        print(
-            f"\nReferência G05MDIS0.02 (Matemática Discreta): [{mdis['periodo']}º] "
-            f"score={m['score_criticidade']:.1f} block={m['blocking_factor']} "
-            f"delay={m['delay_factor']} cruc={m['cruciality']} nivel={m['nivel_risco']}"
-        )
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Gera grafos curriculares a partir dos JSONs do SIGAA.")
+    parser.add_argument("--input", type=Path, help="Caminho do JSON de entrada (materias_*.json).")
+    parser.add_argument("--output", type=Path, help="Caminho do JSON de saída (grafo_*.json).")
+    parser.add_argument("--all", action="store_true", help="Processa todos os cursos configurados em dataset/cursos_config.json.")
+    args = parser.parse_args()
+
+    if args.all:
+        if not CONFIG_PATH.exists():
+            raise FileNotFoundError(f"Arquivo de configuração não encontrado: {CONFIG_PATH}")
+        with CONFIG_PATH.open("r", encoding="utf-8") as f:
+            config = json.load(f)
+        for curso in config.get("cursos", []):
+            inp = ROOT_DIR / curso["input"]
+            out = ROOT_DIR / curso["output"]
+            _processar_curso(inp, out, label=curso.get("nome") or curso.get("id"))
+        return
+
+    input_path = args.input or DATASET_PATH
+    output_path = args.output or OUTPUT_PATH
+    _processar_curso(input_path, output_path)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,11 @@ export function exportarHorarioPDF({
   ofertasByCodigo,
   itemsPorCodigo,
   analise,
+  curso = null,
+  dias = DIAS,
 }) {
+  const sigla = curso?.sigla || 'COM2023'
+  const nomeCurso = curso?.nome || 'Engenharia de Computação'
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
   const W = doc.internal.pageSize.getWidth()
   const H = doc.internal.pageSize.getHeight()
@@ -38,7 +42,7 @@ export function exportarHorarioPDF({
   doc.setFontSize(8.2)
   doc.setTextColor(169, 188, 207)
   doc.text(
-    `COM2023 · Engenharia de Computação · ${analise.totalDisciplinas} disciplinas · ${analise.totalAulasSemana} aulas/sem · ${analise.totalHorasSemestre}h`,
+    `${sigla} · ${nomeCurso} · ${analise.totalDisciplinas} disciplinas · ${analise.totalAulasSemana} aulas/sem · ${analise.totalHorasSemestre}h`,
     margin,
     12.5,
   )
@@ -55,27 +59,28 @@ export function exportarHorarioPDF({
   const rows = buildHorarioRows({
     ocupacaoPorCelula: analise.ocupacaoPorCelula,
     exibirNoite: hasNoite,
+    dias,
   })
 
   const gridTop = 21
   const gridLeft = margin
   const timeColW = 22
-  const dayColW = (W - margin * 2 - timeColW) / DIAS.length
+  const dayColW = (W - margin * 2 - timeColW) / dias.length
   const headerH = 7.5
   const rowH = Math.min(22, (H - gridTop - headerH - 36) / Math.max(1, rows.length))
 
   // Cabeçalho dos dias
   doc.setFillColor(231, 238, 244)
-  doc.rect(gridLeft, gridTop, timeColW + dayColW * DIAS.length, headerH, 'F')
+  doc.rect(gridLeft, gridTop, timeColW + dayColW * dias.length, headerH, 'F')
   doc.setDrawColor(202, 215, 227)
   doc.setLineWidth(0.25)
-  doc.rect(gridLeft, gridTop, timeColW + dayColW * DIAS.length, headerH, 'S')
+  doc.rect(gridLeft, gridTop, timeColW + dayColW * dias.length, headerH, 'S')
 
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8.2)
   doc.setTextColor(31, 29, 26)
   doc.text('Horário', gridLeft + timeColW / 2, gridTop + 5, { align: 'center' })
-  DIAS.forEach((dia, i) => {
+  dias.forEach((dia, i) => {
     const x = gridLeft + timeColW + i * dayColW
     doc.line(x, gridTop, x, gridTop + headerH)
     doc.text(dia, x + dayColW / 2, gridTop + 5, { align: 'center' })
@@ -85,9 +90,9 @@ export function exportarHorarioPDF({
   rows.forEach((row, rIdx) => {
     const y = gridTop + headerH + rIdx * rowH
     doc.setFillColor(rIdx % 2 === 0 ? 255 : 250, rIdx % 2 === 0 ? 255 : 249, rIdx % 2 === 0 ? 255 : 246)
-    doc.rect(gridLeft, y, timeColW + dayColW * DIAS.length, rowH, 'F')
+    doc.rect(gridLeft, y, timeColW + dayColW * dias.length, rowH, 'F')
     doc.setDrawColor(227, 224, 214)
-    doc.line(gridLeft, y, gridLeft + timeColW + dayColW * DIAS.length, y)
+    doc.line(gridLeft, y, gridLeft + timeColW + dayColW * dias.length, y)
 
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(7.6)
@@ -98,7 +103,7 @@ export function exportarHorarioPDF({
     doc.setTextColor(115, 110, 102)
     doc.text(`${row.inicio}–${row.fim}`, gridLeft + timeColW / 2, y + rowH * 0.72, { align: 'center' })
 
-    DIAS.forEach((dia, dIdx) => {
+    dias.forEach((dia, dIdx) => {
       const x = gridLeft + timeColW + dIdx * dayColW
       doc.setDrawColor(227, 224, 214)
       doc.line(x, y, x, y + rowH)
@@ -157,7 +162,7 @@ export function exportarHorarioPDF({
   const gridTotalH = headerH + rows.length * rowH
   doc.setDrawColor(190, 185, 174)
   doc.setLineWidth(0.35)
-  doc.rect(gridLeft, gridTop, timeColW + dayColW * DIAS.length, gridTotalH, 'S')
+  doc.rect(gridLeft, gridTop, timeColW + dayColW * dias.length, gridTotalH, 'S')
 
   // Resumo compacto das disciplinas abaixo do grid
   const listTop = gridTop + gridTotalH + 5
@@ -187,7 +192,7 @@ export function exportarHorarioPDF({
 
   doc.setFontSize(6.5)
   doc.setTextColor(130, 124, 114)
-  doc.text('COM2023 · github.com/Felipe0132/grafo-curricular', W - margin, H - 4, { align: 'right' })
+  doc.text(`${sigla} · github.com/Felipe0132/grafo-curricular`, W - margin, H - 4, { align: 'right' })
 
-  doc.save(`horario-COM2023-${periodoAtual}P.pdf`)
+  doc.save(`horario-${sigla}-${periodoAtual}P.pdf`)
 }

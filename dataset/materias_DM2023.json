@@ -1,0 +1,2994 @@
+{
+  "metadados": {
+    "codigo_matriz": "DM2023",
+    "matriz_curricular": "16534398 - DESIGN DE MODA - DIVINÓPOLIS - BACHARELADO - Presencial - N",
+    "periodo_entrada_vigor": "2023.1",
+    "total_materias": 112,
+    "coletado_em": "2026-12-29T23:40:09.263Z"
+  },
+  "materias": [
+    {
+      "sigaa_id": 3787,
+      "codigo": "G05AMOD0.02",
+      "nome": "ANTROPOLOGIA DA MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05AMOD0.01 )",
+        "codigos": [
+          "G05AMOD0.01"
+        ]
+      },
+      "ementa": "Compreensão dos conceitos que envolvem a área da antropologia da moda. Investigação sobrea origem da humanidade, passado cultural e a relação com o presente. Apresentação de estudosantropológicos e a relação da moda na sociedade vigente. Esclarecimentos sobre sociologia da moda, amoda como sistema cultural, as questões de identidades associadas à moda, a formação de grupos sociais,comunidades e povos."
+    },
+    {
+      "sigaa_id": 3816,
+      "codigo": "G05CAMO0.02",
+      "nome": "CRIAÇÃO DE ACESSÓRIOS DE MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05CAMO0.01 ) )",
+        "codigos": [
+          "G05CAMO0.01"
+        ]
+      },
+      "ementa": "Pesquisa de materiais alternativos. Reciclagem de materiais para aplicação emacessórios. Análise da função estética dos acessórios de moda. Desenvolvimento de coleção deacessórios da moda."
+    },
+    {
+      "sigaa_id": 3803,
+      "codigo": "G05CMES0.02",
+      "nome": "CONSULTORIA DE MODA E ESTILO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05CMES0.01 )",
+        "codigos": [
+          "G05CMES0.01"
+        ]
+      },
+      "ementa": "Compreensão da função de consultoria de moda e estilo e demais profissionais da área.Esclarecimentos as noções gerais da formação estrutural do corpo humano, diversidades de corpos,diversidades étnico-racial, de gênero, e da língua, da cultura e a relação individual que cada ser humano temno direito da escolha da vestimenta e na construção de estilo. Apresentação sobre teoria da cor, a cartela decores, modelagens, estampas, tecidos, acessórios e calçados. Identificação e composição dos estilos/ looks e arelação com os estilos universais. Apresentação da prestação de serviços como consultor de moda e estilo paraauxiliar na imagem por meio da construção do marketing pessoal/profissional."
+    },
+    {
+      "sigaa_id": 3788,
+      "codigo": "G05DPRO0.01",
+      "nome": "DESIGN DE PRODUTO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Estudo da História do Design de Produtos. Estudo de metodologias e bases para criaçãode novos objetos. Análise e crítica do Design de Produtos no contexto brasileiro.Desenvolvimento de projeto de Design de Produto."
+    },
+    {
+      "sigaa_id": 3797,
+      "codigo": "G05IDIR0.01",
+      "nome": "INTRODUÇÃO AO DIREITO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 7CECOM.073 OU G11IDIR1.01 OU G00IDIR1.01 OU SEM.039 OU 3ECAUT.041 OU G08INTD OU G09INTD OU 2DG.020 OU DFG.41 OU G04IDIR0.01 OU G10IDIR0.01 OU G03IDIR0.02 OU G03IDIR0.01 OU G08IDIR0.01 OU G07LCMA0.01 ) )",
+        "codigos": [
+          "CECOM.073",
+          "G11IDIR1.01",
+          "G00IDIR1.01",
+          "SEM.039",
+          "ECAUT.041",
+          "G08INTD",
+          "G09INTD",
+          "DFG.41",
+          "G04IDIR0.01",
+          "G10IDIR0.01",
+          "G03IDIR0.02",
+          "G03IDIR0.01",
+          "G08IDIR0.01",
+          "G07LCMA0.01"
+        ]
+      },
+      "ementa": "Sistema constitucional brasileiro; noções básicas de direito civil, empresarial, administrativo, trabalho e tributário; regulamentação profissional."
+    },
+    {
+      "sigaa_id": 3789,
+      "codigo": "G05INECO0.01",
+      "nome": "INTRODUÇÃO À ECONOMIA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.047 ) OU ( G04IECO0.01 ) OU ( G08IECO0.01 ) )",
+        "codigos": [
+          "SEM.047",
+          "G04IECO0.01",
+          "G08IECO0.01"
+        ]
+      },
+      "ementa": "Microeconomia: Oferta e demanda, elasticidade; teoria do consumidor: teoria da utilidade, preferências, tipos de utilidade, escolha ótima, derivação da curva de demanda; teoria da produção: função de produção, produtividade marginal decrescente, rendimentos de escala, custos, escolha ótima da firma; estruturas de mercado; falhas de mercado. Macroeconomia: Agregados macroeconômicos, fluxo circular da renda; balanço de pagamentos; câmbio; moeda, política monetária, inflação; política fiscal, modelo keynesiano simples, curva de Laffer."
+    },
+    {
+      "sigaa_id": 3786,
+      "codigo": "G05LGPE0.01",
+      "nome": "LIDERANÇA E GESTÃO DE PESSOAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Liderança. Teorias sobre Liderança. Estilos de Liderança. Inteligência Emocional.Competências da Inteligência Emocional. Liderança e Formação de Equipes de AltoDesempenho. Comunicação e Liderança. Estratégias de Liderança na Gestão de Equipes.Empregabilidade. Desenvolvimento Pessoal e Profissional. Fundamentos de Gestão de Pessoasnas Organizações. Subsistemas de Gestão de Pessoas."
+    },
+    {
+      "sigaa_id": 3796,
+      "codigo": "G05LIBR1.01",
+      "nome": "LIBRAS I",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 5MECA.149 OU G00LIBR1.01 ) )",
+        "codigos": [
+          "MECA.149",
+          "G00LIBR1.01"
+        ]
+      },
+      "ementa": "Língua brasileira de sinais - Libras e suas especificidades. História, cultura e identidade dos surdos. Parâmetros linguísticos. Sinais temáticos contextualizados com atividades e práticas de sinalização. Abordagens de comunicação inicial com os surdos."
+    },
+    {
+      "sigaa_id": 3804,
+      "codigo": "G05LIBR2.01",
+      "nome": "LIBRAS II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.218 ) OU ( G00LIBR2.01 ) )",
+        "codigos": [
+          "SEM.218",
+          "G00LIBR2.01"
+        ]
+      },
+      "ementa": "A evolução histórica até os dias atuais. Filosofias educacionais em relação aos surdos. Aprofundamento das práticas conversacionais em Libras, em suas diversas formas de comunicação, contextualizado por situações do cotidiano em espaços diversos"
+    },
+    {
+      "sigaa_id": 1592,
+      "codigo": "G05MCAM0.01",
+      "nome": "MODELAGEM E CONFECÇÃO DE ACESSÓRIOS DE MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Análise da função estética dos diferentes tipos de modelos de acessórios nos diversos materiais. Aplicação da modelagem. Ficha técnica. Processos de montagem dos acessórios."
+    },
+    {
+      "sigaa_id": 3805,
+      "codigo": "G05MIDR0.01",
+      "nome": "MODA INCLUSIVA, DIVERSIDADE E REPRESENTATIVIDADE",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05PCR004.1 )",
+        "codigos": [
+          "GT05PCR004.1"
+        ]
+      },
+      "ementa": "História da moda inclusiva e os principais designers que criaram produtos de moda inclusiva.Apresentação de tecidos e materiais em relação às questões ergonômicas, diante das deficiências visuais,auditivas, motoras, psicomotoras, entre outras. Investigação da moda inclusiva com ênfase no mercado varejo.Planejamento e desenvolvimento de projetos com pesquisa, briefing, criação e produção de produtos com focona moda inclusiva."
+    },
+    {
+      "sigaa_id": 3806,
+      "codigo": "G05OPEV0.02",
+      "nome": "ORGANIZAÇÃO E PRODUÇÃO DE EVENTOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PMOD0.02 ) )",
+        "codigos": [
+          "G05PMOD0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05OPEV0.01 )",
+        "codigos": [
+          "G05OPEV0.01"
+        ]
+      },
+      "ementa": "Apresentação dos processos legais, legislação e conhecimentos que envolvem a organização eprodução de eventos. Esclarecimento sobre o briefing, fluxograma e o cronograma de produção. Identificaçãode cada profissional necessário, que será contratado, de acordo com as demandas do evento. Especificaçõessobre Locação, cenário, direção de arte, iluminação e todos os elementos de cena, que serão necessários paraorganização e produção. Compreensão sobre tipos de eventos, linguagens, conceitos e comunicação."
+    },
+    {
+      "sigaa_id": 3780,
+      "codigo": "G05PPRO2.02",
+      "nome": "PRÁTICA DE PROTOTIPAGEM II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PPRO1.02 ) )",
+        "codigos": [
+          "G05PPRO1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05PDCCO0.01 ) )",
+        "codigos": [
+          "G05PDCCO0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Planejamento e confecção de protótipos de uma coleção comercial. Processo de riscoe corte de protótipos. Elaboração e preenchimento de fichas técnicas. Estudo de métodos, tempose movimentos das sequências operacionais no processo produtivo."
+    },
+    {
+      "sigaa_id": 6822,
+      "codigo": "GMDMO.00004",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: DESENHO DIGITAL 2D - MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 135,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Entender o computador como ferramenta criativa nos campos da Arte e do Design; Utilizar softwares específicos para a domínio técnico e compreensão das diferentes naturezas da imagem digital, nomeadamente, vectorial e bitmap; Conceber e editar de modo normativo e criativo, imagens para aplicação em contextos estéticos e/ou projetuais."
+    },
+    {
+      "sigaa_id": 6823,
+      "codigo": "GMDMO.00005",
+      "nome": "TÓPICOS ESPECIAIS EM HUMANIDADES E CIÊNCIAS SOCIAIS APLICADAS: INVESTIGAÇÃO EM ARTES PLÁSTICAS - MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 135,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Compreender a importância da investigação no campo das Artes Plásticas; Entender como fundamental a realização a partir da prévia investigação do trabalho artístico; Descrever, analisare interpretar dados e resultados provenientes de uma investigação; Compreender os pressupostos de uma investigação científica: conceitos e questões metodológicas de instrumentação; recolha de dados; análise de dados e interpretação de dados.Visa possuir capacidade para planejar e implementar a investigação no campo das artes plásticas; Elaboração de projetos e relatórios de investigação adequados à investigação no campo das artes plásticas. Trabalhar autonomamente, na pesquisa, na recolha e na interpretação de informação no contexto da investigação no campo das artes plásticas."
+    },
+    {
+      "sigaa_id": 6824,
+      "codigo": "GMDMO.00006",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS: MODELAÇÃO E MODELAGEM - MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 135,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conhecer os diferentes materiais, as suas propriedades, características físicas e respetivas funções, relacionando-a com a expressividade plástica; Descobrir a estrutura das formas visuais, relacionando as partes com o todo; Aprofundar os conhecimentos, experimentando outros novos na execução dos projetos, com preocupação de rigor, autonomia e fundamentação das suas opções; Utilizar corretamente os utensílios, as ferramentas, os equipamentos, bem como o vocabulário específico; Compreender os aspetos históricos, sociais, económicos e culturais, relacionando-os com os conhecimentos científicos; Conceber projetos de forma autónoma, criativa e fundamentada."
+    },
+    {
+      "sigaa_id": 6825,
+      "codigo": "GMDMO.00007",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS: OPÇÃO I – VIDRO E MOSAICO - MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 135,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conhecer a origem e a evolução do vidro e do mosaico; Compreender os aspetos sociais, culturais e artísticos associados ao uso do vidro e do mosaico; Conhecer as abordagens tradicionais e contemporâneas do vidro e do mosaico; Conhecer as características e propriedades do vidro e mosaico; Conhecer métodos, processos, técnicas e materiais para manipulação e aplicação artística do vidro e do mosaico."
+    },
+    {
+      "sigaa_id": 6826,
+      "codigo": "GMDMO.00008",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS ILUSTRAÇÃO - MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 135,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Dominar a noção de ilustração e conhece os seus campos de criação e aplicação; Interpretar e relaciona as diferentes naturezas dos elementos visuais, nomeadamente tipográficos e imagéticos; Dominar a criação, interpretação e transmissão de conceitos comunicativos a partir e para textos e imagens; e Conceber e desenvolve projetos ilustrativos para diferentes aplicações gráficas."
+    },
+    {
+      "sigaa_id": 5489,
+      "codigo": "GT05CHCAL001.1",
+      "nome": "TÓPICOS ESPECIAIS EM CIÊNCIAS HUMANAS, SOCIAIS APLICADAS E LETRAS: INTRODUÇÃO À ADMINISTRAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( INTADM )",
+        "codigos": []
+      },
+      "ementa": "Introdução à administração; escolas e contribuições à teoria geral da administração; funções básicas da administração de recursos humanos; administração de suprimentos;administração financeira: uma abordagem na empresa moderna."
+    },
+    {
+      "sigaa_id": 3808,
+      "codigo": "GT05CHSAL000.0",
+      "nome": "TÓPICOS ESPECIAIS EM CIÊNCIAS HUMANAS, SOCIAIS APLICADAS E LETRAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Componente cadastrado para conferência de PPC. Não deve ser ofertado."
+    },
+    {
+      "sigaa_id": 5513,
+      "codigo": "GT05DMD006.1",
+      "nome": "TOPICOS ESPECIAIS EM DESIGN DE MODA: HISTORIA DA ARTE E DO DESIGN II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05HADE2.01 )",
+        "codigos": [
+          "G05HADE2.01"
+        ]
+      },
+      "ementa": "História da arte. História do design. Diferenças e semelhanças entre arte e design. Análise de temas históricos com relação à estética, funcionalidade, arte e design. Movimentos e a formação do design. Processos da metodologia de pesquisa envolvendo os fundamentos do design."
+    },
+    {
+      "sigaa_id": 5483,
+      "codigo": "GT05DMD1.01",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: DESIGN DE INTERIORES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MOD006.1 )",
+        "codigos": [
+          "G05MOD006.1"
+        ]
+      },
+      "ementa": "A disciplina propõe reflexões sobre a relação das tendências da moda do vestuário aplicada ao design de interiores. Além disso, por meio de produção de maquetes (físicas ou digitais), os estudantes terão conhecimentos de todas as etapas, que envolvem um projeto de design de interiores, representações técnicas e possíveis aplicações dos conhecimentos da área do design de moda na criação de ambientes."
+    },
+    {
+      "sigaa_id": 5484,
+      "codigo": "GT05DMD2.01",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: FIGURINO PARA TEATRO, TV E CINEMA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05MOD002.1 )",
+        "codigos": [
+          "GT05MOD002.1"
+        ]
+      },
+      "ementa": "A disciplina pretende capacitar o aluno na criação e produção de figurinos a partir da análise e compreensão de um texto dramatúrgico ou roteiros de Televisão ou Cinema, instigando o discente a elaborar esboços da ideia de acordo com as cenas, levando em consideração a relação do corpo, tempo, espaço e o estado psicológico de cada personagem"
+    },
+    {
+      "sigaa_id": 5485,
+      "codigo": "GT05DMD3.01",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: FUNDAMENTOS DA INFORMÁTICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05FINF0.01 )",
+        "codigos": [
+          "G05FINF0.01"
+        ]
+      },
+      "ementa": "Iniciação aos conceitos básicos de informática. Apresentação dos softwares gráficos aplicados à moda. Composição, cores, brilhos, contrastes. Aplicação de cores e texturas para finalização. Recortes e composição de imagens"
+    },
+    {
+      "sigaa_id": 5500,
+      "codigo": "GT05DMD4.01",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: TÉCNICAS AVANÇADAS DE ILUSTRAÇÃO MANUA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05DEFM0.01 ) E ( G05DIMO0.01 ) )",
+        "codigos": [
+          "G05DEFM0.01",
+          "G05DIMO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MOD007.1 )",
+        "codigos": [
+          "G05MOD007.1"
+        ]
+      },
+      "ementa": "A disciplina propõe o estudo e a aplicação de técnicas e experimentações no processo de criação, visando auxiliar o futuro designer na representação do croqui de moda e peças do vestuário através de técnicas avançadas da ilustração manual. Além da montagem de portfólio para apresentação no mercado de trabalho"
+    },
+    {
+      "sigaa_id": 5505,
+      "codigo": "GT05DMD5.01",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: TEORIA DA COR",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05TCOR0.01 )",
+        "codigos": [
+          "G05TCOR0.01"
+        ]
+      },
+      "ementa": "As cores na moda. Teorias da cor. Princípios de colorimetria. Natureza, estrutura epropriedades das cores. Significados e aplicabilidade das cores no Design. Tintas e corantes. Aplicações da cor em materiais diversos. Análise de resultados.."
+    },
+    {
+      "sigaa_id": 5953,
+      "codigo": "GT05DMO001.1",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: DESENHO DE PRODUTOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05MOD009.1 )",
+        "codigos": [
+          "GT05MOD009.1"
+        ]
+      },
+      "ementa": "A disciplina propõe a prática de desenho de objetos e produtos tridimensionais afim deproporcionar ao aluno uma experiência em projetos criativos para outros produtosdentro do design além de roupas. Será feita a prática de desenhos de objetosexplorando técnicas de representação tridimensional como ponto de fuga, luz esombra, representação de materiais e proporcionalidade."
+    },
+    {
+      "sigaa_id": 5954,
+      "codigo": "GT05DMO002.1",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: DIREÇÃO CRIATIVA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PDCC0.02 ) )",
+        "codigos": [
+          "G05PDCC0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05MOD007.1 ) )",
+        "codigos": [
+          "GT05MOD007.1"
+        ]
+      },
+      "ementa": "A disciplina propõe reflexões sobre o papel do diretor criativo, da gestão dos processoscriativos no planejamento e desenvolvimento de uma coleção criada de forma coletivana indústria, dos processos produtivos e das estratégias de comunicação para olançamento da marca/ produtos de moda no mercado. Diante disso, propõe investigartendências, público-alvo, principais meios de produção, novos materiais e tecnologias.Além disso, por ser um trabalho que envolve a gestão criativa de uma marca, por meiode um trabalho em equipe e gestão de pessoas nos setores criativos e produtivos, seráplanejado e desenvolvido uma coleção de moda coletiva. Neste contexto, conhecidocomo co-criação em moda, a partir de pesquisas e seleções de temáticas, comoacontece nas grandes indústrias do mercado de moda, sugere as criações dosprotótipos da coleção."
+    },
+    {
+      "sigaa_id": 5955,
+      "codigo": "GT05DMO003.1",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: ILUSTRAÇÃO DE CALÇADOS, BOLSAS E ACESSÓRIOS PARA O CROQUI DE MODA.",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05DIMO0.01 ) )",
+        "codigos": [
+          "G05DIMO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05MOD005.1 )",
+        "codigos": [
+          "GT05MOD005.1"
+        ]
+      },
+      "ementa": "A disciplina propõe o estudo e a prática do desenho tridimensional de calçados, bolsase acessórios para o croqui de moda, a fim de estabelecer a composição do vestuário narepresentação das ilustrações de coleções de moda."
+    },
+    {
+      "sigaa_id": 6000,
+      "codigo": "GT05DMO006.1",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: TEORIAS DA MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05MOD004.1 )",
+        "codigos": [
+          "GT05MOD004.1"
+        ]
+      },
+      "ementa": "A disciplina aborda textos fundamentais para pensar a moda como um sistema e as relaçõesda moda com as mudanças sociais através de textos teóricos clássicos e contemporâneos.Além disso, a disciplina tem como objetivo discutir possibilidades decoloniais e queer para osestudos de moda."
+    },
+    {
+      "sigaa_id": 7027,
+      "codigo": "GT05DMO012.1",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: DESIGN DE CALÇADOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05DEFM0.01 E G05DTMO0.02 ) )",
+        "codigos": [
+          "G05DEFM0.01",
+          "G05DTMO0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Desenvolver a criação de calçados de variados estilos, considerando as tendências de moda, materiais e aspectos ergonômicos. Desenvolver desenhos de calçados manualmente. Pesquisar tendências de moda e consumo relacionados a calçados. Desenvolver combinações de cores e materiais para calçados. Compreender processos de produção de calçados."
+    },
+    {
+      "sigaa_id": 7165,
+      "codigo": "GT05DMO013.1",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA: IDIOMAS TÉCNICOS APLICADOS AO VESTUÁRIO E ACESSÓRIOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( G05CGAM0.01 )",
+        "codigos": [
+          "G05CGAM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A disciplina promove o desenvolvimento prático de desenhos técnicos de vestuário e acessórios aplicados ao mercado internacional, utilizando softwares vetoriais em laboratório de informática. Além disso, aborda o estudo e a aplicação do repertório terminológico em inglês e francês instrumentais, voltados às cadeias do vestuário (feminino, masculino e agênero), dos calçados e dos acessórios de moda. Compreende a identificação de nomenclaturas de peças do vestuário, acessórios, calçados, materiais, aviamentos e composições têxteis.\""
+    },
+    {
+      "sigaa_id": 3798,
+      "codigo": "GT05DMOD0.00",
+      "nome": "TÓPICOS ESPECIAIS EM DESIGN DE MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Componente cadastrado para conferência de PPC. Não deve ser ofertado."
+    },
+    {
+      "sigaa_id": 3807,
+      "codigo": "GT05GCM000.0",
+      "nome": "TÓPICOS ESPECIAIS EM GESTÃO E COMUNICAÇÃO DE MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Componente cadastrado para conferência de PPC. Não deve ser ofertado."
+    },
+    {
+      "sigaa_id": 5486,
+      "codigo": "GT05GCM001.1",
+      "nome": "TÓPICOS ESPECIAIS EM GESTÃO E COMUNICAÇÃO EM MODA: GESTÃO DE PESSOAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05GPES0.01 )",
+        "codigos": [
+          "G05GPES0.01"
+        ]
+      },
+      "ementa": "Conceitos. Objetivos e papel. Evolução, principais problemas e tendências. Planejamento de recursos humanos. Funções básicas: análise e descrição de cargos, recrutamento e seleção, treinamento e desenvolvimento. Cargos, salários e benefícios, avaliação de desempenho, planejamento de carreira. Gestão de pessoas nas organizações. Planejamento estratégico de gestão de pessoas. Suprimento de pessoal. Treinamento e desenvolvimento de pessoas. Avaliação de desempenho, remuneração, administração das relações com o funcionário, comportamento organizacional, técnicas de recrutamento, currículo"
+    },
+    {
+      "sigaa_id": 5487,
+      "codigo": "GT05GCM002.1",
+      "nome": "TÓPICOS ESPECIAIS EM GESTÃO E COMUNICAÇÃO EM MODA: GESTÃO DE PRODUTOS E MARCAS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": "( GT05GCM003.1 )",
+        "codigos": [
+          "GT05GCM003.1"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( G05GPMA0.01 )",
+        "codigos": [
+          "G05GPMA0.01"
+        ]
+      },
+      "ementa": "Gerência de Marcas no contexto da organização de Marketing. Fundamentos do conceito de marcas. Histórico da utilização de marcas. Marketing de experiência. Inovação em produtos. Etapas para lançamento de novos produtos. Ciclo de vida do produto. Estratégia para o ciclo de vida dos produtos. Análise do portfólio de produtos."
+    },
+    {
+      "sigaa_id": 5494,
+      "codigo": "GT05GCM003.1",
+      "nome": "TÓPICOS ESPECIAIS EM GESTÃO E COMUNICAÇÃO EM MODA: ORGANIZAÇÃO EMPRESARIAL A",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( SEM.080 )",
+        "codigos": [
+          "SEM.080"
+        ]
+      },
+      "ementa": "Tipos de empresas e estruturas organizacionais. Diagramas de montagem e deprocesso. Otimização do ciclo produtivo e disposição de equipamentos. Planejamento e controle da produção. Sistema de controle e operacionalização. Organogramas. Técnicas de identificação e aproveitamento de oportunidades na aquisição e gerenciamento dos recursos necessários ao negócio. Plano de negócios"
+    },
+    {
+      "sigaa_id": 6029,
+      "codigo": "GT05MOD010.1",
+      "nome": "TÓPICOS ESPECIAIS EM MODA: CERÂMICA II – MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A unidade curricular de cerâmica II pretende abordar todas as questões ligadas à cozedura, respetivasreações físicas e químicas. A componente teórica ao nível histórica é dada depois de enunciadas asnormas de segurança a seguir nesta técnica. A nível prático o aluno irá conhecer as diversas técnicas dedecoração pictórica desde os gregos até aos árabes."
+    },
+    {
+      "sigaa_id": 6030,
+      "codigo": "GT05MOD011.1",
+      "nome": "TÓPICOS ESPECIAIS EM MODA: MODELAÇÃO DIGITAL 3D – MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Introdução; Desenho Técnico; Noções básicas de computação gráfica; Formação e prática de operação;As saídas e produtos dos programas; Caso-estudo"
+    },
+    {
+      "sigaa_id": 6031,
+      "codigo": "GT05MOD012.1",
+      "nome": "TÓPICOS ESPECIAIS EM MODA: PINTURA II – MOBILIDADE ACADÊMICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Contextualização teórica. Abordagem à pintura contemporânea. Desenvolvimento daprática individual."
+    },
+    {
+      "sigaa_id": 5499,
+      "codigo": "GT05NMO001.1",
+      "nome": "TÓPICOS ESPECIAIS EM NEGÓCIOS DE MODA: STARTUPS: COMO DESENVOLVER NEGÓCIOS INOVADORES",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05NDM001.1 )",
+        "codigos": [
+          "GT05NDM001.1"
+        ]
+      },
+      "ementa": "Desenvolvimento de negócios inovadores – Startups. Clientes e uso dos produtos. Processos para implantar a startup enxuta. Modelagem do negócio."
+    },
+    {
+      "sigaa_id": 3799,
+      "codigo": "GT05PCR000.0",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Componente cadastrado para conferência de PPC. Não deve ser ofertado."
+    },
+    {
+      "sigaa_id": 5242,
+      "codigo": "GT05PCR001.1",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS: FOTOGRAFIA E VÍDEO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A disciplina propõe reflexões sobre a relação do design de moda e os principaisrecursos audiovisuais, o uso da fotografia e do vídeo para difusão, persuasão edivulgação de produtos no mercado. Além disso, por meio de conhecimentos sobre asconfigurações da câmera fotográfica, direção de fotografia e vídeo, direção demodelos/ atores e demais instrumentos tecnológicos, pretende-se aprofundar sobre alinguagem audiovisual. O aprendizado será baseado em projetos autorais, que tem afinalidade realizar produções experimentais para mídias digitais através de técnicas deiluminação, equipamentos, acessórios e cenários disponíveis."
+    },
+    {
+      "sigaa_id": 5503,
+      "codigo": "GT05PCR002.1",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS: TECNOLOGIA ASSISTIVA APLICADA À EDUCAÇÃO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05HUM001.1 ) OU ( GT05HCSA001.1 )",
+        "codigos": [
+          "GT05HUM001.1",
+          "GT05HCSA001.1"
+        ]
+      },
+      "ementa": "Por que e para que estudar sobre tecnologia assistiva Inclusão; Acessibilidade; Tecnologia Assistiva; Inclusão Social e Acessibilidade através da TA; Técnicas de Acessibilidade aplicadas em contextos educacionais:Desenho Universal e Metodologias de Ensino Desenho Universal para a Aprendizagem (DUA)."
+    },
+    {
+      "sigaa_id": 7164,
+      "codigo": "GT05PCR005.1",
+      "nome": "TÓPICOS ESPECIAIS EM PROCESSOS CRIATIVOS: JORNALISMO E PRODUÇÃO DE MODA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A disciplina instiga reflexões sobre o jornalismo e a produção de moda como vertentes complementares da comunicação textual e visual nas mídias digitais e impressas. Para isso, propõe a produção de textos jornalísticos a partir da apuração, reportagem e crítica de tendências, bem como da investigação do impacto comportamental, cultural e econômico da sociedade na indústria da moda e vice-versa. A partir dos textos jornalísticos produzidos, serão realizadas pesquisas e práticas de produção de moda visando à materialização de narrativas visuais, englobando o planejamento, a organização e a execução de ensaios fotográficos e editoriais."
+    },
+    {
+      "sigaa_id": 5493,
+      "codigo": "GT05PIM002.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: MODELAGEM INDUSTRIAL III",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( G05MIND2.02 )",
+        "codigos": [
+          "G05MIND2.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MIND3.01 )",
+        "codigos": [
+          "G05MIND3.01"
+        ]
+      },
+      "ementa": "Interpretação de modelos infantil, masculino e feminino. Ampliação e Redução dosmoldes"
+    },
+    {
+      "sigaa_id": 5504,
+      "codigo": "GT05PIM003.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: TECNOLOGIA DA PRODUÇÃO III",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( G05TPRO2.01 )",
+        "codigos": [
+          "G05TPRO2.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05TPRO3.01 )",
+        "codigos": [
+          "G05TPRO3.01"
+        ]
+      },
+      "ementa": "Treinamento nas máquinas especiais. Montagem de peças piloto. Prática da célula deprodução. Desenvolvimento da confecção do produto."
+    },
+    {
+      "sigaa_id": 5506,
+      "codigo": "GT05PIM004.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: VESTUÁRIO MASCULINO E INFANTI",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05DEFM0.01 E G05DTMO0.02 ) OU ( G05DTMO0.01 E G05DIMO0.01 ) )",
+        "codigos": [
+          "G05DEFM0.01",
+          "G05DTMO0.02",
+          "G05DTMO0.01",
+          "G05DIMO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MOD008.1 )",
+        "codigos": [
+          "G05MOD008.1"
+        ]
+      },
+      "ementa": "A disciplina propõe o estudo das peças do vestuário masculino e infantil para os diferentes seguimentos do mercado da moda. Assim como as nomenclaturas, formas e representações do vestuário no croqui estático e em movimento"
+    },
+    {
+      "sigaa_id": 5507,
+      "codigo": "GT05PIM005.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: ZERO WASTE X CONSUMO",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05MOD003.1 )",
+        "codigos": [
+          "GT05MOD003.1"
+        ]
+      },
+      "ementa": "A disciplina pretende discutir as referencias bibliográficas acerca do aproveitamento na modelagem com foco na redução de resíduo sólido e apresentar o consumo empregado no setor de corte como alternativa para redução de resíduos em curto, médio e longo prazos"
+    },
+    {
+      "sigaa_id": 5992,
+      "codigo": "GT05PIM008.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: PROCESSO CRIATIVO NA ARTE TÊXTIL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Reflexão e análise sobre o comportamento têxtil no processo de modelagem do vestuáriofeminino."
+    },
+    {
+      "sigaa_id": 5995,
+      "codigo": "GT05PIM010.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: PRÁTICA DE PROTOTIPAGEM II",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Planejamento e confecção de protótipos de uma coleção comercial. Processo de risco e cortede protótipos. Elaboração e preenchimento de fichas técnicas. Estudo de métodos, tempos emovimentos das sequências operacionais no processo produtivo."
+    },
+    {
+      "sigaa_id": 5997,
+      "codigo": "GT05PIM012.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: MODELAGEM E PROTOTIPAGEM INFANTIL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "A disciplina propõe reflexões sobre o corpo infantil, conceitos de modelagem dovestuário e desenvolvimento de habilidades para a construção de diagramas e basesinterpretativas. Conceitos e princípios ergonômicos e antropométricos de moda infantil,sugere as criações dos protótipos."
+    },
+    {
+      "sigaa_id": 5998,
+      "codigo": "GT05PIM013.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: MANIPULAÇÕES TÊXTEIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Definição de Manipulação Têxtil. Pregas e Plissados. Franzidos e Drapeados. Bordados eApliques. Rendas e Tules."
+    },
+    {
+      "sigaa_id": 6235,
+      "codigo": "GT05PIM021.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: DESIGN TÊXTIL MANUAL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Exploração de técnicas de tecelagem manual aplicadas ao design têxil. Introdução à história da tecelagem e sua relevância cultural. Desenvolvimento de competências em técnicas como tapeçaria, tear de quadros, tricô/crochê e bordados complementares. Experimentação criativa e uso de materiais sustentáveis no processo de criação."
+    },
+    {
+      "sigaa_id": 6767,
+      "codigo": "GT05PIM022.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: CORSETS - MODELAGEM E PROTOTIPAGEM",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PPRO1.02 ) )",
+        "codigos": [
+          "G05PPRO1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Compreender e aplicar os princípios da forma e da construção no desenvolvimentode corsets, explorando modelagem e prototipagem como etapas fundamentais do processo criativo e técnico no design de moda."
+    },
+    {
+      "sigaa_id": 6768,
+      "codigo": "GT05PIM023.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: MÁQUINAS ESPECIAIS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05TPRO1.02 ) )",
+        "codigos": [
+          "G05TPRO1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Programação e operação de maquinário especializado para a produção de peças do vestuário. Confecção de vestuário sustentável utilizando tecidos planos e malhas. Desenvolvimento de Ficha Técnica como ferramenta de padronização e controle de qualidade."
+    },
+    {
+      "sigaa_id": 6769,
+      "codigo": "GT05PIM024.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: ESTAMPARIA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Panorama histórico e cultural da estamparia no contexto do design de moda. Introdução e aplicação de técnicas de impressão têxtil.Fundamentos teóricos e práticos da estamparia aplicada ao design de moda. Desenvolvimento de estampas localizadas e corridas. Estudo de técnicasmanuais, artesanais e industriais de estamparia têxtil. Aplicações experimentais da estamparia na moda"
+    },
+    {
+      "sigaa_id": 6999,
+      "codigo": "GT05PIM025.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRODUÇÃO INDUSTRIAL DE MODA: TECIDOS",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Principais Fibras e Fios Têxteis. Processos de Obtenção dos Tecidos. Principais Tecidos e suas indicações. Caimento dos Tecidos. Padrongens dos Tecidos. Etiquetagem Têxtil."
+    },
+    {
+      "sigaa_id": 5241,
+      "codigo": "GT05PPI001.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: MÉTODOS E TÉCNICAS EM PESQUISA QUALITATIVA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05MCIE0.01 ) )",
+        "codigos": [
+          "G05MCIE0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Conceito de pesquisa qualitativa. Modalidades de pesquisa qualitativa. Planejamento dapesquisa qualitativa. Coleta de dados. A observação na pesquisa qualitativa. Entrevista. Históriade vida. Grupo focal. Análise de conteúdo. Análise de discurso. Análise textual discursiva.Análise temática. Aplicação do método. Análise e interpretação dos dados. Relatório depesquisa."
+    },
+    {
+      "sigaa_id": 5508,
+      "codigo": "GT05PPI002.1",
+      "nome": "TÓPICOS ESPECIAIS EM PRÁTICA PROFISSIONAL E INTEGRAÇÃO CURRICULAR: PRODUÇÃO TÉCNICO-CIENTÍFICA",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05TCCDM1.02 ) E ( G05MPDM0.02 ) )",
+        "codigos": [
+          "G05TCCDM1.02",
+          "G05MPDM0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( G05TCCDM2.02 )",
+        "codigos": [
+          "G05TCCDM2.02"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( G05MOD005.1 )",
+        "codigos": [
+          "G05MOD005.1"
+        ]
+      },
+      "ementa": "Disciplina propõe a compreensão da produção técnico-científica relacionada à área doDesign de moda. Além disso, a disciplina auxilia no processo da criação, estrutura edesenvolvimento de um artigo científico em grupo por meio de uma temática que dialoga com as disciplinas estudadas no decorrer do curso, bem como esclarece sobre publicação em congressos científicos e periódicos nacionais e internacionais."
+    },
+    {
+      "sigaa_id": 17631,
+      "codigo": "SEM.001",
+      "nome": "PORTUGUÊS INSTRUMENTAL",
+      "periodo": null,
+      "natureza": "optativa",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( 7CECOM.007 ) OU ( 2DG.007A ) OU ( 2DG.061 ) OU ( DFG.6 ) OU ( G05LPTA0.01 ) )",
+        "codigos": [
+          "CECOM.007",
+          "DFG.6",
+          "G05LPTA0.01"
+        ]
+      },
+      "ementa": "Ciência da linguagem: signo linguístico, níveis conotativo e denotativo da linguagem, definições e estudo das diferenças entre linguagem escrita e falada. Processo comunicativo. Desenvolvimento de estratégias globais de leitura de textos e análise de discurso. Desenvolvimento da produção de textos técnicos e científicos."
+    },
+    {
+      "sigaa_id": 1442,
+      "codigo": "G05DEFM0.01",
+      "nome": "DESENHO DE EXPRESSÃO E DA FIGURA DE MODA",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Desenvolvimento do traço e composição da linha. Noções de desenho geométrico etécnicas gráficas para o desenho anatômico da figura de moda. O desenho como meio deexpressão do pensamento visual e como meio de representação. O corpo como espaço do objetoprojetual. Os cânones. Proporção em escala. A função comunicativa do desenho. Desenhoanatômico da figura de moda estilizada, feminino, masculino e infantil. Estudo de movimentosda figura de moda estilizada. Criação do espaço cênico para composição da figura."
+    },
+    {
+      "sigaa_id": 1464,
+      "codigo": "G05EAMO0.01",
+      "nome": "ERGONOMIA APLICADA À MODA",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Estudo dos princípios ergonômicos. Caracterização dos tipos de influências do meio no processo produtivo. Conhecimentos acerca de antropometria e conforto. Estudos práticos de Ergonomia aplicada à Moda."
+    },
+    {
+      "sigaa_id": 3760,
+      "codigo": "G05HADE0.02",
+      "nome": "HISTÓRIA DA ARTE E DO DESIGN",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05HADE1.01 E G05HADE2.01 ) OU ( G05HADE0.01 E G05HADE2.01 ) OU ( G05HADE0.01 E GT05DMO005.1 ) )",
+        "codigos": [
+          "G05HADE1.01",
+          "G05HADE2.01",
+          "G05HADE0.01",
+          "GT05DMO005.1"
+        ]
+      },
+      "ementa": "Arte: uma construção social em interação com a cultura e o design. História da arte: da Préhistóriaà Idade Média. História da arte na pós-modernidade. História do design: conceitos, fundamentose princípios estéticos. Diferenças e semelhanças entre arte e design. Movimentos artísticos e a formaçãodo design. Processos da metodologia de pesquisa envolvendo os fundamentos do design."
+    },
+    {
+      "sigaa_id": 3763,
+      "codigo": "G05INSO0.01",
+      "nome": "INTRODUÇÃO À SOCIOLOGIA",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05ISOC0.01 OU G11ISOC1.01 OU G00ISOC1.01 OU G04ISOC0.01 OU 2DG.024 OU HCA04 OU 7CECOM.100 OU G00INTS OU SEM.020 OU DFG.38 OU G09INTS OU G08INTS OU G08ISOCI0.01 OU 4ENGM.209 ) )",
+        "codigos": [
+          "G05ISOC0.01",
+          "G11ISOC1.01",
+          "G00ISOC1.01",
+          "G04ISOC0.01",
+          "HCA04",
+          "CECOM.100",
+          "G00INTS",
+          "SEM.020",
+          "DFG.38",
+          "G09INTS",
+          "G08INTS",
+          "G08ISOCI0.01",
+          "ENGM.209"
+        ]
+      },
+      "ementa": "Estudo dos fundamentos da teoria social sobre o mundo do trabalho necessários à compreensão dos fenômenos concernentes às relações de trabalho no capitalismo do século XXI, sob a égide do neoliberalismo, abordando: as metamorfoses do mundo do trabalho e do processo de produção envolvendo a Ciência, a Técnica e a Tecnologia; as novas formas de acumulação do capital nas sociedades contemporâneas; as mutações sociotécnicas e os impactos da globalização nas relações de trabalho; a reestruturação produtiva; a flexibilização e precarização das relações de trabalho e o desemprego; a ideologia do empreendedorismo; a nova sociabilidade do trabalhador e as trajetórias laborais; a divisão do trabalho impactada pelas relações de classe, de gênero, étnico-raciais e geracionais."
+    },
+    {
+      "sigaa_id": 3761,
+      "codigo": "G05IPIN0.01",
+      "nome": "INTRODUÇÃO À PRODUÇÃO INDUSTRIAL",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Estrutura organizacional da indústria de confecção do vestuário e os principaisprocessos de fabricação. Nomenclatura, tipos de costuras e funcionamento das máquinasconvencionais, eletrônicas, especiais e equipamentos da produção industrial."
+    },
+    {
+      "sigaa_id": 3762,
+      "codigo": "G05TFDE0.01",
+      "nome": "TEORIA E FUNDAMENTOS DO DESIGN",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05TCOR0.01 )",
+        "codigos": [
+          "G05TCOR0.01"
+        ]
+      },
+      "ementa": "Apresentação dos princípios e elementos do design (linha, escala, repetição, espaços, simetria,transparência, textura, equilíbrio, hierarquia, contraste, enquadramento, leiaute, grid, aleatoriedade,direção, regras, quebra de paradigmas, movimento, profundidade, tipografia, composição, colorimetria,entre outros). Estudos da Teoria e os fundamentos do Design e aplicabilidade desses conceitos na criaçãode produtos de moda."
+    },
+    {
+      "sigaa_id": 1467,
+      "codigo": "G05TMTE0.01",
+      "nome": "TECNOLOGIA DE MATERIAIS TÊXTEIS",
+      "periodo": 1,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Indústria têxtil. Fios e fibras têxteis e os tecidos."
+    },
+    {
+      "sigaa_id": 3769,
+      "codigo": "G05CGAM0.01",
+      "nome": "COMPUTAÇÃO GRÁFICA APLICADA À MODA",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( GT05MOD001.1 )",
+        "codigos": [
+          "GT05MOD001.1"
+        ]
+      },
+      "ementa": "Imagem Digital: conceito e aplicações; softwares aplicados; estudos da linguagemvisual digital; representação técnica e estilizada do vestuário; ficha técnica; acessórios;estamparia; edição de textos para publicidade, logomarca; tratamentos e alterações de imagens;catálogos e editoriais."
+    },
+    {
+      "sigaa_id": 3767,
+      "codigo": "G05DTMO0.02",
+      "nome": "DESENHO TÉCNICO DE MODA",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05DTMO0.01 E GT05DMO004.1 ) )",
+        "codigos": [
+          "G05DTMO0.01",
+          "GT05DMO004.1"
+        ]
+      },
+      "ementa": "Desenho técnico: conceito e aplicações, instrumentos. Nomenclatura. Proporção. Escala.Volume. Antropometria. Unidades de medidas. Interpretação/transcrição de croquis/fotografias de moda.Finalidade da ficha técnica: características da ficha técnica, preenchimento da ficha técnica."
+    },
+    {
+      "sigaa_id": 3766,
+      "codigo": "G05HIMO0.02",
+      "nome": "HISTÓRIA DA INDUMENTÁRIA E DA MODA",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05HIMO0.01 )",
+        "codigos": [
+          "G05HIMO0.01"
+        ]
+      },
+      "ementa": "História da indumentária e suas relações com a sociedade no tempo. Tópicos sobre o vestuárioda pré-história ao século XVIII. Características e transformações da moda nos séculos XIX e XX. Reflexosda Revolução Industrial e da Revolução Francesa na produção e no uso da indumentária. Aspectos geraisda moda no século XIX. Transformações sociais, políticas, econômicas e culturais no século XX e seusreflexos na moda. Principais costureiros, designers e estilistas dos períodos estudados. Aspectos geraisda indumentária e da moda no Brasil. Aspectos gerais da moda nos dias atuais."
+    },
+    {
+      "sigaa_id": 3768,
+      "codigo": "G05LCRI0.02",
+      "nome": "LABORATÓRIO DE CRIATIVIDADE",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05LCRI0.01 )",
+        "codigos": [
+          "G05LCRI0.01"
+        ]
+      },
+      "ementa": "Desenvolvimento da criatividade, identidade e estilo por meio da identificação de processosautorais. Capacidade perceptiva, análise e conhecimento dos processos criativos através de recursosmultissensoriais."
+    },
+    {
+      "sigaa_id": 3764,
+      "codigo": "G05MIND1.02",
+      "nome": "MODELAGEM INDUSTRIAL I",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MIND1.01 E G05MIND3.01 ) OU ( G05MIND1.01 E GT05PIM006.1 )",
+        "codigos": [
+          "G05MIND1.01",
+          "G05MIND3.01",
+          "GT05PIM006.1"
+        ]
+      },
+      "ementa": "Conceituações de modelagem do vestuário e desenvolvimento de habilidades para aconstrução das bases interpretativas. Conceitos e princípios ergonômicos e antropométricos."
+    },
+    {
+      "sigaa_id": 3765,
+      "codigo": "G05TBEN0.02",
+      "nome": "TECNOLOGIA DE BENEFICIAMENTOS",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05TBEN0.01 ) )",
+        "codigos": [
+          "G05TBEN0.01"
+        ]
+      },
+      "ementa": "Tecnologia dos acabamentos dos tecidos. Aviamentos. Manipulação têxtil.Interferência na matéria-prima. Introdução à tecnologia ambiental."
+    },
+    {
+      "sigaa_id": 3770,
+      "codigo": "G05TPRO1.02",
+      "nome": "TECNOLOGIA DA PRODUÇÃO I",
+      "periodo": 2,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05TPRO3.01 ) OU ( G05TPRO1.01 E GT05PIM007.1 )",
+        "codigos": [
+          "G05TPRO3.01",
+          "G05TPRO1.01",
+          "GT05PIM007.1"
+        ]
+      },
+      "ementa": "Segurança no trabalho. Conhecimento, domínio e utilização operacional de máquinasde costura industrial convencionais e eletrônicas: reta, overloque e galoneira. Tipos de costurase pespontos. Confecção de elementos básicos de composição do vestuário. Costurabilidade."
+    },
+    {
+      "sigaa_id": 1582,
+      "codigo": "G05DIMO0.01",
+      "nome": "DESENHO E ILUSTRAÇÃO DE MODA",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05DTMO0.01 OU G05DEFM0.01 ) )",
+        "codigos": [
+          "G05DTMO0.01",
+          "G05DEFM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05DMDI0.01 ) )",
+        "codigos": [
+          "G05DMDI0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Desenvolvimento da percepção visual por meio do estudo do estilo individual. Princípios, práticas e técnicas de ilustração de moda e estilização. Estudo e aplicação de cores, formas, volumes e texturas no vestuário e acessórios de moda. Pesquisa de materiais alternativos para aplicação na ilustração."
+    },
+    {
+      "sigaa_id": 3813,
+      "codigo": "G05DMDI0.02",
+      "nome": "DESENHO DE MODA DIGITAL",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05DMDI0.01 ) )",
+        "codigos": [
+          "G05DMDI0.01"
+        ]
+      },
+      "ementa": "Imagem Digital: conceito e aplicações; softwares aplicados; estudos da linguagem visual digital;representação técnica e estilizada do vestuário; ficha técnica; acessórios; estamparia; edição de textos parapublicidade, logomarca; tratamentos e alterações de imagens; catálogos e editoriais."
+    },
+    {
+      "sigaa_id": 3771,
+      "codigo": "G05MIND2.02",
+      "nome": "MODELAGEM INDUSTRIAL II",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( G05MIND1.02 OU G05MIND1.01 )",
+        "codigos": [
+          "G05MIND1.02",
+          "G05MIND1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MIND2.01 )",
+        "codigos": [
+          "G05MIND2.01"
+        ]
+      },
+      "ementa": "Interpretação de desenho técnico e modelagens. Prática de modelagem paravestuário. Graduação e acabamentos de modelagem para peças do vestuário."
+    },
+    {
+      "sigaa_id": 3772,
+      "codigo": "G05MSCO0.02",
+      "nome": "MODA, SEMIÓTICA E COMUNICAÇÃO",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MSCO0.01 )",
+        "codigos": [
+          "G05MSCO0.01"
+        ]
+      },
+      "ementa": "Comunicação: uma abordagem geral. Moda e Comunicação. Moda como comunicação,linguagem e mídia. Semiótica: fundamentos e principais correntes. A semiologia de FerdinandSaussure. Semiótica da imagem. Teoria Geral dos signos de Charles Sanders Pierce. Moda eSemiótica por Roland Barthes. O processo de significação de roupas, calçados, acessórios eoutros objetos de moda. O discurso da Moda. Códigos lógicos, estéticos e sociais. Aplicação daSemiótica na Moda: processos de criação e produção de significados de produtos e objetos docampo da moda."
+    },
+    {
+      "sigaa_id": 1454,
+      "codigo": "G05TPRO2.01",
+      "nome": "TECNOLOGIA DA PRODUÇÃO II",
+      "periodo": 3,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05TPRO1.01 OU G05TPRO1.02 ) )",
+        "codigos": [
+          "G05TPRO1.01",
+          "G05TPRO1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Treinamento nas máquinas especiais. Montagem de peças piloto. Desenvolvimento. Confecção de uniforme ergonomicamente correto. Confecção em série."
+    },
+    {
+      "sigaa_id": 3774,
+      "codigo": "G05GORG0.01",
+      "nome": "GESTÃO ORGANIZACIONAL",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( INTADM ) OU ( SEM.080 ) OU ( 2DG.041 ) OU ( G05OEMA0.01 ) )",
+        "codigos": [
+          "SEM.080",
+          "G05OEMA0.01"
+        ]
+      },
+      "ementa": "Fundamentos e Histórico da Administração. Teoria das Organizações. Funções Administrativas. Gestão Estratégica. Estrutura Formal da Organização. Áreas de Atuação da Administração. Modelos de Gestão Organizacional."
+    },
+    {
+      "sigaa_id": 1471,
+      "codigo": "G05MCIE0.01",
+      "nome": "METODOLOGIA CIENTÍFICA",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MCIE0.02 ) OU ( SEM.021 ) )",
+        "codigos": [
+          "G05MCIE0.02",
+          "SEM.021"
+        ]
+      },
+      "ementa": "Conceito de ciência; pesquisa em ciência e tecnologia; tipos de conhecimento;epistemologia das ciências; métodos de pesquisa; a produção da pesquisa científica."
+    },
+    {
+      "sigaa_id": 3776,
+      "codigo": "G05MCMA0.02",
+      "nome": "MODELAGEM E CONFECÇÃO MASCULINA",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MCMA0.01 ) )",
+        "codigos": [
+          "G05MCMA0.01"
+        ]
+      },
+      "ementa": "Noções básicas de alfaiataria; traçados dos diagramas e de bases; vestuáriomasculino e feminino; aplicação de aviamentos e de estrutura para ternos e demais técnicas de costura com foco na alfaiataria."
+    },
+    {
+      "sigaa_id": 3777,
+      "codigo": "G05PAOR0.01",
+      "nome": "PSICOLOGIA APLICADA ÀS ORGANIZAÇÕES",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( SEM.014 ) OU ( 2DG.023 ) OU ( G04PAOR0.01 ) OU ( G08PSIAO ) OU ( 4ENGM.706 ) OU ( DFG.40 ) OU ( G10PAOR0.01 ) OU ( G03PAOR0.01 ) OU ( 3ECAUT.033 ) OU ( G09PAOR0.01 ) OU ( G09PSIAO ) OU ( 7CECOM.069 ) OU ( G07PAOR0.01 ) OU ( G08PAOR0.01 ) )",
+        "codigos": [
+          "SEM.014",
+          "G04PAOR0.01",
+          "G08PSIAO",
+          "ENGM.706",
+          "DFG.40",
+          "G10PAOR0.01",
+          "G03PAOR0.01",
+          "ECAUT.033",
+          "G09PAOR0.01",
+          "G09PSIAO",
+          "CECOM.069",
+          "G07PAOR0.01",
+          "G08PAOR0.01"
+        ]
+      },
+      "ementa": "O trabalho, sua história, seus significados e função psicológica. O trabalho no contexto neoliberal e a precarização. Comportamento versus subjetividade. Saúde mental e trabalho, adoecimento e assédio. Direitos humanos e trabalho. Diversidades, inclusão e equidade: relações étnico-raciais e cultura, sexualidade, relações de gênero, pessoas com deficiências. Discussões contemporâneas sobre o trabalho."
+    },
+    {
+      "sigaa_id": 3773,
+      "codigo": "G05PDCC0.02",
+      "nome": "PROJETO DE DESENVOLVIMENTO DE COLEÇÃO CONCEITUAL",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05MSCO0.02 ) E ( G05DMDI0.02 ) )",
+        "codigos": [
+          "G05MSCO0.02",
+          "G05DMDI0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05PDCC0.01 )",
+        "codigos": [
+          "G05PDCC0.01"
+        ]
+      },
+      "ementa": "Capacidade perceptiva, análise e conhecimento dos processos criativos através de recursosmultissensoriais. Investigação de uma Temática, contextualizada e apresentada de forma multissensoriale também por meio de produção de desenhos (croquis). Desenvolvimento de uma coleção conceitual comfoco em uma moda autoral."
+    },
+    {
+      "sigaa_id": 3775,
+      "codigo": "G05PPRO1.02",
+      "nome": "PRÁTICA DE PROTOTIPAGEM I",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05MIND2.02 E G05TPRO2.01 ) )",
+        "codigos": [
+          "G05MIND2.02",
+          "G05TPRO2.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05PPRO1.01 E GT05PIM011.1 ) )",
+        "codigos": [
+          "G05PPRO1.01",
+          "GT05PIM011.1"
+        ]
+      },
+      "ementa": "Planejamento e prototipagem de peças do vestuário e acessórios. Ficha técnica.Encaixe, risco e corte de tecidos planos e de malhas. Estudo das possibilidades construtivas e planejamento das sequências operacionais no processo produtivo."
+    },
+    {
+      "sigaa_id": 3814,
+      "codigo": "G05THUN0.02",
+      "nome": "TREND HUNTING",
+      "periodo": 4,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05THUN0.01 ) )",
+        "codigos": [
+          "G05THUN0.01"
+        ]
+      },
+      "ementa": "Conceito Trend Hunting. Função do profissional coolhunters. Pesquisas realizadas em moda,com ênfase em comportamento, mercado, consumo e tendências. Processos de realização de diferentespesquisas. Pesquisa de importantes marcas e nomes da moda e o pensamento criativo no desenvolvimentodos conceitos das coleções e ditadoras de tendências. Estudos da aplicação do desenvolvimentosustentável, tecnologias e estratégias de diferenciação no mercado de moda."
+    },
+    {
+      "sigaa_id": 3781,
+      "codigo": "G05FIMO0.02",
+      "nome": "FOTOGRAFIA E IMAGEM DE MODA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05FIMO0.01 ) )",
+        "codigos": [
+          "G05FIMO0.01"
+        ]
+      },
+      "ementa": "Capacidade de compreender os conceitos básicos da fotografia digital com foco no mercadode moda. Desenvolvimento e construção de imagens de moda (conceitual ou comercial) por meio dosrecursos fotográficos. Utilização de equipamentos de fotografias, fotômetros, flashes e acessórios coma finalidade de experimentar técnicas de iluminação em estúdio."
+    },
+    {
+      "sigaa_id": 3801,
+      "codigo": "G05GFIN0.01",
+      "nome": "GESTÃO FINANCEIRA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Finanças Corporativas, Demonstrações Financeiras, Análise de Demonstrações Contábeis,Estrutura de Capital e Gestão de Lucro, Administração do Capital de Giro, Planejamento e ControleFinanceiro, Investimentos, Gestão Financeira Eficiente, Análise Financeira, Gestão Diária, IndicadoresFinanceiros, Controle de Finanças, Avaliação de Empresas, Captação de Recursos, Cenários de Crise."
+    },
+    {
+      "sigaa_id": 3779,
+      "codigo": "G05MCMO0.02",
+      "nome": "MARKETING E COMUNICAÇÃO DE MODA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05MCMO0.01 ) )",
+        "codigos": [
+          "G05MCMO0.01"
+        ]
+      },
+      "ementa": "A Moda e o Marketing. A cadeia de fornecimento na moda. Moda e consumo. Marketing eo comportamento do consumidor de Moda. Mix de marketing aplicado à moda. Planejamento demarketing na moda: comunicação. Noções de publicidade e propaganda Ciclo de vida dos produtos."
+    },
+    {
+      "sigaa_id": 1487,
+      "codigo": "G05MOUL0.01",
+      "nome": "MOULAGE",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05DEFM0.01 OU G05MIND1.02 ) )",
+        "codigos": [
+          "G05DEFM0.01",
+          "G05MIND1.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Aplicar a moulage como base e técnica de modelagem para o desenvolvimento de vestidos de festas."
+    },
+    {
+      "sigaa_id": 1586,
+      "codigo": "G05PDCCO0.01",
+      "nome": "PLANEJAMENTO E DESENVOLVIMENTO DE COLEÇÃO COMERCIAL",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PDCC0.02 ) )",
+        "codigos": [
+          "G05PDCC0.02"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Planejamento e desenvolvimento de coleção comercial, a partir da análise e pesquisa de mercado com foco num público-alvo. Investigação e pesquisa de tendências de consumo. Comportamento de consumidor. Pesquisa imagética e contextualização do tema. Inovações tecnológicas e/ou sustentabilidade. Processos de criação, produção e divulgação em mídias com foco em vestuário comercial."
+    },
+    {
+      "sigaa_id": 3778,
+      "codigo": "G05PMOD0.02",
+      "nome": "PRODUÇÃO DE MODA",
+      "periodo": 5,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05CGAM0.01 ) )",
+        "codigos": [
+          "G05CGAM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05PMOD0.01 ) )",
+        "codigos": [
+          "G05PMOD0.01"
+        ]
+      },
+      "ementa": "Percepção visual e estética. Relação da construção do estilo a partir do produto, da composição,harmonização e a seleção adequada de acessórios e complementos. Diálogo com as demais áreas da modapara a compreensão do trabalho da equipe de produção de moda."
+    },
+    {
+      "sigaa_id": 3784,
+      "codigo": "G05CADAM0.02",
+      "nome": "CAD APLICADO À MODELAGEM",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05CADAM0.01 )",
+        "codigos": [
+          "G05CADAM0.01"
+        ]
+      },
+      "ementa": "Traçar bases; interpretar modelos; gradação e ou graduação; digitalizar moldes nos sistemasCAD e gerar mapas de corte e cálculo de consumo."
+    },
+    {
+      "sigaa_id": 3785,
+      "codigo": "G05FITE0.01",
+      "nome": "FILOSOFIA DA TECNOLOGIA",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE FORMAÇÃO GERAL - DV - DIVINÓPOLIS - 11.60.03",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G08FITE0.01 OU G11FTEC1.01 OU G04FTEC0.01 OU 2DG.012 OU FILTECN411 OU HCA02608 OU DFG.29 OU G08FILT OU G00FILT OU SEM.015 OU 7CECOM.015 OU G09FILT OU 4ENGM.607 ) )",
+        "codigos": [
+          "G08FITE0.01",
+          "G11FTEC1.01",
+          "G04FTEC0.01",
+          "FILTECN411",
+          "HCA02608",
+          "DFG.29",
+          "G08FILT",
+          "G00FILT",
+          "SEM.015",
+          "CECOM.015",
+          "G09FILT",
+          "ENGM.607"
+        ]
+      },
+      "ementa": "Estudo dos fundamentos filosóficos necessários à compreensão da tecnologia, tratando de questões ontológicas, epistemológicas, estéticas, éticas e políticas, abordando: a distinção entre o natural e o artificial, bem como o lugar ocupado pela produção técnica/tecnológica entre as áreas do conhecimento; o domínio humano da natureza por meio dos saberes técnicos e científicos e suas consequências; a relação da tecnologia com o trabalho, compreendido como atividade humana fundamental para produção dos meios de vida; a subordinação dos desenvolvimentos tecnológicos ao modo de produção capitalista; a crítica à modernidade e à tecnociência."
+    },
+    {
+      "sigaa_id": 3783,
+      "codigo": "G05MCRI0.01",
+      "nome": "MODELAGEM CRIATIVA",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05MOUL0.01 ) )",
+        "codigos": [
+          "G05MOUL0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MPTCC0.01 ) OU ( GT05PIM001.1 )",
+        "codigos": [
+          "G05MPTCC0.01",
+          "GT05PIM001.1"
+        ]
+      },
+      "ementa": "Leitura de fichas técnicas e interpretação de modelos com foco no corpo feminino.Ampliação e Redução dos Moldes. Criação de moldes a partir de experimentação."
+    },
+    {
+      "sigaa_id": 3791,
+      "codigo": "G05MPDM0.02",
+      "nome": "METODOLOGIA DE PESQUISA",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05MCIE0.01 ) E ( G05PDCCO0.01 ) )",
+        "codigos": [
+          "G05MCIE0.01",
+          "G05PDCCO0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05MPDM0.01 )",
+        "codigos": [
+          "G05MPDM0.01"
+        ]
+      },
+      "ementa": "Produção de trabalho técnico-científico através de tema da área de Design de Moda.Aplicação dos conhecimentos sobre a produção da pesquisa científica: o problema, a escolha do método científico e a formatação da publicação científica."
+    },
+    {
+      "sigaa_id": 3782,
+      "codigo": "G05PDSU0.02",
+      "nome": "PROJETO DE DESIGN SUSTENTÁVEL",
+      "periodo": 6,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05PDSU0.01 )",
+        "codigos": [
+          "G05PDSU0.01"
+        ]
+      },
+      "ementa": "Sustentabilidade: conceitos centrais e fundamentos. Pilares da sustentabilidade. Criseambiental global. Indústria da Moda e Meio Ambiente: processos produtivos, ciclo de vida de produtose materiais, impactos. Meio ambiente e ativismo: fast fashion, slow fashion, lowsumerism, minimalismoe consumo consciente. Design sustentável, ecodesign, design social e antropológico. Produção e consumosustentável. Processos de reaproveitamento de resíduos e subprodutos. Indicadores e ações para reduçãode impactos ambientais. Metodologias de projeto de design de moda: projeto de design de Lobach,metodologia de Baxter, modelo de processo de projeto de Burdek, XDM - eXtensible DesignMethods. Processos de inovação e tecnologia no desenvolvimento de produtos de moda sustentáveis."
+    },
+    {
+      "sigaa_id": 3794,
+      "codigo": "G05CSPDM0.02",
+      "nome": "CONTEXTO SOCIAL E PROFISSIONAL DA ÁREA DE DESIGN DE MODA",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05CSPDM0.01 )",
+        "codigos": [
+          "G05CSPDM0.01"
+        ]
+      },
+      "ementa": "A disciplina de Contexto Social e Profissional, abre um espaço para a atuação do designer nosmais diversos cenários do design de moda no Brasil e sua atuação nas mais diversas áreas. Abrange aconceituação do design, o sistema profissional e suas ramificações. Apresenta as normas e a éticaprofissional, que rege a área. Apresenta a interação entre o desenvolvimento tecnológico, profissionale de pesquisa nas mais diversas áreas apoiado no mercado de trabalho, na ética e na cidadania."
+    },
+    {
+      "sigaa_id": 3793,
+      "codigo": "G05EEIN0.02",
+      "nome": "EDUCAÇÃO EMPREENDEDORA E INOVAÇÃO",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05EEIN0.01 )",
+        "codigos": [
+          "G05EEIN0.01"
+        ]
+      },
+      "ementa": "A educação empreendedora no Brasil e no mundo. Comportamento Empreendedor. A carreiraempreendedora. Inovação, criatividade e oportunidades para empreender. Ecossistema Empreendedor.O processo de ideação e a modelagem de negócios."
+    },
+    {
+      "sigaa_id": 3795,
+      "codigo": "G05GPCU0.02",
+      "nome": "GESTÃO DA PRODUÇÃO E CUSTOS",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05GPCU0.01 ) OU ( GT05HCS003.1 ) )",
+        "codigos": [
+          "G05GPCU0.01",
+          "GT05HCS003.1"
+        ]
+      },
+      "ementa": "Produção: Administração da produção. Sistemas de produção. Sistema Toyota de produção.Organização do trabalho. Arranjo físico e fluxo. Tipos de Manufatura. CAD, CAM, CIM, Robótica e SistemasFlexíveis de Manufatura. Previsão de vendas. Planejamento e controle da produção. Administração demateriais. MRP. Logística empresarial. Projeto e desenvolvimento de produtos. Planejamento e gestão daqualidade. Controle de qualidade. Métodos para análise e melhoria da qualidade. Técnicas japonesas. Análisee gestão de custos. Formação do preço de venda em indústrias de transformação. Gestão de custos em empresasde serviços."
+    },
+    {
+      "sigaa_id": 3792,
+      "codigo": "G05PIMO1.01",
+      "nome": "PROJETO INTEGRADOR DE MODA I",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PDCCO0.01 E G05MPDM0.02 ) OU ( G05PDCCO0.01 E G05MPDM0.01 ) )",
+        "codigos": [
+          "G05PDCCO0.01",
+          "G05MPDM0.02",
+          "G05MPDM0.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05TCCDM1.01 )",
+        "codigos": [
+          "G05TCCDM1.01"
+        ]
+      },
+      "ementa": "Planejamento, desenvolvimento de projeto de moda que integra todas as disciplinasaprendidas no curso. Desenvolvimento de uma coleção final versando sobre uma temáticapertinente ao curso, sob a orientação de um professor orientador."
+    },
+    {
+      "sigaa_id": 3790,
+      "codigo": "G05PMBR0.02",
+      "nome": "PESQUISA DE MERCADO E BRANDING",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05PMBR0.01 ) OU ( GT05HCS002.1 ) )",
+        "codigos": [
+          "G05PMBR0.01",
+          "GT05HCS002.1"
+        ]
+      },
+      "ementa": "Conceitos fundamentais de estudos de mercado. Marketing para o século XXI. Principaismetodologias de pesquisa (quantitativas e qualitativas). Mercados e Ambiente de Marketing. Sistema deInformação de Marketing (fontes internas, externas, primárias e secundárias). Etapas da pesquisa. Tiposde pesquisas. Elaboração do briefing. Elaboração de estudos completos (quantitativo e qualitativo).Métodos para coleta de dados e trabalho de campo. Análise e desenho de relatório. Pesquisa de mercadopela internet. Pesquisa de mercado e gestão da marca. Estudo de casos aplicados à Moda."
+    },
+    {
+      "sigaa_id": 3809,
+      "codigo": "G05TCCDM1.02",
+      "nome": "ATIVIDADE DE TRABALHO DE CONCLUSÃO DE CURSO I - DESIGN DE MODA",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Planejamento, desenvolvimento e avaliação do projeto do Trabalho de Conclusão de Curso, sob a orientação de um professor-orientador."
+    },
+    {
+      "sigaa_id": 3815,
+      "codigo": "G05VVME0.02",
+      "nome": "VITRINISMO E VISUAL MERCHANDISING",
+      "periodo": 7,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05VVME0.01 ) )",
+        "codigos": [
+          "G05VVME0.01"
+        ]
+      },
+      "ementa": "Fundamentos e conceitos de marketing. Visual merchandising e a vitrine. Relação doambiente com a exposição de produtos, espaços customizados, manequins de loja, displays ecomportamento de compra do consumidor. Identificação dos principais materiais demerchandising em pontos de vendas."
+    },
+    {
+      "sigaa_id": 3811,
+      "codigo": "G05AESDM.01",
+      "nome": "ATIVIDADE DE ESTÁGIO SUPERVISIONADO - DESIGN DE MODA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "[DESATIVADA] DEPARTAMENTO DE INFORMÁTICA, GESTÃO E DESIGN - DV - DIVINÓPOLIS - 11.60.04",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05ESDM0.01 )",
+        "codigos": [
+          "G05ESDM0.01"
+        ]
+      },
+      "ementa": "A Atividade de Estágio Supervisionado trata da orientação acadêmica e profissional mediante encontros regulares e programados, tanto no âmbito acadêmico quanto no ambiente profissional onde o estágio é realizado, e da participação do aluno nas atividades relacionadas ao estágio."
+    },
+    {
+      "sigaa_id": 3812,
+      "codigo": "G05ECODM0.01",
+      "nome": "ESTÁGIO CURRICULAR OBRIGATÓRIO - DESIGN DE MODA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 150,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "[DESATIVADA] DEPARTAMENTO DE INFORMÁTICA, GESTÃO E DESIGN - DV - DIVINÓPOLIS - 11.60.04",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( G05ESODM0.01 )",
+        "codigos": [
+          "G05ESODM0.01"
+        ]
+      },
+      "ementa": "Atividade que tem por finalidade a aprendizagem profissional, social e cultural,além do aprimoramento dos conhecimentos, e o desenvolvimento de habilidades e competênciasrelativas à área de formação profissional do curso."
+    },
+    {
+      "sigaa_id": 3800,
+      "codigo": "G05PEDM0.02",
+      "nome": "PRODUÇÃO EDITORIAL E DESFILE DE MODA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PIMO1.01 ) )",
+        "codigos": [
+          "G05PIMO1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( GT05PCR003.1 E G05PEDM0.01 ) )",
+        "codigos": [
+          "GT05PCR003.1",
+          "G05PEDM0.01"
+        ]
+      },
+      "ementa": "A elaboração do conceito de moda num editorial. Como se determinar o estilo de um catálogoou editorial de moda. Importância do envolvimento de toda equipe e conhecimento sobre o conceito.Introdução ao desfile de moda (importância, conceito, classificação e tipos). Planejamento e organizaçãode desfile. Como captar patrocínio e apoio para eventos por meio da elaboração de um projeto. Eventocomo instrumento de comunicação, estratégia de marketing e divulgação de produtos na mídia.Planejamento, Pré-produção e Realização de desfile de moda."
+    },
+    {
+      "sigaa_id": 3802,
+      "codigo": "G05PIMO2.01",
+      "nome": "PROJETO INTEGRADOR DE MODA II",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PIMO1.01 ) )",
+        "codigos": [
+          "G05PIMO1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05PPIM0.01 ) )",
+        "codigos": [
+          "G05PPIM0.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( G05TCCDM2.01 )",
+        "codigos": [
+          "G05TCCDM2.01"
+        ]
+      },
+      "ementa": "Desenvolvimento prático e teórico de projeto de moda que integra todas as disciplinasaprendidas no curso. Apresentação de uma coleção final versando sobre uma temática pertinente ao curso,sob a orientação de um professor orientador."
+    },
+    {
+      "sigaa_id": 3817,
+      "codigo": "G05POMOD0.02",
+      "nome": "PORTFÓLIO DE MODA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 30,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PIMO1.01 ) )",
+        "codigos": [
+          "G05PIMO1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": "( ( G05POMOD0.01 ) )",
+        "codigos": [
+          "G05POMOD0.01"
+        ]
+      },
+      "ementa": "Uso de diversos softwares na produção visual e criação gráfica. Produção manual doplanejamento e desenvolvimento do trabalho de conclusão de curso. Aplicabilidade do Desenho de Modacom os recursos dos softwares. Apresentação da ficha técnica e desenhos técnicos com uso decomputadores. Montagem de catálogo de moda com fotografias do editorial das peças da coleção."
+    },
+    {
+      "sigaa_id": 6324,
+      "codigo": "G05PPIM0.01",
+      "nome": "PROTOTIPAGEM DO PROJETO INTEGRADOR DE MODA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 60,
+      "modalidade": "Presencial",
+      "tipo_componente": "DISCIPLINA",
+      "unidade_responsavel": "DEPARTAMENTO DE MODA, GESTÃO E DESIGN - DIVINÓPOLIS - 11.60.12",
+      "prerequisitos": {
+        "expressao": "( ( G05PIMO1.01 ) )",
+        "codigos": [
+          "G05PIMO1.01"
+        ]
+      },
+      "corequisitos": {
+        "expressao": "( ( G05PIMO2.01 ) )",
+        "codigos": [
+          "G05PIMO2.01"
+        ]
+      },
+      "equivalencias": {
+        "expressao": "( G05MPTCC0.01 )",
+        "codigos": [
+          "G05MPTCC0.01"
+        ]
+      },
+      "ementa": "Desenvolvimento, gerenciamento e produção do Projeto Integrador de Moda. Desenvolvimento dodesenho técnico, ficha técnica, modelagem bidimensional, tridimensional ou modelagem computadorizada, mapas de corte, costura e acabamento do produto. Apoio ao desenvolvimento de produtos que não se enquadram à indústria de confecção."
+    },
+    {
+      "sigaa_id": 3810,
+      "codigo": "G05TCCDM2.02",
+      "nome": "TRABALHO DE CONCLUSÃO DE CURSO II - DESIGN DE MODA",
+      "periodo": 8,
+      "natureza": "obrigatoria",
+      "carga_horaria": 15,
+      "modalidade": "Presencial",
+      "tipo_componente": "ATIVIDADE",
+      "unidade_responsavel": "[DESATIVADA] DEPARTAMENTO DE INFORMÁTICA, GESTÃO E DESIGN - DV - DIVINÓPOLIS - 11.60.04",
+      "prerequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "corequisitos": {
+        "expressao": null,
+        "codigos": []
+      },
+      "equivalencias": {
+        "expressao": null,
+        "codigos": []
+      },
+      "ementa": "Desenvolvimento e avaliação do Trabalho de Conclusão de Curso, versando sobre temática pertinente ao curso, sob a orientação de um professor orientador."
+    }
+  ]
+}

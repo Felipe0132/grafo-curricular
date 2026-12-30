@@ -1,4 +1,6 @@
-export const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta']
+export const DIAS_SEMANA = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta']
+export const DIAS_COM_SABADO = [...DIAS_SEMANA, 'Sábado']
+export const DIAS = DIAS_SEMANA
 
 export const TIME_SLOTS = [
   { id: '1M', inicio: '07:00', fim: '07:50', turno: 'M' },
@@ -66,21 +68,89 @@ export function prepararSelecaoInicial(elegiveisDoPeriodo) {
   return { selecionadas, gruposPendentes }
 }
 
+/**
+ * Avalia expressões booleanas do SIGAA (ex.: "( ( G05DEFM0.01 OU G05MIND1.02 ) )")
+ * usando apenas parser recursivo seguro (sem eval). Retorna `null` se a expressão
+ * não tiver códigos válidos conhecidos na matriz.
+ */
+export function avaliarExpressaoPrereq(expressao, aprovadasSet, validCodesSet = null) {
+  if (!expressao || typeof expressao !== 'string') return null
+  const upper = expressao.toUpperCase()
+  const rawTokens = upper.match(/\(|\)|\bOU\b|\bE\b|[A-Z][A-Z0-9]{2,}(?:\.[A-Z0-9]+)?/g) || []
+  if (rawTokens.length === 0) return null
+
+  const tokens = rawTokens.map((tok) => {
+    if (tok === '(' || tok === ')' || tok === 'OU' || tok === 'E') return tok
+    if (validCodesSet && !validCodesSet.has(tok)) return 'FALSE'
+    return aprovadasSet.has(tok) ? 'TRUE' : 'FALSE'
+  })
+
+  let pos = 0
+  const parseOr = () => {
+    let val = parseAnd()
+    while (tokens[pos] === 'OU') {
+      pos++
+      const rhs = parseAnd()
+      val = val || rhs
+    }
+    return val
+  }
+  const parseAnd = () => {
+    let val = parsePrimary()
+    while (tokens[pos] === 'E') {
+      pos++
+      const rhs = parsePrimary()
+      val = val && rhs
+    }
+    return val
+  }
+  const parsePrimary = () => {
+    const tok = tokens[pos]
+    if (tok === '(') {
+      pos++
+      const val = parseOr()
+      if (tokens[pos] === ')') pos++
+      return val
+    }
+    if (tok === 'TRUE') {
+      pos++
+      return true
+    }
+    if (tok === 'FALSE') {
+      pos++
+      return false
+    }
+    return false
+  }
+
+  try {
+    return parseOr()
+  } catch {
+    return null
+  }
+}
+
 export function calcularElegibilidade({
   grafo,
   ofertas,
   periodoAtual,
   regular = true,
   pendentesAnteriores = [],
+  aprovadasCustomSet = null,
+  optConcluidasSet = null,
 }) {
   const { nodesByCode, optativasByCode } = buildGrafoMaps(grafo)
   const pendentesSet = new Set(regular ? [] : pendentesAnteriores)
 
   // Matérias obrigatórias consideradas já cursadas/aprovadas
   const aprovadasSet = new Set()
-  for (const n of grafo.nodes || []) {
-    if (n.periodo < periodoAtual && !pendentesSet.has(n.codigo)) {
-      aprovadasSet.add(n.codigo)
+  if (aprovadasCustomSet) {
+    for (const c of aprovadasCustomSet) aprovadasSet.add(c)
+  } else {
+    for (const n of grafo.nodes || []) {
+      if (n.periodo < periodoAtual && !pendentesSet.has(n.codigo)) {
+        aprovadasSet.add(n.codigo)
+      }
     }
   }
 
@@ -153,30 +223,46 @@ export function calcularElegibilidade({
   const bloqueadas = []
   const jaAprovadas = []
 
-  // Primeiro passo: checar pré-requisitos estritos e atividades finais de curso
+  // Primeiro passo: checar pré-requisitos estritos (incluindo expressões OU) e atividades finais de curso
   const preOkMap = new Map()
   const elegiveisSet = new Set()
   const motivosBaseMap = new Map()
   const motivosCoreqMap = new Map()
+  const allValidCodesSet = new Set([
+    ...Object.keys(nodesByCode),
+    ...Object.keys(optativasByCode),
+  ])
 
   for (const oferta of ofertas) {
-    if (oferta.natureza === 'obrigatoria' && aprovadasSet.has(oferta.codigo)) {
+    if (
+      (oferta.natureza === 'obrigatoria' && aprovadasSet.has(oferta.codigo)) ||
+      (oferta.natureza === 'optativa' && optConcluidasSet?.has(oferta.codigo))
+    ) {
       jaAprovadas.push({ ...oferta, categoria: 'aprovada', motivosBloqueio: [], corequisitos: [] })
       continue
     }
 
     const prereqs = preRequisitosDe(oferta)
     const coreqs = coRequisitosDe(oferta)
-    const faltamPre = prereqs
-      .filter((r) => !aprovadasSet.has(r.codigo))
-      .map((r) => ({
-        ...r,
-        periodo: nodesByCode[r.codigo]?.periodo ?? null,
-        sigla: ofertasByCodigo[r.codigo]?.sigla || null,
-      }))
+    const node = nodesByCode[oferta.codigo]
+    const opt = optativasByCode[oferta.codigo]
+    const exprPre = node?.expressao_prerequisitos || opt?.expressao_prerequisitos || null
+    const temOU = typeof exprPre === 'string' && /\bOU\b/i.test(exprPre)
+    const exprSatisfeita = temOU
+      ? avaliarExpressaoPrereq(exprPre, aprovadasSet, allValidCodesSet)
+      : null
+
+    const faltamPre = exprSatisfeita === true
+      ? []
+      : prereqs
+          .filter((r) => !aprovadasSet.has(r.codigo))
+          .map((r) => ({
+            ...r,
+            periodo: nodesByCode[r.codigo]?.periodo ?? null,
+            sigla: ofertasByCodigo[r.codigo]?.sigla || null,
+          }))
     const motivosBase = [...faltamPre]
 
-    const node = nodesByCode[oferta.codigo]
     if (node && node.tipo_componente === 'ATIVIDADE' && periodoAtual < node.periodo) {
       motivosBase.push({
         codigo: node.codigo,
@@ -225,7 +311,10 @@ export function calcularElegibilidade({
   const itemsPorCodigo = {}
 
   for (const oferta of ofertas) {
-    if (oferta.natureza === 'obrigatoria' && aprovadasSet.has(oferta.codigo)) continue
+    if (
+      (oferta.natureza === 'obrigatoria' && aprovadasSet.has(oferta.codigo)) ||
+      (oferta.natureza === 'optativa' && optConcluidasSet?.has(oferta.codigo))
+    ) continue
     const info = preOkMap.get(oferta.codigo)
     const corequisitosSimultaneos = info.coreqs.filter((cr) => !aprovadasSet.has(cr.codigo))
 
@@ -543,11 +632,12 @@ export function buildHorarioRows({
   gruposPendentesPorCelula = {},
   overlayPorCelula = {},
   exibirNoite = false,
+  dias = DIAS,
 }) {
   const rows = []
 
   const hasAnyInSlot = (slotId) =>
-    DIAS.some(
+    dias.some(
       (dia) =>
         (ocupacaoPorCelula[`${dia}|${slotId}`]?.length || 0) > 0 ||
         (gruposPendentesPorCelula[`${dia}|${slotId}`]?.length || 0) > 0 ||
@@ -577,7 +667,7 @@ export function buildHorarioRows({
     const s2 = SLOT_BY_ID[s2Id]
 
     // Divide automaticamente o par apenas se alguma aula, grupo ou overlay ocupar só um dos 2 slots
-    const needsSplit = DIAS.some((dia) => {
+    const needsSplit = dias.some((dia) => {
       if (!setsEqual(keysInCell(ocupacaoPorCelula, dia, s1Id), keysInCell(ocupacaoPorCelula, dia, s2Id))) return true
       if (!setsEqual(keysInCell(gruposPendentesPorCelula, dia, s1Id), keysInCell(gruposPendentesPorCelula, dia, s2Id))) return true
       if (!setsEqual(keysInCell(overlayPorCelula, dia, s1Id), keysInCell(overlayPorCelula, dia, s2Id))) return true

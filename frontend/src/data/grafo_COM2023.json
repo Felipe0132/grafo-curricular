@@ -43,6 +43,8 @@
     "total_obrigatorias": 62,
     "total_optativas": 78,
     "optativas_com_requisitos": 51,
+    "carga_horaria_obrigatoria_total": 3105,
+    "total_periodos": 10,
     "total_arestas": 89,
     "arestas_prerequisito": 74,
     "arestas_prerequisito_gap1": 41,
@@ -8233,24 +8235,24 @@
     },
     "analise_geral": [
       {
-        "titulo": "Gargalos no Ciclo Básico",
+        "titulo": "Principais Gargalos",
         "destaque": "1º e 2º per.",
-        "texto": "Os maiores riscos se concentram no início do curso: IPCO/LIPC (score 100, bloqueiam 29 matérias) e Cálculo I (score 72.4, bloqueia 19) sustentam quase todo o fluxo de Engenharia de Computação."
+        "texto": "Os maiores gargalos da matriz são G05IPCO0.01 (score 100.0, bloqueia 29), G05LIPC0.01 (score 100.0, bloqueia 29), G05CFVR1.01 (score 72.4, bloqueia 19), sustentando grande parte do fluxo de pré-requisitos."
       },
       {
         "titulo": "Efeito Par/Ímpar",
         "destaque": "41 arestas gap=1",
-        "texto": "Mais da metade dos pré-requisitos exige a matéria no período imediatamente seguinte. Como a oferta segue paridade par/ímpar, uma reprovação nessas arestas gera atraso mínimo de 1 ano."
+        "texto": "Mais da metade dos pré-requisitos exige a matéria no período imediatamente seguinte (41 de 74). Quando a oferta segue paridade par/ímpar, uma reprovação nessas arestas gera atraso mínimo de 1 ano."
       },
       {
         "titulo": "Armadilha dos Laboratórios",
         "destaque": "12 pares",
-        "texto": "Existem 12 pares Teoria ↔ Lab obrigatórios. Mesmo sendo aprovado na teoria, reprovar somente no laboratório (como G05LIPC0.01) bloqueia a mesma cadeia de dependentes."
+        "texto": "Existem 12 par(es) Teoria ↔ Lab obrigatórios. Mesmo sendo aprovado na teoria, reprovar somente no laboratório (como G05LIPC0.01) bloqueia a mesma cadeia de dependentes."
       },
       {
         "titulo": "Folga de Recuperação",
         "destaque": "32 terminais",
-        "texto": "Há 23 ligações com folga de 3+ períodos (ex.: Matemática Discreta) e 32 disciplinas terminais que não travam nenhuma outra obrigatória."
+        "texto": "Há 23 ligação(ões) com folga de 3+ períodos (ex.: GEOMETRIA ANALÍTICA E ÁLGEBRA LINEAR) e 32 disciplina(s) terminal(is) que não travam nenhuma outra obrigatória."
       }
     ]
   }
